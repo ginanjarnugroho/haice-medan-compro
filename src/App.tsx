@@ -1,0 +1,1091 @@
+import { useEffect, useRef, useState } from 'react';
+import { MapPin, Calendar, Users, Send, Globe, Menu, User, ChevronDown, MessageCircle, X } from 'lucide-react';
+import Footer from './components/Footer';
+import CarDetailShowcase, { type BookingDetails } from './components/CarDetailShowcase';
+import BlogDetailPage from './components/BlogDetailPage';
+import { getFleet, type FleetItem } from './data/fleet';
+import { getBlogs } from './data/blogs';
+import { COPY, type Lang } from './data/i18n';
+
+const WA_NUMBER = '6282277508804';
+
+const SLIDE_IMAGES = [
+  { src: '/assets/hero-hiace.webp', pos: 'center 62%' },
+  { src: '/assets/hero-bus.webp', pos: 'center 55%' },
+  { src: '/assets/hero-premium.webp', pos: 'center 45%' },
+];
+
+const THUMB_IMAGES = [
+  { slideIdx: 2, img: '/assets/card-luxury-sedan.webp', label: 'Mobil Premium' },
+  { slideIdx: 1, img: '/assets/card-bigbus.webp', label: 'Mini & Bus Gedek' },
+  { slideIdx: 0, img: '/assets/card-hiace-lux.webp', label: 'Semua Tipe Hiace' },
+];
+
+const sameDay = (a: Date | null, b: Date | null) =>
+  Boolean(a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate());
+
+export default function App({
+  initialLang = 'en',
+  initialBlogSlug = null,
+  initialFleetSlug = null,
+}: {
+  initialLang?: Lang;
+  initialBlogSlug?: string | null;
+  initialFleetSlug?: string | null;
+}) {
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const [activeBlogSlug, setActiveBlogSlug] = useState<string | null>(initialBlogSlug);
+  const [detailUnitSlug, setDetailUnitSlug] = useState<string | null>(initialFleetSlug);
+  const t = COPY[lang];
+  const FLEET = getFleet(lang);
+  const BLOGS = getBlogs(lang);
+  const activeBlog = activeBlogSlug ? BLOGS.find((b) => b.slug === activeBlogSlug) || null : null;
+  const detailUnit = detailUnitSlug ? FLEET.find((u) => u.slug === detailUnitSlug) || null : null;
+
+  const fmtShort = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]}`;
+  const fmtFull = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]} ${d.getFullYear()}`;
+
+  const openBlog = (slug: string) => {
+    setActiveBlogSlug(slug);
+    const targetBlog = BLOGS.find((b) => b.slug === slug);
+    if (typeof window !== 'undefined') {
+      const path = lang === 'en' ? `/blog/${slug}` : `/id/blog/${slug}`;
+      window.history.pushState({ blogSlug: slug, lang }, '', path);
+      if (targetBlog) document.title = targetBlog.metaTitle;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const closeBlog = () => {
+    setActiveBlogSlug(null);
+    if (typeof window !== 'undefined') {
+      const path = lang === 'en' ? '/' : '/id';
+      window.history.pushState({ blogSlug: null, lang }, '', path);
+      document.title = COPY[lang].metaTitle;
+    }
+  };
+
+  const openFleetDetail = (u: FleetItem) => {
+    setDetailUnitSlug(u.slug);
+    if (typeof window !== 'undefined') {
+      const path = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
+      window.history.pushState({ fleetSlug: u.slug, lang }, '', path);
+      document.title = `${u.name} (${u.seats}) — Haice Medan`;
+    }
+  };
+
+  const closeFleetDetail = () => {
+    setDetailUnitSlug(null);
+    if (typeof window !== 'undefined') {
+      const path = activeBlog
+        ? lang === 'en'
+          ? `/blog/${activeBlog.slug}`
+          : `/id/blog/${activeBlog.slug}`
+        : lang === 'en'
+          ? '/'
+          : '/id';
+      window.history.pushState({ fleetSlug: null, blogSlug: activeBlog?.slug || null, lang }, '', path);
+      document.title = activeBlog ? activeBlog.metaTitle : COPY[lang].metaTitle;
+    }
+  };
+
+  const switchLanguage = (next: Lang) => {
+    const currentIdx = activeBlogSlug ? BLOGS.findIndex((b) => b.slug === activeBlogSlug) : -1;
+    const nextBlogs = getBlogs(next);
+    const nextSlug = currentIdx >= 0 && nextBlogs[currentIdx] ? nextBlogs[currentIdx].slug : null;
+    setLang(next);
+    setActiveBlogSlug(nextSlug);
+    if (typeof window !== 'undefined') {
+      document.documentElement.lang = next;
+      if (detailUnitSlug) {
+        window.history.pushState({}, '', next === 'en' ? `/fleet/${detailUnitSlug}` : `/id/fleet/${detailUnitSlug}`);
+      } else if (nextSlug && nextBlogs[currentIdx]) {
+        document.title = nextBlogs[currentIdx].metaTitle;
+        window.history.pushState({}, '', next === 'en' ? `/blog/${nextSlug}` : `/id/blog/${nextSlug}`);
+      } else {
+        document.title = COPY[next].metaTitle;
+        window.history.pushState({}, '', next === 'en' ? '/' : '/id');
+      }
+    }
+  };
+
+  const toggleLanguage = () => switchLanguage(lang === 'id' ? 'en' : 'id');
+  const [navSolid, setNavSolid] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [captionVisible, setCaptionVisible] = useState(false);
+  const [vw, setVw] = useState(typeof window !== 'undefined' ? window.innerWidth : 1280);
+  const [heroH, setHeroH] = useState(typeof window !== 'undefined' ? window.innerHeight : 800);
+
+  // Search bar state
+  const [activeField, setActiveField] = useState<'dest' | 'checkin' | 'checkout' | 'guests'>('checkin');
+  const [openPop, setOpenPop] = useState<'dest' | 'calendar' | 'guests' | null>(null);
+  const [pickupLocation, setPickupLocation] = useState<string>(initialLang === 'en' ? 'Medan City' : 'Kota Medan');
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const [calYear, setCalYear] = useState(2026);
+  const [calMonth, setCalMonth] = useState(11);
+  const [checkinDate, setCheckinDate] = useState<Date | null>(null);
+  const [checkoutDate, setCheckoutDate] = useState<Date | null>(null);
+  const [adults, setAdults] = useState(8);
+  const [children, setChildren] = useState(0);
+
+  // Fleet, Compare & Detail state
+  const [activeGroup, setActiveGroup] = useState<'all' | FleetItem['group']>('all');
+  const [compareIds, setCompareIds] = useState<number[]>([]);
+  const [compareModalOpen, setCompareModalOpen] = useState(false);
+
+  // Refs for smooth animation without re-renders
+  const heroRef = useRef<HTMLElement>(null);
+  const slideStackRef = useRef<HTMLDivElement>(null);
+  const cloudBottomRef = useRef<HTMLDivElement>(null);
+  const cloudTopRef = useRef<HTMLDivElement>(null);
+  const heroRailRef = useRef<HTMLDivElement>(null);
+  const mistRef = useRef<HTMLDivElement>(null);
+  const slideRefs = useRef<(HTMLElement | null)[]>([]);
+  const isWipingRef = useRef(false);
+  const currentSlideRef = useRef(0);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const p = window.location.pathname;
+      const isId = p === '/id' || p.startsWith('/id/');
+      const nextLang: Lang = isId ? 'id' : 'en';
+      const blogMatch = p.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
+      const fleetMatch = p.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
+      setLang(nextLang);
+      setActiveBlogSlug(blogMatch ? blogMatch[1] : null);
+      setDetailUnitSlug(fleetMatch ? fleetMatch[1] : null);
+      document.documentElement.lang = nextLang;
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setHeroReady(true), 250);
+    const t2 = setTimeout(() => setCaptionVisible(true), 900);
+    const onResize = () => {
+      setVw(window.innerWidth);
+      if (heroRef.current) setHeroH(heroRef.current.offsetHeight);
+    };
+    onResize();
+    window.addEventListener('resize', onResize);
+
+    const onScroll = () => {
+      const sy = window.scrollY;
+      const vh = window.innerHeight || 1;
+      setNavSolid(Boolean(detailUnit) || sy > vh * 0.3);
+      if (slideStackRef.current) slideStackRef.current.style.transform = `translate3d(0, ${sy * 0.42}px, 0)`;
+      if (cloudBottomRef.current) cloudBottomRef.current.style.transform = `translate3d(0, ${-sy * 0.38}px, 0) scale(${1 + (0.35 * sy) / vh})`;
+      if (cloudTopRef.current) {
+        cloudTopRef.current.style.opacity = String(Math.min(1, Math.max(0, sy / (0.45 * vh))));
+        cloudTopRef.current.style.transform = `translate3d(0, ${-sy * 0.18}px, 0)`;
+      }
+      if (heroRailRef.current) {
+        heroRailRef.current.style.opacity = String(Math.max(0, 1 - sy / (0.5 * vh)));
+        heroRailRef.current.style.transform = `translate3d(0, ${sy * 0.2}px, 0)`;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [detailUnit]);
+
+  const goToSlide = (nextIdx: number) => {
+    if (isWipingRef.current || nextIdx === currentSlideRef.current) return;
+    const prevIdx = currentSlideRef.current;
+    isWipingRef.current = true;
+    setCaptionVisible(false);
+    currentSlideRef.current = nextIdx;
+    setCurrentSlide(nextIdx);
+    setTimeout(() => setCaptionVisible(true), 650);
+
+    const outgoing = slideRefs.current[prevIdx];
+    const incoming = slideRefs.current[nextIdx];
+    if (!outgoing || !incoming) {
+      isWipingRef.current = false;
+      return;
+    }
+
+    incoming.style.zIndex = '3';
+    incoming.style.opacity = '1';
+    const start = performance.now();
+    const duration = 1250;
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const tick = (now: number) => {
+      const raw = Math.min(1, (now - start) / duration);
+      const p = ease(raw);
+      const mask = `linear-gradient(to left, #000 ${p * 135 - 35}%, rgba(0,0,0,.6) ${p * 135 - 17.5}%, transparent ${p * 135}%)`;
+      incoming.style.webkitMaskImage = mask;
+      incoming.style.maskImage = mask;
+
+      if (mistRef.current) {
+        mistRef.current.style.transform = `translate3d(${window.innerWidth * (1 - (p * 1.15 - 0.08)) - window.innerWidth * 0.17}px, 0, 0)`;
+        mistRef.current.style.opacity = String(Math.sin(Math.PI * raw) * 0.95);
+      }
+
+      if (raw < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        outgoing.style.zIndex = '1';
+        outgoing.style.opacity = '0';
+        incoming.style.zIndex = '2';
+        incoming.style.webkitMaskImage = '';
+        incoming.style.maskImage = '';
+        if (mistRef.current) mistRef.current.style.opacity = '0';
+        isWipingRef.current = false;
+      }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  useEffect(() => {
+    document.body.style.overflow = detailUnit ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeFleetDetail();
+        setCompareModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [detailUnit]);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!detailUnit) goToSlide((currentSlideRef.current + 1) % 3);
+    }, 5200);
+    return () => clearInterval(id);
+  }, [detailUnit]);
+
+  // Right rail geometry (responsive for mobile so thumbnails don't crowd the title)
+  const isMobile = vw < 640;
+  const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+  const activeSize = isMobile ? 68 : clamp(vw * 0.113, 96, 190);
+  const inactiveSize = isMobile ? 38 : clamp(vw * 0.054, 46, 92);
+  const thumbGap = isMobile ? 8 : Math.max(8, vw * 0.009);
+  const centerX = isMobile ? vw - 48 : vw * 0.855;
+  const activeThumbIdx = [2, 1, 0][currentSlide];
+
+  let railY = isMobile ? 74 + heroH * 0.2 : 74 + heroH * 0.085;
+  let activeCenterY = railY;
+  let activeLeft = centerX - activeSize / 2;
+
+  const thumbPositions = THUMB_IMAGES.map((t, i) => {
+    const isAct = i === activeThumbIdx;
+    const size = isAct ? activeSize : inactiveSize;
+    const left = centerX - size / 2;
+    const top = railY;
+    if (isAct) {
+      activeCenterY = top + size / 2;
+      activeLeft = left;
+    }
+    railY += size + thumbGap;
+    return { ...t, isAct, size, left, top };
+  });
+
+  const rInner = activeSize / 2 + vw * 0.05;
+  const rOuter = activeSize / 2 + vw * 0.108;
+  const connLen = Math.max(40, vw * 0.047);
+  const connLeft = activeLeft - vw * 0.008 - connLen;
+  const capWidth = Math.min(340, connLeft - 24);
+
+  const bookViaWa = (u: FleetItem, details?: BookingDetails) => {
+    const isEn = lang === 'en';
+    if (details) {
+      const pkgLabel = details.pkg === 'allin' ? (isEn ? 'All-In (Fuel & Tolls)' : 'All-In (BBM & Tol)') : (isEn ? 'Unit + Driver' : 'Unit + Sopir');
+      const notesLine = details.notes ? `\n• ${isEn ? 'Notes' : 'Catatan'}: ${details.notes}` : '';
+      const msg = isEn
+        ? `Hello Haice Medan, I would like to book:\n• Unit: *${u.name}*\n• Route: *${details.route}*\n• Package: *${pkgLabel}*\n• Pickup Date: *${details.date}*\n• Duration: *${details.days} days*\n• Passengers: *${details.pax} pax*\n• Est. Total: *${details.totalStr}*${notesLine}\nPlease confirm availability.`
+        : `Halo Haice Medan, saya ingin booking:\n• Unit: *${u.name}*\n• Rute: *${details.route}*\n• Paket: *${pkgLabel}*\n• Tanggal Jemput: *${details.date}*\n• Durasi: *${details.days} hari*\n• Penumpang: *${details.pax} orang*\n• Estimasi Total: *${details.totalStr}*${notesLine}\nMohon info ketersediaannya.`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      return;
+    }
+    const s = checkinDate ? fmtFull(checkinDate) : (isEn ? 'Dec 22, 2026' : '22 Des 2026');
+    const e = checkoutDate ? fmtFull(checkoutDate) : (isEn ? 'Dec 27, 2026' : '27 Des 2026');
+    const msg = isEn
+      ? `Hello Haice Medan, I would like to book *${u.name}* (${u.price}/day) for *${s}* to *${e}*, *${adults + children} passengers*. Please confirm availability.`
+      : `Halo Haice Medan, saya ingin booking *${u.name}* (${u.price}/hari) untuk tanggal *${s}* s/d *${e}*, jumlah penumpang *${adults + children} orang*.\nMohon info ketersediaannya.`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  };
+
+  const toggleCompare = (id: number) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      const next = prev.length >= 2 ? prev.slice(1) : [...prev];
+      return [...next, id];
+    });
+  };
+
+  const filteredFleet = activeGroup === 'all' ? FLEET : FLEET.filter((u) => u.group === activeGroup);
+
+  // Calendar grid
+  const firstDay = new Date(calYear, calMonth, 1);
+  const startOffset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+  const computedDays =
+    checkinDate && checkoutDate
+      ? Math.max(1, Math.min(14, Math.round((checkoutDate.getTime() - checkinDate.getTime()) / 86400000)))
+      : 2;
+  const computedDateIso = checkinDate
+    ? `${checkinDate.getFullYear()}-${String(checkinDate.getMonth() + 1).padStart(2, '0')}-${String(checkinDate.getDate()).padStart(2, '0')}`
+    : '2026-12-22';
+
+  if (activeBlog) {
+    return (
+      <>
+        <BlogDetailPage
+          post={activeBlog}
+          allPosts={BLOGS}
+          lang={lang}
+          onBackHome={closeBlog}
+          onSelectPost={openBlog}
+          onOpenUnit={(unitId) => {
+            const target = FLEET.find((u) => u.id === unitId) || FLEET[0];
+            openFleetDetail(target);
+          }}
+          onToggleLanguage={switchLanguage}
+        />
+        {detailUnit && (
+          <CarDetailShowcase
+            lang={lang}
+            unit={detailUnit}
+            checkinText={checkinDate ? fmtFull(checkinDate) : (lang === 'en' ? 'Dec 22, 2026' : '22 Des 2026')}
+            checkoutText={checkoutDate ? fmtFull(checkoutDate) : (lang === 'en' ? 'Dec 27, 2026' : '27 Des 2026')}
+            initialDays={computedDays}
+            initialDateIso={computedDateIso}
+            paxCount={adults + children}
+            onClose={closeFleetDetail}
+            onBookWa={(u, details) => bookViaWa(u, details)}
+          />
+        )}
+      </>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Navbar */}
+      <header className={`hm-navbar ${navSolid || detailUnit ? 'is-solid' : ''}`}>
+        <div className="flex items-center">
+          <button
+            type="button"
+            onClick={() => {
+              closeFleetDetail();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="font-light text-[26px] tracking-tight whitespace-nowrap cursor-pointer"
+          >
+            Haice Medan
+          </button>
+          <span className="hidden sm:inline-block w-px h-[42px] bg-current opacity-45 mx-7" />
+          <button type="button" className="hidden sm:inline-flex items-center gap-1.5 text-[12.5px] font-medium opacity-90">
+            <span>{t.nav.charter}</span>
+            <ChevronDown className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <nav className="hidden lg:flex items-center gap-11" aria-label="Primary">
+          <a href="#armada" className="hm-nav-link">{t.nav.fleet}</a>
+          <a href="#layanan" className="hm-nav-link">{t.nav.routes}</a>
+          <a href="#blog" className="hm-nav-link">{t.nav.blog}</a>
+          <a href="#faq" className="hm-nav-link">{t.nav.faq}</a>
+          <a href="#kontak" className="hm-nav-link">{t.nav.contact}</a>
+        </nav>
+
+        <div className="flex items-center gap-4 sm:gap-5">
+          <a href="#kontak" className="hidden lg:inline text-[14px] font-medium">{t.nav.partner}</a>
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            aria-label="Switch language (ID / EN)"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-current/35 text-[11.5px] font-bold tracking-wider uppercase hover:bg-white/15 transition cursor-pointer"
+          >
+            <Globe className="w-4 h-4 stroke-[1.6]" />
+            <span>{lang.toUpperCase()}</span>
+          </button>
+          <button type="button" aria-label="Menu akun" className="inline-flex items-center gap-2.5 px-2.5 py-1.5 border-[1.5px] border-current rounded-[9px]">
+            <Menu className="w-4 h-4" />
+            <span className="w-[22px] h-[22px] rounded-full bg-current flex items-center justify-center">
+              <User className="w-3 h-3 text-[#f7d9c6]" />
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        {/* Cinematic 3-Slide Hero */}
+        <section ref={heroRef} id="hero" className={`hm-hero ${heroReady ? 'is-ready' : ''}`}>
+          <div ref={slideStackRef} className="absolute inset-0 will-change-transform">
+            {SLIDE_IMAGES.map((s, idx) => (
+              <article
+                key={s.src}
+                ref={(el) => { slideRefs.current[idx] = el; }}
+                className={`absolute inset-0 overflow-hidden pointer-events-none ${idx === 2 ? 'hm-slide-3' : ''}`}
+                style={{ zIndex: idx === 0 ? 2 : 1, opacity: idx === 0 ? 1 : 0 }}
+              >
+                <div className="absolute -inset-[3%] w-[106%] h-[106%] scale-[1.04]">
+                  <img
+                    src={s.src}
+                    alt={t.heroSlides[idx].alt}
+                    className="w-full h-full object-cover block select-none"
+                    style={{ objectPosition: s.pos }}
+                    fetchPriority={idx === 0 ? 'high' : 'low'}
+                  />
+                </div>
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(180deg, rgba(84,64,74,.42) 0%, rgba(84,64,74,.08) 26%, transparent 46%)' }}
+                />
+                {idx === 0 && (
+                  <h1 className="hm-slide-title">
+                    {t.heroSlides[0].words.map((w, wi) => (
+                      <span key={w} className="hm-word-mask mr-[0.22em]">
+                        <span className="hm-word" style={{ transitionDelay: `${wi * 90}ms` }}>{w}</span>
+                      </span>
+                    ))}
+                  </h1>
+                )}
+                {idx === 1 && (
+                  <h2 className="hm-slide-title">
+                    {t.heroSlides[1].words.map((w, wi) => (
+                      <span key={w} className="hm-word-mask mr-[0.22em]">
+                        <span className="hm-word" style={{ transitionDelay: `${wi * 70}ms` }}>{w}</span>
+                      </span>
+                    ))}
+                  </h2>
+                )}
+                {idx === 2 && (
+                  <h2 className="hm-slide-title">
+                    <span className="hm-word-mask"><span className="hm-word">{t.heroSlides[2].words[0]}</span></span><br />
+                    <span className="hm-word-mask"><span className="hm-word">{t.heroSlides[2].words[1]}</span></span>
+                  </h2>
+                )}
+              </article>
+            ))}
+          </div>
+
+          <div
+            ref={mistRef}
+            className="absolute -top-[10%] -bottom-[10%] w-[34vw] z-[5] pointer-events-none opacity-0 blur-[10px]"
+            style={{ background: 'radial-gradient(ellipse at center, rgba(255,236,226,.75) 0%, rgba(255,236,226,.32) 45%, transparent 72%)' }}
+          />
+
+          {/* Volumetric Clouds */}
+          <div ref={cloudBottomRef} className="absolute -left-[4%] -right-[4%] -bottom-[6%] h-[78%] z-[7] pointer-events-none mix-blend-screen">
+            <div
+              className="hm-cloud-back absolute inset-0 bg-cover bg-bottom"
+              style={{
+                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85')",
+                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
+                maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
+              }}
+            />
+            <div
+              className="hm-cloud-front absolute inset-0 bg-cover bg-bottom"
+              style={{
+                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85')",
+                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
+                maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
+              }}
+            />
+          </div>
+
+          <div ref={cloudTopRef} className="absolute -left-[4%] -right-[4%] -top-[30%] h-[80%] z-[8] pointer-events-none mix-blend-screen opacity-0">
+            <div
+              className="absolute inset-0 bg-cover bg-bottom -scale-y-100"
+              style={{
+                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85')",
+                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
+                maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
+              }}
+            />
+          </div>
+
+          <div
+            className="absolute inset-x-0 bottom-0 h-[46%] z-[9] pointer-events-none"
+            style={{ background: 'linear-gradient(to bottom, rgba(247,217,198,0) 0%, rgba(247,217,198,.45) 45%, rgba(247,217,198,.92) 82%, #f7d9c6 100%)' }}
+          />
+
+          {/* Right Rail */}
+          <div ref={heroRailRef} className="absolute inset-0 z-[12] pointer-events-none">
+            <div
+              className="absolute rounded-full border-[1.6px] border-white/50 transition-all duration-900"
+              style={{ width: rInner * 2, height: rInner * 2, left: centerX - rInner, top: activeCenterY - rInner, opacity: heroReady ? 1 : 0 }}
+            />
+            <div
+              className="absolute rounded-full border-[1.6px] border-white/50 transition-all duration-900"
+              style={{ width: rOuter * 2, height: rOuter * 2, left: centerX - rOuter, top: activeCenterY - rOuter, opacity: heroReady ? 1 : 0 }}
+            />
+
+            {thumbPositions.map((t) => (
+              <button
+                key={t.label}
+                type="button"
+                aria-label={t.label}
+                onClick={() => goToSlide(t.slideIdx)}
+                className={`absolute rounded-full border-[3px] border-white/90 bg-cover bg-center pointer-events-auto cursor-pointer transition-all duration-700 hover:scale-105 ${t.isAct ? 'ring-2 ring-white/55 ring-offset-8 ring-offset-transparent' : ''}`}
+                style={{
+                  top: t.top,
+                  left: t.left,
+                  width: t.size,
+                  height: t.size,
+                  backgroundImage: `url('${t.img}')`,
+                  boxShadow: '0 10px 26px rgba(60,30,30,.28)',
+                  transform: heroReady ? 'scale(1)' : 'scale(0)',
+                }}
+              />
+            ))}
+
+            <div
+              className="hidden sm:block absolute h-[3px] rounded-full bg-white origin-right transition-all duration-700"
+              style={{ width: connLen, left: connLeft, top: activeCenterY - 1.5, transform: captionVisible ? 'scaleX(1)' : 'scaleX(0)' }}
+            />
+
+            <div
+              className="hidden sm:flex items-start gap-4 text-right flex-row-reverse absolute -translate-y-1/2 transition-all duration-700"
+              style={{ top: activeCenterY, left: Math.max(16, connLeft - 18 - capWidth), width: Math.max(180, capWidth) }}
+            >
+              <div
+                className="w-[3px] bg-white rounded-full shrink-0 origin-top transition-transform duration-500"
+                style={{ height: Math.max(84, vw * 0.065), transform: captionVisible ? 'scaleY(1)' : 'scaleY(0)' }}
+              />
+              <div
+                className="text-white transition-all duration-700"
+                style={{ clipPath: captionVisible ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)' }}
+              >
+                <h3 className="font-light text-[clamp(26px,2.75vw,40px)] leading-[1.08] drop-shadow mb-2 whitespace-nowrap">
+                  {t.captions[currentSlide].title}
+                </h3>
+                <p className="text-[clamp(12px,1vw,14.5px)] opacity-90 max-w-[260px] ml-auto leading-snug">
+                  {t.captions[currentSlide].desc}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Search Bar */}
+          <div
+            className="absolute left-1/2 bottom-[4vh] sm:bottom-[calc(20vh+2px)] w-[min(900px,calc(100%-32px))] z-[80] transition-all duration-1000"
+            style={{ transform: heroReady ? 'translate(-50%, 0)' : 'translate(-50%, 30px)', opacity: heroReady ? 1 : 0 }}
+          >
+            {searchError && (
+              <div className="mb-2.5 flex justify-center">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#1d1a1c] text-white px-4 py-1.5 text-[12px] font-medium shadow-lg">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#f39419]" />
+                  {searchError}
+                </span>
+              </div>
+            )}
+
+            <div className="relative w-full sm:h-[90px] rounded-[22px] sm:rounded-[26px] bg-white/95 backdrop-blur-md shadow-[0_18px_60px_rgba(120,70,60,.16)] grid grid-cols-2 sm:flex items-center p-2.5 sm:p-2.5 sm:pr-[18px] gap-1.5">
+              <button
+                type="button"
+                onClick={() => { setActiveField('dest'); setOpenPop(openPop === 'dest' ? null : 'dest'); }}
+                className={`sm:flex-[1.35] h-[62px] sm:h-[72px] rounded-[14px] flex items-start gap-2.5 p-3 sm:px-4 text-left transition cursor-pointer ${activeField === 'dest' ? 'bg-white shadow-[0_8px_24px_rgba(120,80,70,.14)]' : 'hover:bg-white'}`}
+              >
+                <MapPin className="w-4 h-4 mt-1 shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-[16px] sm:text-[20px] font-medium leading-tight truncate">{pickupLocation}</div>
+                  <div className="text-[12px] sm:text-[13px] text-[#8a7f83] truncate">{t.search.citySub}</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setActiveField('checkin'); setOpenPop(openPop === 'calendar' ? null : 'calendar'); }}
+                className={`sm:flex-1 h-[62px] sm:h-[72px] rounded-[14px] flex items-start gap-2.5 p-3 sm:px-4 text-left transition cursor-pointer ${
+                  searchError && !checkinDate ? 'ring-2 ring-[#f39419] bg-white' : activeField === 'checkin' ? 'bg-white shadow-[0_8px_24px_rgba(120,80,70,.14)]' : 'hover:bg-white'
+                }`}
+              >
+                <Calendar className="w-4 h-4 mt-1 shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-[16px] sm:text-[20px] font-medium leading-tight">{t.search.start}</div>
+                  <div className={`text-[12px] sm:text-[13px] truncate ${checkinDate ? 'text-[#1d1a1c] font-medium' : 'text-[#8a7f83]'}`}>
+                    {checkinDate ? fmtShort(checkinDate) : t.search.addDate}
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setActiveField('checkout'); setOpenPop(openPop === 'calendar' ? null : 'calendar'); }}
+                className={`sm:flex-1 h-[62px] sm:h-[72px] rounded-[14px] flex items-start gap-2.5 p-3 sm:px-4 text-left transition cursor-pointer ${
+                  searchError && !checkoutDate ? 'ring-2 ring-[#f39419] bg-white' : activeField === 'checkout' ? 'bg-white shadow-[0_8px_24px_rgba(120,80,70,.14)]' : 'hover:bg-white'
+                }`}
+              >
+                <Calendar className="w-4 h-4 mt-1 shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-[16px] sm:text-[20px] font-medium leading-tight">{t.search.end}</div>
+                  <div className={`text-[12px] sm:text-[13px] truncate ${checkoutDate ? 'text-[#1d1a1c] font-medium' : 'text-[#8a7f83]'}`}>
+                    {checkoutDate ? fmtShort(checkoutDate) : t.search.addDate}
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setActiveField('guests'); setOpenPop(openPop === 'guests' ? null : 'guests'); }}
+                className={`sm:flex-1 h-[62px] sm:h-[72px] rounded-[14px] flex items-start gap-2.5 p-3 sm:px-4 text-left transition cursor-pointer ${activeField === 'guests' ? 'bg-white shadow-[0_8px_24px_rgba(120,80,70,.14)]' : 'hover:bg-white'}`}
+              >
+                <Users className="w-4 h-4 mt-1 shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-[16px] sm:text-[20px] font-medium leading-tight">{t.search.pax}</div>
+                  <div className="text-[12px] sm:text-[13px] text-[#1d1a1c] font-medium truncate">{adults + children} {t.search.paxUnit}</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Cari armada"
+                onClick={() => {
+                  if (!checkinDate || !checkoutDate) {
+                    setSearchError(
+                      lang === 'en'
+                        ? 'Please select pickup & return dates first'
+                        : 'Pilih tanggal mulai & selesai sewa terlebih dahulu',
+                    );
+                    setOpenPop('calendar');
+                    return;
+                  }
+                  setSearchError(null);
+                  setOpenPop(null);
+                  document.getElementById('armada')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="col-span-2 sm:col-span-1 w-full sm:w-10 h-11 sm:h-10 rounded-[11px] bg-[#141213] hover:bg-[#f39419] text-white inline-flex items-center justify-center shrink-0 sm:ml-2 transition cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+
+              {/* Location Popover (opens upward so it never overlaps fleet cards) */}
+              {openPop === 'dest' && (
+                <div className="absolute bottom-[calc(100%+12px)] left-0 sm:left-2 w-[260px] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-2.5 z-[120] border border-black/5">
+                  {(lang === 'en'
+                    ? ['Medan City', 'Kualanamu Airport (KNO)', 'Berastagi', 'Lake Toba / Parapat']
+                    : ['Kota Medan', 'Bandara Kualanamu (KNO)', 'Berastagi', 'Danau Toba / Parapat']
+                  ).map((loc) => (
+                    <button
+                      key={loc}
+                      type="button"
+                      onClick={() => {
+                        setPickupLocation(loc);
+                        setOpenPop(null);
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition cursor-pointer ${
+                        pickupLocation === loc ? 'bg-[#1d1a1c] text-white' : 'text-[#1d1a1c] hover:bg-[#f7d9c6]/50'
+                      }`}
+                    >
+                      {loc}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* Calendar Popover (opens upward so it never overlaps #armada cards) */}
+              {openPop === 'calendar' && (
+                <div className="absolute bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 w-[286px] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-5 z-[120] border border-black/5">
+                  <div className="flex items-center justify-between mb-3.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (calMonth === 0) { setCalMonth(11); setCalYear((y) => y - 1); }
+                        else setCalMonth((m) => m - 1);
+                      }}
+                      className="w-7 h-7 rounded-full hover:bg-[#f5ebe5]"
+                    >
+                      &lsaquo;
+                    </button>
+                    <div className="text-[15px] font-semibold">{t.search.months[calMonth]} {calYear}</div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (calMonth === 11) { setCalMonth(0); setCalYear((y) => y + 1); }
+                        else setCalMonth((m) => m + 1);
+                      }}
+                      className="w-7 h-7 rounded-full hover:bg-[#f5ebe5]"
+                    >
+                      &rsaquo;
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-7 justify-center text-center text-[11px] font-semibold text-[#8a7f83] pb-1.5">
+                    {t.search.weekdays.map((d) => <span key={d}>{d}</span>)}
+                  </div>
+                  <div className="grid grid-cols-7 gap-y-1 justify-center">
+                    {Array.from({ length: startOffset }).map((_, i) => <span key={`e-${i}`} />)}
+                    {Array.from({ length: daysInMonth }).map((_, idx) => {
+                      const d = idx + 1;
+                      const dateObj = new Date(calYear, calMonth, d);
+                      const isStart = sameDay(dateObj, checkinDate);
+                      const isEnd = sameDay(dateObj, checkoutDate);
+                      const inRange = Boolean(checkinDate && checkoutDate && dateObj > checkinDate && dateObj < checkoutDate);
+                      const disabled = Boolean(checkinDate && !checkoutDate && dateObj < checkinDate);
+                      return (
+                        <button
+                          key={d}
+                          type="button"
+                          disabled={disabled}
+                          onClick={() => {
+                            if (!checkinDate || (checkinDate && checkoutDate)) {
+                              setCheckinDate(dateObj);
+                              setCheckoutDate(null);
+                              setSearchError(null);
+                              setActiveField('checkout');
+                            } else if (dateObj >= checkinDate) {
+                              setCheckoutDate(dateObj);
+                              setSearchError(null);
+                              setTimeout(() => setOpenPop('guests'), 160);
+                            }
+                          }}
+                          className={`w-[34px] h-[34px] text-[13px] font-medium rounded-[9px] flex items-center justify-center ${
+                            isStart || isEnd
+                              ? 'bg-[#141213] text-white font-semibold'
+                              : inRange
+                                ? 'bg-[#fbe7da] rounded-none'
+                                : disabled
+                                  ? 'text-[#ccc4c7]'
+                                  : 'hover:bg-[#fbe7da]'
+                          }`}
+                        >
+                          {d}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Guests Popover (opens upward cleanly) */}
+              {openPop === 'guests' && (
+                <div className="absolute bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-12 w-[min(280px,90vw)] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-5 z-[120] border border-black/5">
+                  <div className="flex items-center justify-between py-2.5">
+                    <div>
+                      <div className="text-[14.5px] font-semibold">{t.search.adults}</div>
+                      <div className="text-[12px] text-[#8a7f83]">{t.search.adultsSub}</div>
+                    </div>
+                    <div className="inline-flex items-center gap-3">
+                      <button type="button" onClick={() => setAdults((a) => Math.max(1, a - 1))} className="w-7 h-7 rounded-full border border-black/20 hover:bg-[#1d1a1c] hover:text-white">&minus;</button>
+                      <span className="text-[14.5px] font-semibold min-w-4 text-center">{adults}</span>
+                      <button type="button" onClick={() => setAdults((a) => a + 1)} className="w-7 h-7 rounded-full border border-black/20 hover:bg-[#1d1a1c] hover:text-white">+</button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between py-2.5 border-t border-black/10">
+                    <div>
+                      <div className="text-[14.5px] font-semibold">{t.search.children}</div>
+                      <div className="text-[12px] text-[#8a7f83]">{t.search.childrenSub}</div>
+                    </div>
+                    <div className="inline-flex items-center gap-3">
+                      <button type="button" onClick={() => setChildren((c) => Math.max(0, c - 1))} className="w-7 h-7 rounded-full border border-black/20 hover:bg-[#1d1a1c] hover:text-white">&minus;</button>
+                      <span className="text-[14.5px] font-semibold min-w-4 text-center">{children}</span>
+                      <button type="button" onClick={() => setChildren((c) => c + 1)} className="w-7 h-7 rounded-full border border-black/20 hover:bg-[#1d1a1c] hover:text-white">+</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Simple Fleet Grid */}
+        <section id="armada" className="relative z-[15] pt-8 sm:pt-0 -mt-[3vh] sm:-mt-[15vh] px-[var(--side-pad)] pb-12 sm:pb-16">
+          <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
+            <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c]">
+              {t.fleetSection.heading}
+            </h2>
+          </div>
+
+          <div className="flex gap-2 overflow-x-auto pb-2 mb-6">
+            {(['all', 'Hiace', 'Mini Bus', 'Bus Gedek', 'Mobil Premium'] as const).map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setActiveGroup(g)}
+                className={`shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold border transition cursor-pointer ${
+                  activeGroup === g
+                    ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
+                    : 'bg-white/65 text-[#5c5156] border-black/10 hover:bg-white'
+                }`}
+              >
+                {g === 'all'
+                  ? t.fleetSection.all
+                  : g === 'Hiace'
+                    ? t.fleetSection.hiace
+                    : g === 'Bus Gedek' && lang === 'en'
+                      ? 'Big Bus SHD'
+                      : g === 'Mobil Premium' && lang === 'en'
+                        ? 'Luxury Cars'
+                        : g}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {filteredFleet.map((u) => {
+              const isPicked = compareIds.includes(u.id);
+              return (
+                <article
+                  key={u.id}
+                  onClick={() => openFleetDetail(u)}
+                  className="bg-[#fffcf9] rounded-[18px] overflow-hidden border border-[#1d1a1c]/[0.08] shadow-[0_8px_24px_rgba(110,60,50,.06)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(110,60,50,.12)] transition-all duration-400 cursor-pointer group flex flex-col"
+                >
+                  <div className="aspect-[16/11] overflow-hidden bg-[#f4ece7]">
+                    <img
+                      src={u.img}
+                      alt={u.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8a7f83]">
+                        {u.category} &middot; {u.seats}
+                      </div>
+                      <h3 className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1">
+                        {u.name}
+                      </h3>
+                      <p className="text-[12.5px] text-[#5c5156] mt-1 line-clamp-1">
+                        {u.cabin}
+                      </p>
+                    </div>
+
+                    <div className="pt-3.5 mt-4 border-t border-black/[0.07] flex items-center justify-between gap-2">
+                      <div>
+                        <span className="text-[15px] font-semibold text-[#1d1a1c]">{u.price}</span>
+                        <span className="text-[11px] text-[#8a7f83]">{t.fleetSection.perDay}</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleCompare(u.id);
+                          }}
+                          className={`text-[11.5px] font-semibold transition cursor-pointer ${
+                            isPicked ? 'text-[#f39419]' : 'text-[#8a7f83] hover:text-[#1d1a1c]'
+                          }`}
+                        >
+                          {isPicked ? t.fleetSection.picked : t.fleetSection.compare}
+                        </button>
+                        <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">
+                          &rarr;
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Paket Rute Populer */}
+        <section id="layanan" className="px-[var(--side-pad)] py-10 sm:py-14">
+          <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.routesSection.heading}</h2>
+          <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">
+            {t.routesSection.subPrefix}<strong>{t.routesSection.subStrong1}</strong>{t.routesSection.subMid}<strong>{t.routesSection.subStrong2}</strong>.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            {t.routesSection.items.map((r) => (
+              <article key={r.title} className="bg-white/80 backdrop-blur-md border border-[#1d1a1c]/[0.07] rounded-[20px] p-5 shadow-[0_10px_30px_rgba(120,70,60,0.06)] flex flex-col justify-between gap-3 hover:-translate-y-1 transition-transform">
+                <div>
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-[#f7d9c6] text-[11px] font-bold uppercase">{r.badge}</span>
+                  <h3 className="font-serif-display text-[19px] mt-2.5">{r.title}</h3>
+                  <p className="text-[13px] text-[#5c5156] mt-1.5 leading-relaxed">{r.desc}</p>
+                </div>
+                <div className="text-[15px] font-bold pt-2.5 border-t border-black/10 flex justify-between">
+                  {r.price}<span className="text-[12px] font-medium text-[#5c5156]">{r.unit}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Testimoni */}
+        <section id="testimoni" className="px-[var(--side-pad)] py-10 sm:py-14">
+          <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.reviewsSection.heading}</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
+            {t.reviewsSection.items.map((rev) => (
+              <article key={rev.author} className="bg-white/80 backdrop-blur-md border border-[#1d1a1c]/[0.07] rounded-[20px] p-5 sm:p-6 shadow-[0_10px_30px_rgba(120,70,60,0.06)] flex flex-col gap-3">
+                <div className="text-[#f7c325] tracking-widest">★★★★★</div>
+                <p className="text-[14px] leading-relaxed text-[#5c5156] flex-1">{rev.quote}</p>
+                <div>
+                  <div className="text-[14px] font-bold">{rev.author}</div>
+                  <div className="text-[12px] text-[#8a7f83]">{rev.trip}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 5 SEO Blog Guides */}
+        <section id="blog" className="px-[var(--side-pad)] py-10 sm:py-14">
+          <div className="flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.blogSection.heading}</h2>
+              <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">{t.blogSection.sub}</p>
+            </div>
+          </div>
+
+          <div className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 mt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {BLOGS.map((post, idx) => (
+              <article
+                key={post.slug}
+                onClick={() => openBlog(post.slug)}
+                className={`shrink-0 w-[82vw] sm:w-[320px] lg:w-auto snap-start bg-white/85 backdrop-blur-md border border-[#1d1a1c]/[0.07] rounded-[20px] overflow-hidden shadow-[0_10px_30px_rgba(120,70,60,0.06)] hover:-translate-y-1 transition-transform cursor-pointer flex flex-col ${
+                  idx === 0 ? 'lg:col-span-2' : ''
+                }`}
+              >
+                <div className={`relative overflow-hidden bg-[#231e20] ${idx === 0 ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[16/10]'}`}>
+                  <img src={post.img} alt={post.title} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10.5px] font-bold uppercase tracking-wide text-[#1d1a1c]">
+                    {post.category}
+                  </span>
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="text-[11.5px] text-[#8a7f83] mb-1.5">{post.date} &middot; {post.readTime}</div>
+                    <h3 className="font-serif-display text-[19px] sm:text-[21px] leading-snug text-[#1d1a1c] mb-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-[13px] leading-relaxed text-[#5c5156] line-clamp-3">{post.excerpt}</p>
+                  </div>
+                  <div className="pt-3 border-t border-black/10 flex items-center justify-between text-[12.5px] font-semibold text-[#1d1a1c]">
+                    <span>{t.blogSection.readMore}</span>
+                    <span className="text-[#f39419]">{t.blogSection.fleetLabel} {post.recommendedUnitName} &rarr;</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="px-[var(--side-pad)] py-10 sm:py-14">
+          <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.faqSection.heading}</h2>
+          <div className="mt-6 grid gap-3 max-w-[860px]">
+            {t.faqSection.items.map((item) => (
+              <details key={item.q} open={'open' in item ? item.open : false} className="group bg-white/80 open:bg-white border border-[#1d1a1c]/[0.08] rounded-[16px] shadow-[0_6px_20px_rgba(120,70,60,0.04)]">
+                <summary className="px-5 py-4 text-[14.5px] sm:text-[15px] font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
+                  <span>{item.q}</span>
+                  <span className="text-[20px] font-normal text-[#8a7f83] group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="px-5 pb-4 text-[13.5px] sm:text-[14px] leading-relaxed text-[#5c5156]">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      {/* Layered Glass Footer */}
+      <Footer lang={lang} />
+
+      {/* Floating Compare Dock */}
+      {compareIds.length > 0 && (
+        <div className="fixed left-1/2 bottom-5 -translate-x-1/2 z-[960] bg-[#1d1a1c]/95 backdrop-blur-md text-white px-4 py-2.5 rounded-full flex items-center gap-3.5 shadow-2xl max-w-[calc(100%-32px)]">
+          <span className="text-[13px] font-medium truncate">
+            {compareIds.length === 1
+              ? `${FLEET[compareIds[0]].name} — ${t.fleetSection.pickOneMore}`
+              : `${FLEET[compareIds[0]].name} vs ${FLEET[compareIds[1]].name}`}
+          </span>
+          {compareIds.length === 2 && (
+            <button
+              type="button"
+              onClick={() => setCompareModalOpen(true)}
+              className="px-4 py-1.5 rounded-full bg-[#f39419] text-white text-[12.5px] font-bold shrink-0 cursor-pointer"
+            >
+              {t.fleetSection.compareBtn}
+            </button>
+          )}
+          <button type="button" onClick={() => setCompareIds([])} className="opacity-70 hover:opacity-100 px-1 cursor-pointer">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Compare Modal */}
+      {compareModalOpen && compareIds.length === 2 && (
+        <div
+          onClick={() => setCompareModalOpen(false)}
+          className="fixed inset-0 z-[1200] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div onClick={(e) => e.stopPropagation()} className="bg-white rounded-[22px] w-full max-w-[760px] p-4 sm:p-6 shadow-2xl">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-serif-display text-[24px]">{t.fleetSection.compareTitle}</h3>
+              <button type="button" onClick={() => setCompareModalOpen(false)} className="w-8 h-8 rounded-full bg-[#f4ece7] inline-flex items-center justify-center cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {compareIds.map((id) => {
+                const u = FLEET[id];
+                return (
+                  <div key={u.id}>
+                    <img src={u.img} alt={u.name} className="w-full aspect-[16/10] rounded-xl object-cover mb-3" />
+                    <div className="font-serif-display text-[17px] sm:text-[19px] mb-2">{u.name}</div>
+                    <div className="flex flex-col sm:flex-row sm:justify-between text-[12px] sm:text-[13px] py-1.5 border-b border-black/10">
+                      <span className="text-[#5c5156]">{t.fleetSection.category}</span><strong>{u.category}</strong>
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:justify-between text-[12px] sm:text-[13px] py-1.5 border-b border-black/10">
+                      <span className="text-[#5c5156]">{t.fleetSection.capacity}</span><strong>{u.seats}</strong>
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:justify-between text-[12px] sm:text-[13px] py-1.5 border-b border-black/10">
+                      <span className="text-[#5c5156]">{t.fleetSection.cabin}</span><strong>{u.cabin}</strong>
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:justify-between text-[12px] sm:text-[13px] py-1.5 border-b border-black/10">
+                      <span className="text-[#5c5156]">{t.fleetSection.rate}</span><strong>{u.price}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => bookViaWa(u)}
+                      className="mt-3.5 w-full h-10 rounded-full bg-[#f39419] text-white text-[13px] font-bold cursor-pointer"
+                    >
+                      {t.fleetSection.bookUnit}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Runway Car Detail Showcase (clicked car's own gallery) */}
+      {detailUnit && (
+        <CarDetailShowcase
+          lang={lang}
+          unit={detailUnit}
+          checkinText={checkinDate ? fmtFull(checkinDate) : (lang === 'en' ? 'Dec 22, 2026' : '22 Des 2026')}
+          checkoutText={checkoutDate ? fmtFull(checkoutDate) : (lang === 'en' ? 'Dec 27, 2026' : '27 Des 2026')}
+          initialDays={computedDays}
+          initialDateIso={computedDateIso}
+          paxCount={adults + children}
+          onClose={closeFleetDetail}
+          onBookWa={(u, details) => bookViaWa(u, details)}
+        />
+      )}
+
+      {/* Floating WhatsApp */}
+      {!detailUnit && (
+        <a
+          href={`https://wa.me/${WA_NUMBER}?text=Halo%20Haice%20Medan%2C%20saya%20ingin%20tanya%20ketersediaan%20armada%20sewa.`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat WhatsApp Haice Medan"
+          className="fixed right-5 bottom-5 z-[950] inline-flex items-center gap-2.5 p-3.5 sm:px-5 sm:py-3 rounded-full bg-[#1d1a1c] hover:bg-[#25a25a] text-white text-[13.5px] font-semibold shadow-2xl transition hover:-translate-y-0.5"
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span className="hidden sm:inline">{t.waFloat}</span>
+        </a>
+      )}
+    </div>
+  );
+}

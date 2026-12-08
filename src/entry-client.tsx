@@ -1,0 +1,25 @@
+import { StrictMode } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.tsx';
+import type { Lang } from './data/i18n.ts';
+
+const pathname = window.location.pathname;
+const isId =
+  pathname === '/id' ||
+  pathname.startsWith('/id/') ||
+  new URLSearchParams(window.location.search).get('lang') === 'id';
+const initialLang: Lang = isId ? 'id' : 'en';
+
+const blogMatch = pathname.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
+const initialBlogSlug = blogMatch ? blogMatch[1] : null;
+
+const fleetMatch = pathname.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
+const initialFleetSlug = fleetMatch ? fleetMatch[1] : null;
+
+hydrateRoot(
+  document.getElementById('root')!,
+  <StrictMode>
+    <App initialLang={initialLang} initialBlogSlug={initialBlogSlug} initialFleetSlug={initialFleetSlug} />
+  </StrictMode>,
+);
