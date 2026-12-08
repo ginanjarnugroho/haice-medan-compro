@@ -572,12 +572,13 @@ export default function App({
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Search Bar */}
-          <div
-            className="absolute left-1/2 bottom-[4vh] sm:bottom-[calc(20vh+2px)] w-[min(900px,calc(100%-32px))] z-[80] transition-all duration-1000"
-            style={{ transform: heroReady ? 'translate(-50%, 0)' : 'translate(-50%, 30px)', opacity: heroReady ? 1 : 0 }}
-          >
+        {/* Search Bar (straddles hero & fleet cleanly, outside hero overflow:hidden) */}
+        <div
+          className="relative z-[40] -mt-[11vh] sm:-mt-[15vh] mx-auto w-[min(900px,calc(100%-32px))] transition-all duration-1000"
+          style={{ transform: heroReady ? 'translateY(0)' : 'translateY(30px)', opacity: heroReady ? 1 : 0 }}
+        >
             {searchError && (
               <div className="mb-2.5 flex justify-center">
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#1d1a1c] text-white px-4 py-1.5 text-[12px] font-medium shadow-lg">
@@ -666,9 +667,9 @@ export default function App({
                 <Send className="w-4 h-4" />
               </button>
 
-              {/* Location Popover (opens upward so it never overlaps fleet cards) */}
+              {/* Location Popover */}
               {openPop === 'dest' && (
-                <div className="absolute bottom-[calc(100%+12px)] left-0 sm:left-2 w-[260px] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-2.5 z-[120] border border-black/5">
+                <div className="absolute top-[calc(100%+12px)] left-0 sm:left-2 w-[260px] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-2.5 z-[80] border border-black/5">
                   {(lang === 'en'
                     ? ['Medan City', 'Kualanamu Airport (KNO)', 'Berastagi', 'Lake Toba / Parapat']
                     : ['Kota Medan', 'Bandara Kualanamu (KNO)', 'Berastagi', 'Danau Toba / Parapat']
@@ -690,9 +691,9 @@ export default function App({
                 </div>
               )}
 
-              {/* Calendar Popover (opens upward so it never overlaps #armada cards) */}
+              {/* Calendar Popover */}
               {openPop === 'calendar' && (
-                <div className="absolute bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 w-[286px] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-5 z-[120] border border-black/5">
+                <div className="absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 w-[286px] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-5 z-[80] border border-black/5">
                   <div className="flex items-center justify-between mb-3.5">
                     <button
                       type="button"
@@ -763,9 +764,9 @@ export default function App({
                 </div>
               )}
 
-              {/* Guests Popover (opens upward cleanly) */}
+              {/* Guests Popover */}
               {openPop === 'guests' && (
-                <div className="absolute bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-12 w-[min(280px,90vw)] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-5 z-[120] border border-black/5">
+                <div className="absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-12 w-[min(280px,90vw)] bg-white rounded-[18px] shadow-[0_24px_60px_rgba(90,50,40,.22)] p-5 z-[80] border border-black/5">
                   <div className="flex items-center justify-between py-2.5">
                     <div>
                       <div className="text-[14.5px] font-semibold">{t.search.adults}</div>
@@ -791,11 +792,10 @@ export default function App({
                 </div>
               )}
             </div>
-          </div>
-        </section>
+        </div>
 
         {/* Simple Fleet Grid */}
-        <section id="armada" className="relative z-[15] pt-8 sm:pt-0 -mt-[3vh] sm:-mt-[15vh] px-[var(--side-pad)] pb-12 sm:pb-16">
+        <section id="armada" className="relative z-[15] pt-10 sm:pt-14 px-[var(--side-pad)] pb-12 sm:pb-16">
           <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
             <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c]">
               {t.fleetSection.heading}
