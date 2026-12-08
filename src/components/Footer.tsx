@@ -51,7 +51,13 @@ function FooterCard({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <div className="w-full px-[var(--side-pad)]">
+    <motion.div
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full px-[var(--side-pad)]"
+    >
       <div className="bg-[#f2dacb]/90 rounded-[32px] sm:rounded-[44px] border border-[#e6c7b4] shadow-[0_20px_50px_rgba(120,70,60,0.08)] overflow-hidden">
         <div className="bg-[#fffcf9] rounded-[26px] sm:rounded-[38px] m-1.5 sm:m-2 shadow-sm">
           <div className="p-6 sm:p-10 lg:p-12 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-12">
@@ -118,7 +124,7 @@ function FooterCard({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -152,17 +158,20 @@ function GlassText() {
       </svg>
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ opacity: 0, y: 34, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         className="relative"
       >
-        <h2
+        <motion.h2
+          animate={{ y: [0, -7, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           className="text-[min(24vw,320px)] font-bold tracking-normal leading-none select-none text-[#fffaf6] px-4"
           style={{ filter: 'url(#glass-effect)' }}
         >
           haice
-        </h2>
+        </motion.h2>
       </motion.div>
     </div>
   );

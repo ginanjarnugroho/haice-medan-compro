@@ -133,6 +133,8 @@ export default function App({
   const [activeGroup, setActiveGroup] = useState<'all' | FleetItem['group']>('all');
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
+  const [blogFilter, setBlogFilter] = useState<'all' | 'guides' | 'stories'>('all');
+  const [blogPage, setBlogPage] = useState(1);
 
   // Refs for smooth animation without re-renders
   const heroRef = useRef<HTMLElement>(null);
@@ -326,6 +328,16 @@ export default function App({
   };
 
   const filteredFleet = activeGroup === 'all' ? FLEET : FLEET.filter((u) => u.group === activeGroup);
+
+  const filteredBlogs = BLOGS.filter((b) => {
+    if (blogFilter === 'stories') return b.category === 'Storytelling';
+    if (blogFilter === 'guides') return b.category !== 'Storytelling';
+    return true;
+  });
+  const BLOGS_PER_PAGE = 4;
+  const totalBlogPages = Math.max(1, Math.ceil(filteredBlogs.length / BLOGS_PER_PAGE));
+  const safeBlogPage = Math.min(blogPage, totalBlogPages);
+  const pagedBlogs = filteredBlogs.slice((safeBlogPage - 1) * BLOGS_PER_PAGE, safeBlogPage * BLOGS_PER_PAGE);
 
   // Calendar grid
   const firstDay = new Date(calYear, calMonth, 1);
@@ -888,21 +900,35 @@ export default function App({
         </section>
 
         {/* Paket Rute Populer */}
-        <section id="layanan" className="px-[var(--side-pad)] py-10 sm:py-14">
-          <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.routesSection.heading}</h2>
-          <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">
-            {t.routesSection.subPrefix}<strong>{t.routesSection.subStrong1}</strong>{t.routesSection.subMid}<strong>{t.routesSection.subStrong2}</strong>.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-            {t.routesSection.items.map((r) => (
-              <article key={r.title} className="bg-white/80 backdrop-blur-md border border-[#1d1a1c]/[0.07] rounded-[20px] p-5 shadow-[0_10px_30px_rgba(120,70,60,0.06)] flex flex-col justify-between gap-3 hover:-translate-y-1 transition-transform">
+        <section id="layanan" className="px-[var(--side-pad)] py-10 sm:py-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.routesSection.heading}</h2>
+              <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">
+                {t.routesSection.subPrefix}<strong>{t.routesSection.subStrong1}</strong>{t.routesSection.subMid}<strong>{t.routesSection.subStrong2}</strong>.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-7">
+            {t.routesSection.items.map((r, idx) => (
+              <article
+                key={r.title}
+                onClick={() => openFleetDetail(FLEET[idx % FLEET.length])}
+                className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-all duration-300 cursor-pointer group"
+              >
                 <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-[#f7d9c6] text-[11px] font-bold uppercase">{r.badge}</span>
-                  <h3 className="font-serif-display text-[19px] mt-2.5">{r.title}</h3>
-                  <p className="text-[13px] text-[#5c5156] mt-1.5 leading-relaxed">{r.desc}</p>
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#8C431C]">
+                    {r.badge}
+                  </span>
+                  <h3 className="font-serif-display text-[20px] text-[#1d1a1c] mt-2 leading-snug">{r.title}</h3>
+                  <p className="text-[13px] text-[#5c5156] mt-2 leading-relaxed">{r.desc}</p>
                 </div>
-                <div className="text-[15px] font-bold pt-2.5 border-t border-black/10 flex justify-between">
-                  {r.price}<span className="text-[12px] font-medium text-[#5c5156]">{r.unit}</span>
+                <div className="pt-3.5 border-t border-black/[0.07] flex items-baseline justify-between">
+                  <div>
+                    <span className="text-[15.5px] font-semibold text-[#1d1a1c]">{r.price}</span>
+                    <span className="text-[11.5px] text-[#8a7f83] ml-1">{r.unit}</span>
+                  </div>
+                  <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                 </div>
               </article>
             ))}
@@ -910,77 +936,168 @@ export default function App({
         </section>
 
         {/* Testimoni */}
-        <section id="testimoni" className="px-[var(--side-pad)] py-10 sm:py-14">
+        <section id="testimoni" className="px-[var(--side-pad)] py-10 sm:py-16">
           <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.reviewsSection.heading}</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-7">
             {t.reviewsSection.items.map((rev) => (
-              <article key={rev.author} className="bg-white/80 backdrop-blur-md border border-[#1d1a1c]/[0.07] rounded-[20px] p-5 sm:p-6 shadow-[0_10px_30px_rgba(120,70,60,0.06)] flex flex-col gap-3">
-                <div className="text-[#f7c325] tracking-widest">★★★★★</div>
-                <p className="text-[14px] leading-relaxed text-[#5c5156] flex-1">{rev.quote}</p>
-                <div>
-                  <div className="text-[14px] font-bold">{rev.author}</div>
-                  <div className="text-[12px] text-[#8a7f83]">{rev.trip}</div>
+              <article key={rev.author} className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4">
+                <div className="space-y-3">
+                  <div className="text-[#f39419] text-[13px] tracking-[0.2em]">★★★★★</div>
+                  <p className="text-[14.5px] leading-relaxed text-[#3e373a]">{rev.quote}</p>
+                </div>
+                <div className="pt-3.5 border-t border-black/[0.07]">
+                  <div className="text-[14px] font-semibold text-[#1d1a1c]">{rev.author}</div>
+                  <div className="text-[12px] text-[#8a7f83] mt-0.5">{rev.trip}</div>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        {/* 5 SEO Blog Guides */}
-        <section id="blog" className="px-[var(--side-pad)] py-10 sm:py-14">
-          <div className="flex items-end justify-between gap-4 flex-wrap">
+        {/* 10 SEO Blog Guides & Stories with Filter + Pagination */}
+        <section id="blog" className="px-[var(--side-pad)] py-10 sm:py-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.blogSection.heading}</h2>
               <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">{t.blogSection.sub}</p>
             </div>
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {([
+                { id: 'all', label: lang === 'en' ? `All (${BLOGS.length})` : `Semua (${BLOGS.length})` },
+                { id: 'guides', label: lang === 'en' ? 'Travel Guides (5)' : 'Panduan Rute (5)' },
+                { id: 'stories', label: lang === 'en' ? 'Stories (5)' : 'Storytelling (5)' },
+              ] as const).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setBlogFilter(tab.id);
+                    setBlogPage(1);
+                  }}
+                  className={`shrink-0 px-4 py-2 rounded-full text-[12.5px] font-semibold border transition cursor-pointer ${
+                    blogFilter === tab.id
+                      ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
+                      : 'bg-white/70 text-[#5c5156] border-black/10 hover:bg-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 mt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {BLOGS.map((post, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-7">
+            {pagedBlogs.map((post) => (
               <article
                 key={post.slug}
                 onClick={() => openBlog(post.slug)}
-                className={`shrink-0 w-[82vw] sm:w-[320px] lg:w-auto snap-start bg-white/85 backdrop-blur-md border border-[#1d1a1c]/[0.07] rounded-[20px] overflow-hidden shadow-[0_10px_30px_rgba(120,70,60,0.06)] hover:-translate-y-1 transition-transform cursor-pointer flex flex-col ${
-                  idx === 0 ? 'lg:col-span-2' : ''
-                }`}
+                className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] overflow-hidden shadow-[0_8px_24px_rgba(110,60,50,0.05)] hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(110,60,50,0.11)] transition-all duration-300 cursor-pointer flex flex-col sm:flex-row group"
               >
-                <div className={`relative overflow-hidden bg-[#231e20] ${idx === 0 ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[16/10]'}`}>
-                  <img src={post.img} alt={post.title} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10.5px] font-bold uppercase tracking-wide text-[#1d1a1c]">
-                    {post.category}
-                  </span>
+                <div className="sm:w-[42%] aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#f4ece7] shrink-0">
+                  <img src={post.img} alt={post.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
-                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <div className="text-[11.5px] text-[#8a7f83] mb-1.5">{post.date} &middot; {post.readTime}</div>
-                    <h3 className="font-serif-display text-[19px] sm:text-[21px] leading-snug text-[#1d1a1c] mb-2">
+                    <div className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8C431C] mb-1.5">
+                      <span>{post.category}</span>
+                      <span className="text-black/25">&middot;</span>
+                      <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+                    </div>
+                    <h3 className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
                       {post.title}
                     </h3>
-                    <p className="text-[13px] leading-relaxed text-[#5c5156] line-clamp-3">{post.excerpt}</p>
+                    <p className="text-[13px] leading-relaxed text-[#5c5156] line-clamp-2">{post.excerpt}</p>
                   </div>
-                  <div className="pt-3 border-t border-black/10 flex items-center justify-between text-[12.5px] font-semibold text-[#1d1a1c]">
+                  <div className="pt-3 border-t border-black/[0.07] flex items-center justify-between text-[12px] font-semibold text-[#1d1a1c]">
                     <span>{t.blogSection.readMore}</span>
-                    <span className="text-[#f39419]">{t.blogSection.fleetLabel} {post.recommendedUnitName} &rarr;</span>
+                    <span className="text-[#8C431C]">{post.recommendedUnitName} &rarr;</span>
                   </div>
                 </div>
               </article>
             ))}
           </div>
+
+          {/* Blog Pagination Controls */}
+          {totalBlogPages > 1 && (
+            <div className="mt-8 flex items-center justify-center gap-2">
+              <button
+                type="button"
+                disabled={safeBlogPage <= 1}
+                onClick={() => {
+                  setBlogPage((p) => Math.max(1, p - 1));
+                  document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="px-4 h-9 rounded-full border border-black/15 bg-white text-[12.5px] font-semibold text-[#1d1a1c] disabled:opacity-40 hover:border-black/40 transition cursor-pointer disabled:cursor-default"
+              >
+                {lang === 'en' ? 'Prev' : 'Sebelumnya'}
+              </button>
+              {Array.from({ length: totalBlogPages }, (_, i) => i + 1).map((pageNum) => (
+                <button
+                  key={pageNum}
+                  type="button"
+                  onClick={() => {
+                    setBlogPage(pageNum);
+                    document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`w-9 h-9 rounded-full text-[12.5px] font-semibold border transition cursor-pointer ${
+                    safeBlogPage === pageNum
+                      ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
+                      : 'bg-white text-[#1d1a1c] border-black/15 hover:border-black/40'
+                  }`}
+                >
+                  {pageNum}
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={safeBlogPage >= totalBlogPages}
+                onClick={() => {
+                  setBlogPage((p) => Math.min(totalBlogPages, p + 1));
+                  document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="px-4 h-9 rounded-full border border-black/15 bg-white text-[12.5px] font-semibold text-[#1d1a1c] disabled:opacity-40 hover:border-black/40 transition cursor-pointer disabled:cursor-default"
+              >
+                {lang === 'en' ? 'Next' : 'Berikutnya'}
+              </button>
+            </div>
+          )}
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="px-[var(--side-pad)] py-10 sm:py-14">
-          <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.faqSection.heading}</h2>
-          <div className="mt-6 grid gap-3 max-w-[860px]">
-            {t.faqSection.items.map((item) => (
-              <details key={item.q} open={'open' in item ? item.open : false} className="group bg-white/80 open:bg-white border border-[#1d1a1c]/[0.08] rounded-[16px] shadow-[0_6px_20px_rgba(120,70,60,0.04)]">
-                <summary className="px-5 py-4 text-[14.5px] sm:text-[15px] font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
-                  <span>{item.q}</span>
-                  <span className="text-[20px] font-normal text-[#8a7f83] group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="px-5 pb-4 text-[13.5px] sm:text-[14px] leading-relaxed text-[#5c5156]">{item.a}</p>
-              </details>
-            ))}
+        {/* FAQ (2-Column Editorial Layout) */}
+        <section id="faq" className="px-[var(--side-pad)] py-10 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+            <div className="lg:sticky lg:top-24 space-y-3">
+              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
+                {lang === 'en' ? 'Quick Answers' : 'Informasi Sewa'}
+              </div>
+              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] leading-tight">{t.faqSection.heading}</h2>
+              <p className="text-[14px] text-[#5c5156] leading-relaxed">
+                {lang === 'en'
+                  ? 'Need a custom multi-day Lake Toba itinerary or corporate invoice? Chat with our Medan dispatch 24/7.'
+                  : 'Butuh itinerary khusus Danau Toba atau penawaran invoice perusahaan? Hubungi tim Medan kami 24 jam.'}
+              </p>
+              <a
+                href={`https://wa.me/${WA_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1d1a1c] hover:bg-[#25a25a] text-white px-5 py-2.5 text-[12.5px] font-semibold transition"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>+62 822-7750-8804</span>
+              </a>
+            </div>
+
+            <div className="grid gap-3">
+              {t.faqSection.items.map((item) => (
+                <details key={item.q} open={'open' in item ? item.open : false} className="group bg-[#fffcf9] open:bg-white border border-[#1d1a1c]/[0.08] rounded-[16px] shadow-[0_6px_20px_rgba(120,70,60,0.04)]">
+                  <summary className="px-5 py-4 text-[14.5px] sm:text-[15px] font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
+                    <span>{item.q}</span>
+                    <span className="text-[20px] font-normal text-[#8a7f83] group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p className="px-5 pb-4 text-[13.5px] sm:text-[14px] leading-relaxed text-[#5c5156]">{item.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       </main>
