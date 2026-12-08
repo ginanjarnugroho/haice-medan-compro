@@ -1,23 +1,7 @@
-import { Linkedin, Twitter, Instagram } from 'lucide-react';
+import { Instagram, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { COPY, type Lang } from '../data/i18n';
-
-function LogoIcon() {
-  return (
-    <div className="w-8 h-8 bg-[#f39419] rounded-[9px] flex items-center justify-center shadow-sm">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 20C4 20 4 14 10 10C16 6 20 4 20 4C20 4 18 8 14 14C10 20 4 20 4 20Z" fill="white" />
-        <path d="M4 20L10 14" stroke="white" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    </div>
-  );
-}
-
-const SOCIAL_ICONS = [
-  { name: 'LinkedIn', Icon: Linkedin },
-  { name: 'Twitter', Icon: Twitter },
-  { name: 'Instagram', Icon: Instagram },
-];
+import BrandLogo from './BrandLogo';
 
 function FooterCard({ lang }: { lang: Lang }) {
   const t = COPY[lang].footer;
@@ -63,8 +47,8 @@ function FooterCard({ lang }: { lang: Lang }) {
           <div className="p-6 sm:p-10 lg:p-12 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-12">
             {/* Brand Info */}
             <div className="col-span-2 space-y-5 sm:space-y-7">
-              <div className="flex items-center gap-2.5">
-                <LogoIcon />
+              <div className="flex items-center gap-3">
+                <BrandLogo size={34} />
                 <span className="text-[24px] sm:text-[26px] font-bold tracking-tight text-[#1d1a1c]">haice medan</span>
               </div>
 
@@ -73,16 +57,24 @@ function FooterCard({ lang }: { lang: Lang }) {
               </p>
 
               <div className="flex items-center gap-3">
-                {SOCIAL_ICONS.map(({ name, Icon }) => (
-                  <button
-                    key={name}
-                    type="button"
-                    aria-label={name}
-                    className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95 cursor-pointer"
-                  >
-                    <Icon className="w-4 h-4 text-[#1d1a1c]" />
-                  </button>
-                ))}
+                <a
+                  href="https://www.instagram.com/haicemedan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram Haice Medan"
+                  className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
+                >
+                  <Instagram className="w-4 h-4 text-[#1d1a1c]" />
+                </a>
+                <a
+                  href="https://wa.me/6282277508804"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Haice Medan"
+                  className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#1d1a1c]" />
+                </a>
               </div>
             </div>
 

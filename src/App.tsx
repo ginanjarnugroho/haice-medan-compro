@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { MapPin, Calendar, Users, Send, Globe, Menu, User, ChevronDown, MessageCircle, X } from 'lucide-react';
+import { MapPin, Calendar, Users, Send, Globe, Menu, MessageCircle, X } from 'lucide-react';
 import Footer from './components/Footer';
+import BrandLogo from './components/BrandLogo';
 import CarDetailShowcase, { type BookingDetails } from './components/CarDetailShowcase';
 import BlogDetailPage from './components/BlogDetailPage';
 import { getFleet, type FleetItem } from './data/fleet';
@@ -133,6 +134,7 @@ export default function App({
   const [activeGroup, setActiveGroup] = useState<'all' | FleetItem['group']>('all');
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [blogFilter, setBlogFilter] = useState<'all' | 'guides' | 'stories'>('all');
   const [blogPage, setBlogPage] = useState(1);
 
@@ -387,26 +389,21 @@ export default function App({
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navbar */}
-      <header className={`hm-navbar ${navSolid || detailUnit ? 'is-solid' : ''}`}>
-        <div className="flex items-center">
-          <button
-            type="button"
-            onClick={() => {
-              closeFleetDetail();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="font-light text-[26px] tracking-tight whitespace-nowrap cursor-pointer"
-          >
-            Haice Medan
-          </button>
-          <span className="hidden sm:inline-block w-px h-[42px] bg-current opacity-45 mx-7" />
-          <button type="button" className="hidden sm:inline-flex items-center gap-1.5 text-[12.5px] font-medium opacity-90">
-            <span>{t.nav.charter}</span>
-            <ChevronDown className="w-3.5 h-3.5" />
-          </button>
-        </div>
+      <header className={`hm-navbar ${navSolid || detailUnit || mobileMenuOpen ? 'is-solid' : ''}`}>
+        <button
+          type="button"
+          onClick={() => {
+            closeFleetDetail();
+            setMobileMenuOpen(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="inline-flex items-center gap-2.5 font-light text-[22px] sm:text-[25px] tracking-tight whitespace-nowrap cursor-pointer"
+        >
+          <BrandLogo size={30} />
+          <span>Haice Medan</span>
+        </button>
 
-        <nav className="hidden lg:flex items-center gap-11" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-10" aria-label="Primary">
           <a href="#armada" className="hm-nav-link">{t.nav.fleet}</a>
           <a href="#layanan" className="hm-nav-link">{t.nav.routes}</a>
           <a href="#blog" className="hm-nav-link">{t.nav.blog}</a>
@@ -414,24 +411,59 @@ export default function App({
           <a href="#kontak" className="hm-nav-link">{t.nav.contact}</a>
         </nav>
 
-        <div className="flex items-center gap-4 sm:gap-5">
-          <a href="#kontak" className="hidden lg:inline text-[14px] font-medium">{t.nav.partner}</a>
+        <div className="flex items-center gap-3 sm:gap-4">
           <button
             type="button"
             onClick={toggleLanguage}
             aria-label="Switch language (ID / EN)"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-current/35 text-[11.5px] font-bold tracking-wider uppercase hover:bg-white/15 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-current/30 text-[11.5px] font-bold tracking-wider uppercase hover:bg-white/15 transition cursor-pointer"
           >
-            <Globe className="w-4 h-4 stroke-[1.6]" />
+            <Globe className="w-3.5 h-3.5 stroke-[1.7]" />
             <span>{lang.toUpperCase()}</span>
           </button>
-          <button type="button" aria-label="Menu akun" className="inline-flex items-center gap-2.5 px-2.5 py-1.5 border-[1.5px] border-current rounded-[9px]">
-            <Menu className="w-4 h-4" />
-            <span className="w-[22px] h-[22px] rounded-full bg-current flex items-center justify-center">
-              <User className="w-3 h-3 text-[#f7d9c6]" />
-            </span>
+
+          <a
+            href={`https://wa.me/${WA_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1d1a1c] text-white text-[12.5px] font-semibold hover:bg-[#25a25a] transition"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>{lang === 'en' ? 'Book Now' : 'Pesan'}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/30 cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden absolute top-[74px] left-0 right-0 bg-[#fffcf9] border-b border-black/10 shadow-xl px-6 py-5 flex flex-col gap-3 text-[#1d1a1c]">
+            {[
+              { label: t.nav.fleet, href: '#armada' },
+              { label: t.nav.routes, href: '#layanan' },
+              { label: t.nav.blog, href: '#blog' },
+              { label: t.nav.faq, href: '#faq' },
+              { label: t.nav.contact, href: '#kontak' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2 text-[15px] font-semibold border-b border-black/[0.06] last:border-b-0"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        )}
       </header>
 
       <main className="flex-1">
