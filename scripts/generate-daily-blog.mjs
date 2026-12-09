@@ -106,8 +106,9 @@ Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 
 Ensure rates match Haice Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day).`;
 
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const geminiRes = await fetch(
-  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+  `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
   {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
