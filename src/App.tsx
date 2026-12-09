@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { MapPin, Calendar, Users, Send, Globe, Menu, MessageCircle, X } from 'lucide-react';
+import { MapPin, Calendar, Users, Send, MessageCircle, X } from 'lucide-react';
 import Footer from './components/Footer';
-import BrandLogo from './components/BrandLogo';
+import SiteNavbar, { type ActivePage } from './components/SiteNavbar';
+import {
+  PageHeroHeader,
+  RoutesPageContent,
+  BlogHubPageContent,
+  FaqPageContent,
+  ContactPageContent,
+} from './components/SubPages';
 import CarDetailShowcase, { type BookingDetails } from './components/CarDetailShowcase';
 import BlogDetailPage from './components/BlogDetailPage';
 import AdminCmsPage from './components/AdminCmsPage';
@@ -28,16 +35,19 @@ const sameDay = (a: Date | null, b: Date | null) =>
 
 export default function App({
   initialLang = 'en',
+  initialPage = 'home',
   initialBlogSlug = null,
   initialFleetSlug = null,
   initialAdmin = false,
 }: {
   initialLang?: Lang;
+  initialPage?: ActivePage;
   initialBlogSlug?: string | null;
   initialFleetSlug?: string | null;
   initialAdmin?: boolean;
 }) {
   const [lang, setLang] = useState<Lang>(initialLang);
+  const [activePage, setActivePage] = useState<ActivePage>(initialPage);
   const [adminMode, setAdminMode] = useState<boolean>(initialAdmin);
   const [activeBlogSlug, setActiveBlogSlug] = useState<string | null>(initialBlogSlug);
   const [detailUnitSlug, setDetailUnitSlug] = useState<string | null>(initialFleetSlug);
@@ -50,12 +60,34 @@ export default function App({
   const fmtShort = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]}`;
   const fmtFull = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]} ${d.getFullYear()}`;
 
+  const getPageTitle = (page: ActivePage, l: Lang) => {
+    if (page === 'fleet') return l === 'en' ? 'Fleet & Rates — Hiace & Bus Rental | Haice Medan' : 'Armada & Harga Sewa Hiace Medan | Haice Medan';
+    if (page === 'routes') return l === 'en' ? 'Routes & Tour Rates | Haice Medan' : 'Rute & Tarif Paket Wisata | Haice Medan';
+    if (page === 'blog') return l === 'en' ? 'Medan & Lake Toba Travel Blog | Haice Medan' : 'Blog Wisata Medan & Danau Toba | Haice Medan';
+    if (page === 'faq') return l === 'en' ? 'Rental FAQ & Terms | Haice Medan' : 'FAQ & Ketentuan Sewa | Haice Medan';
+    if (page === 'contact') return l === 'en' ? 'Contact & 24/7 WhatsApp Dispatch | Haice Medan' : 'Kontak & Booking WhatsApp 24 Jam | Haice Medan';
+    return COPY[l].metaTitle;
+  };
+
+  const navigateTo = (page: ActivePage) => {
+    setActiveBlogSlug(null);
+    setDetailUnitSlug(null);
+    setActivePage(page);
+    if (typeof window !== 'undefined') {
+      const prefix = lang === 'id' ? '/id' : '';
+      const path = page === 'home' ? (lang === 'id' ? '/id' : '/') : `${prefix}/${page}`;
+      window.history.pushState({ page, lang }, '', path);
+      document.title = getPageTitle(page, lang);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const openBlog = (slug: string) => {
     setActiveBlogSlug(slug);
     const targetBlog = BLOGS.find((b) => b.slug === slug);
     if (typeof window !== 'undefined') {
       const path = lang === 'en' ? `/blog/${slug}` : `/id/blog/${slug}`;
-      window.history.pushState({ blogSlug: slug, lang }, '', path);
+      window.history.pushState({ blogSlug: slug, lang, page: activePage }, '', path);
       if (targetBlog) document.title = targetBlog.metaTitle;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -64,9 +96,11 @@ export default function App({
   const closeBlog = () => {
     setActiveBlogSlug(null);
     if (typeof window !== 'undefined') {
-      const path = lang === 'en' ? '/' : '/id';
-      window.history.pushState({ blogSlug: null, lang }, '', path);
-      document.title = COPY[lang].metaTitle;
+      const backPage = activePage === 'blog' ? 'blog' : 'home';
+      const prefix = lang === 'id' ? '/id' : '';
+      const path = backPage === 'home' ? (lang === 'id' ? '/id' : '/') : `${prefix}/${backPage}`;
+      window.history.pushState({ blogSlug: null, lang, page: backPage }, '', path);
+      document.title = getPageTitle(backPage, lang);
     }
   };
 
@@ -74,7 +108,7 @@ export default function App({
     setDetailUnitSlug(u.slug);
     if (typeof window !== 'undefined') {
       const path = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
-      window.history.pushState({ fleetSlug: u.slug, lang }, '', path);
+      window.history.pushState({ fleetSlug: u.slug, lang, page: activePage }, '', path);
       document.title = `${u.name} (${u.seats}) — Haice Medan`;
     }
   };
@@ -82,15 +116,14 @@ export default function App({
   const closeFleetDetail = () => {
     setDetailUnitSlug(null);
     if (typeof window !== 'undefined') {
+      const prefix = lang === 'id' ? '/id' : '';
       const path = activeBlog
-        ? lang === 'en'
-          ? `/blog/${activeBlog.slug}`
-          : `/id/blog/${activeBlog.slug}`
-        : lang === 'en'
-          ? '/'
-          : '/id';
-      window.history.pushState({ fleetSlug: null, blogSlug: activeBlog?.slug || null, lang }, '', path);
-      document.title = activeBlog ? activeBlog.metaTitle : COPY[lang].metaTitle;
+        ? `${prefix}/blog/${activeBlog.slug}`
+        : activePage === 'home'
+          ? (lang === 'id' ? '/id' : '/')
+          : `${prefix}/${activePage}`;
+      window.history.pushState({ fleetSlug: null, blogSlug: activeBlog?.slug || null, lang, page: activePage }, '', path);
+      document.title = activeBlog ? activeBlog.metaTitle : getPageTitle(activePage, lang);
     }
   };
 
@@ -102,14 +135,15 @@ export default function App({
     setActiveBlogSlug(nextSlug);
     if (typeof window !== 'undefined') {
       document.documentElement.lang = next;
+      const prefix = next === 'id' ? '/id' : '';
       if (detailUnitSlug) {
-        window.history.pushState({}, '', next === 'en' ? `/fleet/${detailUnitSlug}` : `/id/fleet/${detailUnitSlug}`);
+        window.history.pushState({}, '', `${prefix}/fleet/${detailUnitSlug}`);
       } else if (nextSlug && nextBlogs[currentIdx]) {
         document.title = nextBlogs[currentIdx].metaTitle;
-        window.history.pushState({}, '', next === 'en' ? `/blog/${nextSlug}` : `/id/blog/${nextSlug}`);
+        window.history.pushState({}, '', `${prefix}/blog/${nextSlug}`);
       } else {
-        document.title = COPY[next].metaTitle;
-        window.history.pushState({}, '', next === 'en' ? '/' : '/id');
+        document.title = getPageTitle(activePage, next);
+        window.history.pushState({}, '', activePage === 'home' ? (next === 'id' ? '/id' : '/') : `${prefix}/${activePage}`);
       }
     }
   };
@@ -138,7 +172,6 @@ export default function App({
   const [activeGroup, setActiveGroup] = useState<'all' | FleetItem['group']>('all');
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [blogFilter, setBlogFilter] = useState<'all' | 'guides' | 'stories'>('all');
   const [blogPage, setBlogPage] = useState(1);
 
@@ -160,7 +193,10 @@ export default function App({
       const nextLang: Lang = isId ? 'id' : 'en';
       const blogMatch = p.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
       const fleetMatch = p.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
+      const pageMatch = p.match(/^\/(?:id\/)?(fleet|routes|blog|faq|contact)\/?$/);
+      const nextPage: ActivePage = pageMatch ? (pageMatch[1] as ActivePage) : 'home';
       setLang(nextLang);
+      setActivePage(nextPage);
       setActiveBlogSlug(blogMatch ? blogMatch[1] : null);
       setDetailUnitSlug(fleetMatch ? fleetMatch[1] : null);
       document.documentElement.lang = nextLang;
@@ -335,16 +371,6 @@ export default function App({
 
   const filteredFleet = activeGroup === 'all' ? FLEET : FLEET.filter((u) => u.group === activeGroup);
 
-  const filteredBlogs = BLOGS.filter((b) => {
-    if (blogFilter === 'stories') return b.category === 'Storytelling';
-    if (blogFilter === 'guides') return b.category !== 'Storytelling';
-    return true;
-  });
-  const BLOGS_PER_PAGE = 4;
-  const totalBlogPages = Math.max(1, Math.ceil(filteredBlogs.length / BLOGS_PER_PAGE));
-  const safeBlogPage = Math.min(blogPage, totalBlogPages);
-  const pagedBlogs = filteredBlogs.slice((safeBlogPage - 1) * BLOGS_PER_PAGE, safeBlogPage * BLOGS_PER_PAGE);
-
   // Calendar grid
   const firstDay = new Date(calYear, calMonth, 1);
   const startOffset = (firstDay.getDay() + 6) % 7;
@@ -422,88 +448,18 @@ export default function App({
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Navbar */}
-      <header className={`hm-navbar ${navSolid || detailUnit || mobileMenuOpen ? 'is-solid' : ''}`}>
-        <button
-          type="button"
-          onClick={() => {
-            closeFleetDetail();
-            setMobileMenuOpen(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="inline-flex items-center gap-2.5 font-light text-[22px] sm:text-[25px] tracking-tight whitespace-nowrap cursor-pointer"
-        >
-          <BrandLogo size={30} />
-          <span>Haice Medan</span>
-        </button>
-
-        <nav className="hidden lg:flex items-center gap-10" aria-label="Primary">
-          <a href="#armada" className="hm-nav-link">{t.nav.fleet}</a>
-          <a href="#layanan" className="hm-nav-link">{t.nav.routes}</a>
-          <a href="#blog" className="hm-nav-link">{t.nav.blog}</a>
-          <a href="#faq" className="hm-nav-link">{t.nav.faq}</a>
-          <a href="#kontak" className="hm-nav-link">{t.nav.contact}</a>
-        </nav>
-
-        <div className="flex items-center gap-3 sm:gap-4">
-          <a
-            href={lang === 'en' ? '/id' : '/'}
-            onClick={(e) => {
-              e.preventDefault();
-              toggleLanguage();
-            }}
-            aria-label="Switch language (ID / EN)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-current/30 text-[11.5px] font-bold tracking-wider uppercase hover:bg-white/15 transition cursor-pointer"
-          >
-            <Globe className="w-3.5 h-3.5 stroke-[1.7]" />
-            <span>{lang.toUpperCase()}</span>
-          </a>
-
-          <a
-            href={`https://wa.me/${WA_NUMBER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1d1a1c] text-white text-[12.5px] font-semibold hover:bg-[#25a25a] transition"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>{lang === 'en' ? 'Book Now' : 'Pesan'}</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/30 cursor-pointer"
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden absolute top-[74px] left-0 right-0 bg-[#fffcf9] border-b border-black/10 shadow-xl px-6 py-5 flex flex-col gap-3 text-[#1d1a1c]">
-            {[
-              { label: t.nav.fleet, href: '#armada' },
-              { label: t.nav.routes, href: '#layanan' },
-              { label: t.nav.blog, href: '#blog' },
-              { label: t.nav.faq, href: '#faq' },
-              { label: t.nav.contact, href: '#kontak' },
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-[15px] font-semibold border-b border-black/[0.06] last:border-b-0"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        )}
-      </header>
+      <SiteNavbar
+        lang={lang}
+        activePage={activePage}
+        solid={activePage !== 'home' || navSolid || Boolean(detailUnit)}
+        onNavigate={navigateTo}
+        onToggleLanguage={toggleLanguage}
+        waNumber={WA_NUMBER}
+      />
 
       <main className="flex-1">
+        {activePage === 'home' && (
+          <>
         {/* Cinematic 3-Slide Hero */}
         <section ref={heroRef} id="hero" className={`hm-hero ${heroReady ? 'is-ready' : ''}`}>
           <div ref={slideStackRef} className="absolute inset-0 will-change-transform">
@@ -877,12 +833,23 @@ export default function App({
             </div>
         </div>
 
-        {/* Simple Fleet Grid */}
+        {/* Simple Fleet Grid (Featured 4 on Home) */}
         <section id="armada" className="relative z-[15] pt-10 sm:pt-14 px-[var(--side-pad)] pb-12 sm:pb-16">
           <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
             <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c]">
               {t.fleetSection.heading}
             </h2>
+            <a
+              href={lang === 'en' ? '/fleet' : '/id/fleet'}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('fleet');
+              }}
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8C431C] hover:underline"
+            >
+              <span>{lang === 'en' ? 'View All Fleet' : 'Lihat Semua Armada'}</span>
+              <span>&rarr;</span>
+            </a>
           </div>
 
           <div className="flex gap-2 overflow-x-auto pb-2 mb-6">
@@ -911,7 +878,7 @@ export default function App({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {filteredFleet.map((u) => {
+            {filteredFleet.slice(0, 4).map((u) => {
               const isPicked = compareIds.includes(u.id);
               const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
               return (
@@ -983,7 +950,7 @@ export default function App({
           </div>
         </section>
 
-        {/* Paket Rute Populer */}
+        {/* Paket Rute Populer (Featured 2 on Home) */}
         <section id="layanan" className="px-[var(--side-pad)] py-10 sm:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -992,9 +959,20 @@ export default function App({
                 {t.routesSection.subPrefix}<strong>{t.routesSection.subStrong1}</strong>{t.routesSection.subMid}<strong>{t.routesSection.subStrong2}</strong>.
               </p>
             </div>
+            <a
+              href={lang === 'en' ? '/routes' : '/id/routes'}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('routes');
+              }}
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8C431C] hover:underline shrink-0"
+            >
+              <span>{lang === 'en' ? 'View All Routes' : 'Lihat Semua Rute'}</span>
+              <span>&rarr;</span>
+            </a>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-7">
-            {t.routesSection.items.map((r, idx) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-7">
+            {t.routesSection.items.slice(0, 2).map((r, idx) => {
               const targetUnit = FLEET[idx % FLEET.length];
               const routeHref = lang === 'en' ? `/fleet/${targetUnit.slug}` : `/id/fleet/${targetUnit.slug}`;
               return (
@@ -1046,40 +1024,28 @@ export default function App({
           </div>
         </section>
 
-        {/* 10 SEO Blog Guides & Stories with Filter + Pagination */}
+        {/* Latest 2 Blog Guides & Stories on Home */}
         <section id="blog" className="px-[var(--side-pad)] py-10 sm:py-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.blogSection.heading}</h2>
               <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">{t.blogSection.sub}</p>
             </div>
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {([
-                { id: 'all', label: lang === 'en' ? `All (${BLOGS.length})` : `Semua (${BLOGS.length})` },
-                { id: 'guides', label: lang === 'en' ? 'Travel Guides (5)' : 'Panduan Rute (5)' },
-                { id: 'stories', label: lang === 'en' ? 'Stories (5)' : 'Storytelling (5)' },
-              ] as const).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setBlogFilter(tab.id);
-                    setBlogPage(1);
-                  }}
-                  className={`shrink-0 px-4 py-2 rounded-full text-[12.5px] font-semibold border transition cursor-pointer ${
-                    blogFilter === tab.id
-                      ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
-                      : 'bg-white/70 text-[#5c5156] border-black/10 hover:bg-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            <a
+              href={lang === 'en' ? '/blog' : '/id/blog'}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('blog');
+              }}
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8C431C] hover:underline shrink-0"
+            >
+              <span>{lang === 'en' ? 'Read All Articles' : 'Baca Semua Artikel'}</span>
+              <span>&rarr;</span>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-7">
-            {pagedBlogs.map((post) => {
+            {BLOGS.slice(0, 2).map((post) => {
               const blogHref = lang === 'en' ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
               return (
                 <a
@@ -1115,51 +1081,6 @@ export default function App({
               );
             })}
           </div>
-
-          {/* Blog Pagination Controls */}
-          {totalBlogPages > 1 && (
-            <div className="mt-8 flex items-center justify-center gap-2">
-              <button
-                type="button"
-                disabled={safeBlogPage <= 1}
-                onClick={() => {
-                  setBlogPage((p) => Math.max(1, p - 1));
-                  document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="px-4 h-9 rounded-full border border-black/15 bg-white text-[12.5px] font-semibold text-[#1d1a1c] disabled:opacity-40 hover:border-black/40 transition cursor-pointer disabled:cursor-default"
-              >
-                {lang === 'en' ? 'Prev' : 'Sebelumnya'}
-              </button>
-              {Array.from({ length: totalBlogPages }, (_, i) => i + 1).map((pageNum) => (
-                <button
-                  key={pageNum}
-                  type="button"
-                  onClick={() => {
-                    setBlogPage(pageNum);
-                    document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className={`w-9 h-9 rounded-full text-[12.5px] font-semibold border transition cursor-pointer ${
-                    safeBlogPage === pageNum
-                      ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
-                      : 'bg-white text-[#1d1a1c] border-black/15 hover:border-black/40'
-                  }`}
-                >
-                  {pageNum}
-                </button>
-              ))}
-              <button
-                type="button"
-                disabled={safeBlogPage >= totalBlogPages}
-                onClick={() => {
-                  setBlogPage((p) => Math.min(totalBlogPages, p + 1));
-                  document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="px-4 h-9 rounded-full border border-black/15 bg-white text-[12.5px] font-semibold text-[#1d1a1c] disabled:opacity-40 hover:border-black/40 transition cursor-pointer disabled:cursor-default"
-              >
-                {lang === 'en' ? 'Next' : 'Berikutnya'}
-              </button>
-            </div>
-          )}
         </section>
 
         {/* FAQ (2-Column Editorial Layout) */}
@@ -1199,10 +1120,146 @@ export default function App({
             </div>
           </div>
         </section>
+          </>
+        )}
+
+        {activePage === 'fleet' && (
+          <>
+            <PageHeroHeader
+              eyebrow={lang === 'en' ? 'Medan Chauffeur Fleet' : 'Armada Resmi Medan'}
+              title={lang === 'en' ? 'Complete Fleet & Daily Rates' : 'Daftar Armada & Harga Sewa'}
+              subtitle={
+                lang === 'en'
+                  ? 'Choose from Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Big Bus SHD, and Alphard VIP. All units include a licensed Medan chauffeur.'
+                  : 'Pilih unit Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Bus Pariwisata SHD, hingga Alphard VIP lengkap dengan sopir berpengalaman.'
+              }
+            />
+            <section id="armada" className="relative z-[15] pt-8 sm:pt-10 px-[var(--side-pad)] pb-12 sm:pb-16">
+              <div className="flex gap-2 overflow-x-auto pb-2 mb-6">
+                {(['all', 'Hiace', 'Mini Bus', 'Bus Gedek', 'Mobil Premium'] as const).map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => setActiveGroup(g)}
+                    className={`shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold border transition cursor-pointer ${
+                      activeGroup === g
+                        ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
+                        : 'bg-white/65 text-[#5c5156] border-black/10 hover:bg-white'
+                    }`}
+                  >
+                    {g === 'all'
+                      ? t.fleetSection.all
+                      : g === 'Hiace'
+                        ? t.fleetSection.hiace
+                        : g === 'Bus Gedek' && lang === 'en'
+                          ? 'Big Bus SHD'
+                          : g === 'Mobil Premium' && lang === 'en'
+                            ? 'Luxury Cars'
+                            : g}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                {filteredFleet.map((u) => {
+                  const isPicked = compareIds.includes(u.id);
+                  const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
+                  return (
+                    <article
+                      key={u.id}
+                      className="bg-[#fffcf9] rounded-[18px] overflow-hidden border border-[#1d1a1c]/[0.08] shadow-[0_8px_24px_rgba(110,60,50,.06)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(110,60,50,.12)] transition-all duration-400 group flex flex-col"
+                    >
+                      <a
+                        href={fleetHref}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openFleetDetail(u);
+                        }}
+                        className="block flex-1"
+                      >
+                        <div className="aspect-[16/11] overflow-hidden bg-[#f4ece7]">
+                          <img
+                            src={u.img}
+                            alt={u.name}
+                            width={800}
+                            height={550}
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="p-4 sm:p-5 pb-0 sm:pb-0">
+                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8a7f83]">
+                            {u.category} &middot; {u.seats}
+                          </div>
+                          <h2 className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1 group-hover:underline">
+                            {u.name}
+                          </h2>
+                          <p className="text-[12.5px] text-[#5c5156] mt-1 line-clamp-1">
+                            {u.cabin}
+                          </p>
+                        </div>
+                      </a>
+                      <div className="p-4 sm:p-5 pt-3.5 sm:pt-3.5 mt-4 border-t border-black/[0.07] flex items-center justify-between gap-2">
+                        <div>
+                          <span className="text-[15px] font-semibold text-[#1d1a1c]">{u.price}</span>
+                          <span className="text-[11px] text-[#8a7f83]">{t.fleetSection.perDay}</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(u.id)}
+                            className={`text-[11.5px] font-semibold transition cursor-pointer ${
+                              isPicked ? 'text-[#f39419]' : 'text-[#8a7f83] hover:text-[#1d1a1c]'
+                            }`}
+                          >
+                            {isPicked ? t.fleetSection.picked : t.fleetSection.compare}
+                          </button>
+                          <a
+                            href={fleetHref}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              openFleetDetail(u);
+                            }}
+                            aria-label={`View ${u.name}`}
+                            className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform"
+                          >
+                            &rarr;
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          </>
+        )}
+
+        {activePage === 'routes' && (
+          <RoutesPageContent lang={lang} fleet={FLEET} onOpenFleetDetail={openFleetDetail} />
+        )}
+
+        {activePage === 'blog' && (
+          <BlogHubPageContent
+            lang={lang}
+            blogs={BLOGS}
+            blogFilter={blogFilter}
+            setBlogFilter={setBlogFilter}
+            blogPage={blogPage}
+            setBlogPage={setBlogPage}
+            onOpenBlog={openBlog}
+          />
+        )}
+
+        {activePage === 'faq' && <FaqPageContent lang={lang} waNumber={WA_NUMBER} />}
+
+        {activePage === 'contact' && (
+          <ContactPageContent lang={lang} fleet={FLEET} waNumber={WA_NUMBER} />
+        )}
       </main>
 
       {/* Layered Glass Footer */}
-      <Footer lang={lang} />
+      <Footer lang={lang} onNavigate={navigateTo} />
 
       {/* Floating Compare Dock */}
       {compareIds.length > 0 && (

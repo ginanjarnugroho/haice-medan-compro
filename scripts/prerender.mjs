@@ -27,6 +27,7 @@ for (const routePath of allRoutes) {
   const lang = isId ? 'id' : 'en';
   const blogMatch = routePath.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
   const fleetMatch = routePath.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
+  const pageMatch = routePath.match(/^\/(?:id\/)?(fleet|routes|blog|faq|contact)\/?$/);
 
   const {
     html: appHtml,
@@ -39,6 +40,7 @@ for (const routePath of allRoutes) {
     jsonLd,
   } = render({
     lang,
+    page: pageMatch ? pageMatch[1] : 'home',
     blogSlug: blogMatch ? blogMatch[1] : null,
     fleetSlug: fleetMatch ? fleetMatch[1] : null,
   });

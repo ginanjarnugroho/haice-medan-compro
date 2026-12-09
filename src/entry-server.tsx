@@ -1,17 +1,89 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App.tsx';
+import type { ActivePage } from './components/SiteNavbar.tsx';
 import { COPY, type Lang } from './data/i18n.ts';
 import { getBlogs } from './data/blogs.ts';
 import { getFleet } from './data/fleet.ts';
 
+const SUBPAGE_META: Record<
+  Exclude<ActivePage, 'home'>,
+  {
+    en: { title: string; desc: string; name: string };
+    id: { title: string; desc: string; name: string };
+  }
+> = {
+  fleet: {
+    en: {
+      title: 'Fleet & Rates — Hiace & Bus Rental | Haice Medan',
+      desc: 'Compare Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Big Bus SHD, and Alphard VIP with licensed driver in Medan & Lake Toba.',
+      name: 'Fleet',
+    },
+    id: {
+      title: 'Armada & Harga Sewa Hiace Medan | Haice Medan',
+      desc: 'Daftar lengkap Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Bus Pariwisata SHD, dan Alphard VIP dengan sopir profesional di Medan.',
+      name: 'Armada',
+    },
+  },
+  routes: {
+    en: {
+      title: 'Routes & Tour Rates — KNO & Toba | Haice Medan',
+      desc: 'Transparent charter rates from Kualanamu Airport (KNO) to Medan CBD, Berastagi, Parapat Lake Toba, and Samosir Island with travel time guide.',
+      name: 'Routes & Rates',
+    },
+    id: {
+      title: 'Rute & Tarif Paket Wisata Medan | Haice Medan',
+      desc: 'Tarif sewa Hiace transparan dari Bandara Kualanamu (KNO) ke Kota Medan, Berastagi, Danau Toba Parapat, hingga Samosir lengkap estimasi waktu.',
+      name: 'Rute & Tarif',
+    },
+  },
+  blog: {
+    en: {
+      title: 'Medan & Lake Toba Travel Blog | Haice Medan',
+      desc: 'Local travel itineraries, Lake Toba 3D2N road trip guides, Berastagi tips, and corporate transport insights by Haice Medan.',
+      name: 'Blog',
+    },
+    id: {
+      title: 'Blog Wisata Medan & Danau Toba | Haice Medan',
+      desc: 'Panduan itinerary Danau Toba 3H2M, tips wisata Berastagi, transfer Kualanamu, dan cerita perjalanan grup bersama Haice Medan.',
+      name: 'Blog',
+    },
+  },
+  faq: {
+    en: {
+      title: 'Rental FAQ & Terms — Haice Medan',
+      desc: 'Answers on driver-included charter, fuel and toll options, airport pickup at Kualanamu (KNO), overtime rates, and 24/7 WhatsApp booking.',
+      name: 'FAQ',
+    },
+    id: {
+      title: 'FAQ & Ketentuan Sewa Hiace | Haice Medan',
+      desc: 'Pertanyaan umum sewa Hiace Medan: sistem sopir, paket BBM & tol, jemput Bandara Kualanamu (KNO), ketentuan durasi, dan cara booking 24 jam.',
+      name: 'FAQ',
+    },
+  },
+  contact: {
+    en: {
+      title: 'Contact & 24/7 WhatsApp Dispatch | Haice Medan',
+      desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our garage at Jl. Sisingamangaraja No. 128, Medan.',
+      name: 'Contact',
+    },
+    id: {
+      title: 'Kontak & Booking WhatsApp 24 Jam | Haice Medan',
+      desc: 'Hubungi admin Haice Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi di Jl. Sisingamangaraja No. 128, Kota Medan.',
+      name: 'Kontak',
+    },
+  },
+};
+
 export function render({
   lang = 'en',
+  page = 'home',
   blogSlug = null,
   fleetSlug = null,
   isAdmin = false,
 }: {
   lang?: Lang;
+  page?: ActivePage;
   blogSlug?: string | null;
   fleetSlug?: string | null;
   isAdmin?: boolean;
@@ -25,6 +97,7 @@ export function render({
     <StrictMode>
       <App
         initialLang={lang}
+        initialPage={page}
         initialBlogSlug={post ? post.slug : null}
         initialFleetSlug={unit ? unit.slug : null}
         initialAdmin={isAdmin}
@@ -189,6 +262,67 @@ export function render({
     };
   }
 
+  if (page !== 'home') {
+    const meta = SUBPAGE_META[page][lang];
+    const urlPath = lang === 'en' ? `/${page}` : `/id/${page}`;
+    const canonical = `https://hiacemedan.com${urlPath}`;
+    const graph: Record<string, unknown>[] = [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Beranda', item: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id' },
+          { '@type': 'ListItem', position: 2, name: meta.name, item: canonical },
+        ],
+      },
+    ];
+    if (page === 'faq') {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: COPY[lang].faqSection.items.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      });
+    } else if (page === 'contact' || page === 'fleet' || page === 'routes') {
+      graph.push({
+        '@type': 'AutoRental',
+        name: 'Haice Medan',
+        description: meta.desc,
+        url: canonical,
+        telephone: '+62-822-7750-8804',
+        email: 'reservasi@hiacemedan.com',
+        priceRange: 'Rp 1.350.000 - Rp 4.500.000',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Jl. Sisingamangaraja No. 128, Harjosari',
+          addressLocality: 'Medan',
+          addressRegion: 'Sumatera Utara',
+          postalCode: '20147',
+          addressCountry: 'ID',
+        },
+      });
+    } else if (page === 'blog') {
+      graph.push({
+        '@type': 'CollectionPage',
+        name: meta.name,
+        description: meta.desc,
+        url: canonical,
+      });
+    }
+    return {
+      html,
+      title: meta.title,
+      description: meta.desc.slice(0, 155),
+      canonical,
+      ogImage: 'https://hiacemedan.com/assets/hero-hiace.webp',
+      hreflangEn: `https://hiacemedan.com/${page}`,
+      hreflangId: `https://hiacemedan.com/id/${page}`,
+      jsonLd: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`,
+      isBlogFound: !blogSlug && !fleetSlug,
+    };
+  }
+
   return {
     html,
     title: COPY[lang].metaTitle,
@@ -232,7 +366,7 @@ export function render({
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Beranda', item: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id' },
-            { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Fleet' : 'Armada', item: 'https://hiacemedan.com/#armada' },
+            { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Fleet' : 'Armada', item: lang === 'en' ? 'https://hiacemedan.com/fleet' : 'https://hiacemedan.com/id/fleet' },
           ],
         },
       ],

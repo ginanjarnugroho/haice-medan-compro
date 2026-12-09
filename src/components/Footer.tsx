@@ -2,34 +2,37 @@ import { Instagram, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { COPY, type Lang } from '../data/i18n';
 import BrandLogo from './BrandLogo';
+import type { ActivePage } from './SiteNavbar';
 
-function FooterCard({ lang }: { lang: Lang }) {
+function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: ActivePage) => void }) {
   const t = COPY[lang].footer;
-  const cols = [
+  const p = lang === 'id' ? '/id' : '';
+  const cols: { title: string; links: { label: string; href: string; page?: ActivePage }[] }[] = [
     {
       title: t.col1,
       links: [
-        { label: 'Hiace Premio Luxury', href: '#armada' },
-        { label: 'Hiace Commuter', href: '#armada' },
-        { label: 'Mini Bus Elf Long', href: '#armada' },
-        { label: 'Big Bus SHD', href: '#armada' },
+        { label: 'Hiace Premio Luxury', href: `${p}/fleet/hiace-premio-luxury` },
+        { label: 'Hiace Commuter', href: `${p}/fleet/hiace-commuter-executive` },
+        { label: 'Mini Bus Elf Long', href: `${p}/fleet/isuzu-elf-long-giga` },
+        { label: 'Big Bus SHD', href: `${p}/fleet/big-bus-shd-luxury` },
       ],
     },
     {
       title: t.col2,
       links: [
-        { label: lang === 'en' ? 'Kualanamu Airport' : 'Bandara Kualanamu', href: '#layanan' },
-        { label: 'Medan City Tour', href: '#layanan' },
-        { label: lang === 'en' ? 'Berastagi & Lake Toba' : 'Berastagi & Toba', href: '#layanan' },
-        { label: lang === 'en' ? 'VIP Luxury Cars' : 'Mobil Premium VIP', href: '#armada' },
+        { label: lang === 'en' ? 'Kualanamu Airport' : 'Bandara Kualanamu', href: `${p}/routes`, page: 'routes' },
+        { label: 'Medan City Tour', href: `${p}/routes`, page: 'routes' },
+        { label: lang === 'en' ? 'Berastagi & Lake Toba' : 'Berastagi & Toba', href: `${p}/routes`, page: 'routes' },
+        { label: lang === 'en' ? 'All Fleet Units' : 'Semua Armada', href: `${p}/fleet`, page: 'fleet' },
       ],
     },
     {
       title: t.col3,
       links: [
-        { label: t.about, href: '#hero' },
-        { label: t.reviews, href: '#testimoni' },
-        { label: t.faq, href: '#faq' },
+        { label: t.about, href: p || '/', page: 'home' },
+        { label: lang === 'en' ? 'Travel Blog' : 'Blog Wisata', href: `${p}/blog`, page: 'blog' },
+        { label: t.faq, href: `${p}/faq`, page: 'faq' },
+        { label: lang === 'en' ? 'Contact Us' : 'Kontak Kami', href: `${p}/contact`, page: 'contact' },
       ],
     },
   ];
@@ -87,6 +90,12 @@ function FooterCard({ lang }: { lang: Lang }) {
                     <li key={item.label}>
                       <a
                         href={item.href}
+                        onClick={(e) => {
+                          if (item.page && onNavigate) {
+                            e.preventDefault();
+                            onNavigate(item.page);
+                          }
+                        }}
                         className="text-[14px] sm:text-[15px] font-medium text-[#1d1a1c] hover:text-[#f39419] transition-colors"
                       >
                         {item.label}
@@ -169,10 +178,10 @@ function GlassText() {
   );
 }
 
-export default function Footer({ lang = 'id' }: { lang?: Lang }) {
+export default function Footer({ lang = 'id', onNavigate }: { lang?: Lang; onNavigate?: (page: ActivePage) => void }) {
   return (
     <footer id="kontak" className="w-full flex flex-col items-center gap-0 pt-10 pb-6">
-      <FooterCard lang={lang} />
+      <FooterCard lang={lang} onNavigate={onNavigate} />
       <GlassText />
     </footer>
   );

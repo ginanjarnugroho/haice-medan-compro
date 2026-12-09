@@ -1,0 +1,439 @@
+import { useState } from 'react';
+import { Clock, MapPin, MessageCircle, Phone, ShieldCheck, Mail } from 'lucide-react';
+import { COPY, type Lang } from '../data/i18n';
+import type { FleetItem } from '../data/fleet';
+import type { BlogPost } from '../data/blogs';
+
+export function PageHeroHeader({
+  eyebrow,
+  title,
+  subtitle,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <section className="pt-28 sm:pt-32 pb-8 px-[var(--side-pad)] border-b border-black/[0.06] bg-gradient-to-b from-[#f7d9c6]/45 to-transparent">
+      <div className="max-w-3xl space-y-2.5">
+        <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">{eyebrow}</div>
+        <h1 className="font-serif-display text-[clamp(32px,3.6vw,50px)] leading-[1.08] text-[#1d1a1c]">{title}</h1>
+        <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#5c5156] max-w-2xl">{subtitle}</p>
+      </div>
+    </section>
+  );
+}
+
+export function RoutesPageContent({
+  lang,
+  fleet,
+  onOpenFleetDetail,
+}: {
+  lang: Lang;
+  fleet: FleetItem[];
+  onOpenFleetDetail: (u: FleetItem) => void;
+}) {
+  const isEn = lang === 'en';
+  const t = COPY[lang];
+
+  const routeMatrix = isEn
+    ? [
+        ['Kualanamu Airport (KNO) → Medan CBD', '45 – 60 min (Toll)', 'Hiace Premio / Alphard', 'From Rp 750,000 (transfer)'],
+        ['Medan / KNO → Berastagi Highlands', '2.5 – 3 hrs', 'Hiace Commuter / Elf Long', 'From Rp 1,350,000 / day'],
+        ['Medan / KNO → Parapat (Lake Toba)', '3.5 – 4 hrs (Sinaksak Toll)', 'Hiace Premio Luxury', 'From Rp 1,850,000 / day'],
+        ['Medan → Samosir Island (via Tele / Ferry)', '5 – 6 hrs', 'Hiace Premio / Commuter', 'Custom 3D2N All-In'],
+      ]
+    : [
+        ['Bandara Kualanamu (KNO) → Pusat Kota Medan', '45 – 60 mnt (via Tol)', 'Hiace Premio / Alphard', 'Mulai Rp 750.000 (transfer)'],
+        ['Medan / KNO → Dataran Tinggi Berastagi', '2,5 – 3 jam', 'Hiace Commuter / Elf Long', 'Mulai Rp 1.350.000 / hari'],
+        ['Medan / KNO → Parapat (Danau Toba)', '3,5 – 4 jam (Tol Sinaksak)', 'Hiace Premio Luxury', 'Mulai Rp 1.850.000 / hari'],
+        ['Medan → Pulau Samosir (via Tele / Ferry)', '5 – 6 jam', 'Hiace Premio / Commuter', 'Paket 3H2M All-In'],
+      ];
+
+  return (
+    <>
+      <PageHeroHeader
+        eyebrow={isEn ? 'Charter Packages & Routes' : 'Paket Rute & Tarif Resmi'}
+        title={t.routesSection.heading}
+        subtitle={
+          isEn
+            ? 'Transparent daily charter rates across Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba—choose Unit + Driver or All-In Fuel & Tolls.'
+            : 'Tarif transparan untuk rute Medan, Bandara Kualanamu (KNO), Berastagi, hingga Danau Toba. Bebas pilih paket Unit + Sopir atau All-In BBM & Tol.'
+        }
+      />
+
+      <section className="px-[var(--side-pad)] py-10 sm:py-14 space-y-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {t.routesSection.items.map((r, idx) => {
+            const targetUnit = fleet[idx % fleet.length];
+            const href = isEn ? `/fleet/${targetUnit.slug}` : `/id/fleet/${targetUnit.slug}`;
+            return (
+              <a
+                key={r.title}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenFleetDetail(targetUnit);
+                }}
+                className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-all group"
+              >
+                <div>
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#8C431C]">{r.badge}</span>
+                  <h2 className="font-serif-display text-[21px] text-[#1d1a1c] mt-2 leading-snug">{r.title}</h2>
+                  <p className="text-[13px] text-[#5c5156] mt-2 leading-relaxed">{r.desc}</p>
+                </div>
+                <div className="pt-3.5 border-t border-black/[0.07] flex items-baseline justify-between">
+                  <div>
+                    <span className="text-[16px] font-semibold text-[#1d1a1c]">{r.price}</span>
+                    <span className="text-[11.5px] text-[#8a7f83] ml-1">{r.unit}</span>
+                  </div>
+                  <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Travel Time & Route Matrix */}
+        <div className="rounded-3xl border border-black/10 bg-[#fffcf9] overflow-hidden shadow-xs">
+          <div className="px-6 py-5 border-b border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="font-serif-display text-2xl text-[#1d1a1c]">
+                {isEn ? 'Estimated Travel Times & Recommended Fleet' : 'Estimasi Waktu Tempuh & Rekomendasi Unit'}
+              </h2>
+              <p className="text-xs text-[#5c5156] mt-1">
+                {isEn ? 'All drivers operate 24/7 with real-time Kualanamu flight tracking.' : 'Semua rute dilayani sopir berpengalaman 24 jam dengan pantauan jadwal pesawat KNO.'}
+              </p>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-black/[0.025] border-b border-black/10 text-[11px] uppercase tracking-wider text-[#5c5156]">
+                <tr>
+                  <th className="px-6 py-3.5">{isEn ? 'Route' : 'Rute Perjalanan'}</th>
+                  <th className="px-6 py-3.5">{isEn ? 'Drive Time' : 'Waktu Tempuh'}</th>
+                  <th className="px-6 py-3.5">{isEn ? 'Best Unit' : 'Rekomendasi Unit'}</th>
+                  <th className="px-6 py-3.5">{isEn ? 'Starting Rate' : 'Tarif Mulai'}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/8">
+                {routeMatrix.map((row, i) => (
+                  <tr key={i} className="hover:bg-black/[0.015]">
+                    <td className="px-6 py-4 font-semibold text-[#1d1a1c]">{row[0]}</td>
+                    <td className="px-6 py-4 text-[#5c5156]">{row[1]}</td>
+                    <td className="px-6 py-4 text-[#5c5156]">{row[2]}</td>
+                    <td className="px-6 py-4 font-semibold text-[#8C431C]">{row[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function BlogHubPageContent({
+  lang,
+  blogs,
+  blogFilter,
+  setBlogFilter,
+  blogPage,
+  setBlogPage,
+  onOpenBlog,
+}: {
+  lang: Lang;
+  blogs: BlogPost[];
+  blogFilter: 'all' | 'guides' | 'stories';
+  setBlogFilter: (f: 'all' | 'guides' | 'stories') => void;
+  blogPage: number;
+  setBlogPage: (p: number) => void;
+  onOpenBlog: (slug: string) => void;
+}) {
+  const isEn = lang === 'en';
+  const t = COPY[lang];
+
+  const filtered = blogs.filter((b) => {
+    if (blogFilter === 'stories') return b.category === 'Storytelling';
+    if (blogFilter === 'guides') return b.category !== 'Storytelling';
+    return true;
+  });
+  const perPage = 6;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const safePage = Math.min(blogPage, totalPages);
+  const paged = filtered.slice((safePage - 1) * perPage, safePage * perPage);
+
+  return (
+    <>
+      <PageHeroHeader
+        eyebrow={isEn ? 'North Sumatra Travel Journal' : 'Jurnal & Panduan Wisata Sumut'}
+        title={t.blogSection.heading}
+        subtitle={t.blogSection.sub}
+      />
+
+      <section className="px-[var(--side-pad)] py-10 sm:py-14">
+        <div className="flex gap-2 overflow-x-auto pb-2">
+          {([
+            { id: 'all', label: isEn ? `All (${blogs.length})` : `Semua (${blogs.length})` },
+            { id: 'guides', label: isEn ? 'Travel Guides' : 'Panduan Rute' },
+            { id: 'stories', label: isEn ? 'Stories' : 'Storytelling' },
+          ] as const).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setBlogFilter(tab.id);
+                setBlogPage(1);
+              }}
+              className={`shrink-0 px-4 py-2 rounded-full text-[12.5px] font-semibold border transition cursor-pointer ${
+                blogFilter === tab.id ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]' : 'bg-white text-[#5c5156] border-black/15'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-6">
+          {paged.map((post) => {
+            const href = isEn ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
+            return (
+              <a
+                key={post.slug}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenBlog(post.slug);
+                }}
+                className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] overflow-hidden shadow-[0_8px_24px_rgba(110,60,50,0.05)] hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(110,60,50,0.11)] transition-all duration-300 flex flex-col sm:flex-row group"
+              >
+                <div className="sm:w-[42%] aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#f4ece7] shrink-0">
+                  <img src={post.img} alt={post.title} width={800} height={500} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8C431C] mb-1.5">
+                      <span>{post.category}</span>
+                      <span className="text-black/25">&middot;</span>
+                      <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+                    </div>
+                    <h2 className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
+                      {post.title}
+                    </h2>
+                    <p className="text-[13px] leading-relaxed text-[#5c5156] line-clamp-2">{post.excerpt}</p>
+                  </div>
+                  <div className="pt-3 border-t border-black/[0.07] flex items-center justify-between text-[12px] font-semibold text-[#1d1a1c]">
+                    <span>{t.blogSection.readMore}</span>
+                    <span className="text-[#8C431C]">{post.recommendedUnitName} &rarr;</span>
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        {totalPages > 1 && (
+          <div className="mt-8 flex items-center justify-center gap-2">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => { setBlogPage(Math.max(1, safePage - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="px-4 h-9 rounded-full border border-black/15 bg-white text-[12.5px] font-semibold disabled:opacity-40 cursor-pointer"
+            >
+              {isEn ? 'Prev' : 'Sebelumnya'}
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => { setBlogPage(n); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className={`w-9 h-9 rounded-full text-[12.5px] font-semibold border cursor-pointer ${
+                  safePage === n ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]' : 'bg-white border-black/15'
+                }`}
+              >
+                {n}
+              </button>
+            ))}
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => { setBlogPage(Math.min(totalPages, safePage + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="px-4 h-9 rounded-full border border-black/15 bg-white text-[12.5px] font-semibold disabled:opacity-40 cursor-pointer"
+            >
+              {isEn ? 'Next' : 'Berikutnya'}
+            </button>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
+
+export function FaqPageContent({ lang, waNumber }: { lang: Lang; waNumber: string }) {
+  const isEn = lang === 'en';
+  const t = COPY[lang];
+
+  return (
+    <>
+      <PageHeroHeader
+        eyebrow={isEn ? 'Quick Answers & Policy' : 'Informasi & Kebijakan Sewa'}
+        title={t.faqSection.heading}
+        subtitle={
+          isEn
+            ? 'Everything you need to know about driver-included rates, 30% booking deposit, overtime rules, and 24/7 Kualanamu Airport pickup.'
+            : 'Jawaban lengkap seputar tarif termasuk sopir, sistem DP 30%, aturan overtime, hingga penjemputan 24 jam di Bandara Kualanamu.'
+        }
+      />
+
+      <section className="px-[var(--side-pad)] py-10 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] gap-8 items-start">
+          <div className="rounded-3xl border border-[#e6c7b4] bg-[#FFF5EE] p-6 space-y-4">
+            <ShieldCheck className="w-7 h-7 text-[#8C431C]" />
+            <h2 className="font-serif-display text-2xl text-[#1d1a1c]">
+              {isEn ? 'Still have a question?' : 'Ada pertanyaan khusus?'}
+            </h2>
+            <p className="text-sm text-[#5c5156] leading-relaxed">
+              {isEn
+                ? 'Our Medan dispatch team answers within 5 minutes on WhatsApp 24/7.'
+                : 'Tim operasional Medan kami siap menjawab via WhatsApp 24 jam penuh.'}
+            </p>
+            <a
+              href={`https://wa.me/${waNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1d1a1c] hover:bg-[#25a25a] text-white px-5 py-2.5 text-xs font-semibold transition"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>+62 822-7750-8804</span>
+            </a>
+          </div>
+
+          <div className="grid gap-3">
+            {t.faqSection.items.map((item) => (
+              <details key={item.q} open className="group bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[16px] shadow-[0_6px_20px_rgba(120,70,60,0.04)]">
+                <summary className="px-5 py-4 text-[15px] font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
+                  <span>{item.q}</span>
+                  <span className="text-[20px] font-normal text-[#8a7f83] group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="px-5 pb-4 text-[14px] leading-relaxed text-[#5c5156]">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function ContactPageContent({
+  lang,
+  fleet,
+  waNumber,
+}: {
+  lang: Lang;
+  fleet: FleetItem[];
+  waNumber: string;
+}) {
+  const isEn = lang === 'en';
+  const [name, setName] = useState('');
+  const [route, setRoute] = useState('Kualanamu Airport → Lake Toba');
+  const [unitName, setUnitName] = useState(fleet[0]?.name || 'Hiace Premio Luxury');
+  const [date, setDate] = useState('2026-12-22');
+  const [notes, setNotes] = useState('');
+
+  const sendWhatsApp = (e: React.FormEvent) => {
+    e.preventDefault();
+    const msg = isEn
+      ? `Hello Haice Medan, my name is *${name || 'Guest'}*. I want to inquire about *${unitName}* for *${route}* on *${date}*.${notes ? `\nNotes: ${notes}` : ''}`
+      : `Halo Haice Medan, saya *${name || 'Tamu'}*. Ingin tanya ketersediaan *${unitName}* untuk rute *${route}* tanggal *${date}*.${notes ? `\nCatatan: ${notes}` : ''}`;
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  };
+
+  return (
+    <>
+      <PageHeroHeader
+        eyebrow={isEn ? '24/7 Medan Dispatch & Garage' : 'Kontak & Garasi Medan 24 Jam'}
+        title={isEn ? 'Contact Haice Medan' : 'Hubungi Haice Medan'}
+        subtitle={
+          isEn
+            ? 'Direct reservations, custom corporate quotes, and 24-hour Kualanamu Airport (KNO) dispatch support.'
+            : 'Reservasi langsung, penawaran korporat, dan dukungan penjemputan Bandara Kualanamu (KNO) 24 jam.'
+        }
+      />
+
+      <section className="px-[var(--side-pad)] py-10 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-8 items-start">
+          <div className="space-y-4">
+            <div className="rounded-3xl border border-black/10 bg-[#fffcf9] p-6 space-y-5">
+              <div className="flex items-start gap-3.5">
+                <MapPin className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+                <div>
+                  <h2 className="text-sm font-bold">{isEn ? 'Medan Garage & Office' : 'Alamat Garasi & Kantor'}</h2>
+                  <p className="text-sm text-[#5c5156] mt-0.5">Jl. Sisingamangaraja No. 128, Harjosari, Medan, Sumatera Utara 20147</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <Phone className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+                <div>
+                  <h2 className="text-sm font-bold">WhatsApp & Hotline 24/7</h2>
+                  <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#8C431C] hover:underline">
+                    +62 822-7750-8804
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <Mail className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+                <div>
+                  <h2 className="text-sm font-bold">Email</h2>
+                  <a href="mailto:reservasi@hiacemedan.com" className="text-sm text-[#5c5156] hover:underline">
+                    reservasi@hiacemedan.com
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <Clock className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+                <div>
+                  <h2 className="text-sm font-bold">{isEn ? 'Operating Hours' : 'Jam Operasional'}</h2>
+                  <p className="text-sm text-[#5c5156] mt-0.5">{isEn ? 'Open 24 Hours / 7 Days (including airport red-eye arrivals)' : 'Buka 24 Jam / 7 Hari (termasuk penjemputan dini hari KNO)'}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form onSubmit={sendWhatsApp} className="rounded-3xl border border-[#e6c7b4] bg-white p-6 space-y-4 shadow-xs">
+            <h2 className="font-serif-display text-2xl">{isEn ? 'Instant WhatsApp Quote' : 'Kirim Permintaan via WhatsApp'}</h2>
+            <div>
+              <label className="text-[11px] font-bold uppercase text-[#5c5156]">{isEn ? 'Your Name' : 'Nama Anda'}</label>
+              <input value={name} onChange={(e) => setName(e.target.value)} required placeholder="Budi Santoso" className="mt-1 w-full h-10 px-3 rounded-xl border border-black/15 text-sm" />
+            </div>
+            <div>
+              <label className="text-[11px] font-bold uppercase text-[#5c5156]">{isEn ? 'Preferred Vehicle' : 'Pilihan Armada'}</label>
+              <select value={unitName} onChange={(e) => setUnitName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-black/15 text-sm bg-white">
+                {fleet.map((u) => <option key={u.id} value={u.name}>{u.name} ({u.seats})</option>)}
+              </select>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-bold uppercase text-[#5c5156]">{isEn ? 'Route' : 'Tujuan'}</label>
+                <input value={route} onChange={(e) => setRoute(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-black/15 text-xs" />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold uppercase text-[#5c5156]">{isEn ? 'Date' : 'Tanggal'}</label>
+                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-black/15 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label className="text-[11px] font-bold uppercase text-[#5c5156]">{isEn ? 'Notes (Optional)' : 'Catatan (Opsional)'}</label>
+              <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className="mt-1 w-full p-3 rounded-xl border border-black/15 text-xs" />
+            </div>
+            <button type="submit" className="w-full h-11 rounded-full bg-[#1d1a1c] hover:bg-[#25a25a] text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+              <MessageCircle className="w-4 h-4" />
+              <span>{isEn ? 'Send to WhatsApp' : 'Kirim ke WhatsApp'}</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </>
+  );
+}
