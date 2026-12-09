@@ -437,3 +437,171 @@ export function ContactPageContent({
     </>
   );
 }
+
+export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: string }) {
+  const isEn = lang === 'en';
+  const clauses = isEn
+    ? [
+        {
+          title: '1. Chauffeur-Driven Service & Operating Hours',
+          body: 'All Haice Medan vehicles (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, and VIP Luxury Cars) are rented exclusively with a licensed company driver (no self-drive / lepas kunci). Standard daily charter covers up to 12–16 operational hours per calendar day depending on the agreed route.',
+        },
+        {
+          title: '2. Unit + Driver vs. All-In Package',
+          body: 'The standard Unit + Driver rate covers the vehicle and professional chauffeur. Fuel (BBM), highway tolls, parking fees, ferry tickets (if crossing to Samosir), and driver meals/lodging on overnight out-of-town trips are covered by the renter unless an All-In package is explicitly confirmed in your WhatsApp invoice.',
+        },
+        {
+          title: '3. Reservation, Deposit & Kualanamu (KNO) Flight Delays',
+          body: 'Bookings are confirmed upon receipt of a 30% booking deposit via official Haice Medan bank transfer, with the balance settled upon pickup or trip completion. For Kualanamu International Airport (KNO) pickups, our dispatch tracks your flight number 24/7 and holds your vehicle free of charge if your flight is delayed.',
+        },
+        {
+          title: '4. Rescheduling, Cancellation & Overtime',
+          body: 'Schedule changes requested at least 48 hours prior to pickup are accommodated free of charge subject to fleet availability. Overtime beyond daily operational hours is billed transparently at 10% of the daily unit rate per hour. Cancellations within 24 hours of departure forfeit the booking deposit.',
+        },
+        {
+          title: '5. Passenger Safety & Conduct',
+          body: 'Passenger count must not exceed each vehicle’s legal seat capacity. Smoking, illegal substances, and hazardous materials are strictly prohibited inside all cabins. Our drivers reserve the right to decline unsafe off-road routes that risk passenger safety.',
+        },
+      ]
+    : [
+        {
+          title: '1. Sistem Layanan Dengan Sopir & Jam Operasional',
+          body: 'Seluruh armada Haice Medan (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, dan Mobil Mewah VIP) disewakan eksklusif dengan sopir resmi perusahaan (tidak melayani lepas kunci). Durasi sewa harian standar berlaku hingga 12–16 jam operasional per hari kalender sesuai rute yang disepakati.',
+        },
+        {
+          title: '2. Paket Unit + Sopir vs. Paket All-In',
+          body: 'Tarif standar Unit + Sopir sudah mencakup kendaraan dan pengemudi berpengalaman. Biaya BBM, tol, parkir, penyeberangan ferry (untuk rute Pulau Samosir), serta makan/inap sopir untuk perjalanan menginap luar kota ditanggung penyewa kecuali Anda memilih paket All-In pada invoice WhatsApp.',
+        },
+        {
+          title: '3. Reservasi, DP & Jaminan Delay Bandara Kualanamu (KNO)',
+          body: 'Pemesanan dianggap sah setelah pembayaran uang muka (DP) sebesar 30% melalui rekening resmi Haice Medan, dan pelunasan dilakukan saat penjemputan atau akhir perjalanan. Untuk penjemputan Bandara Kualanamu (KNO), tim kami memantau jadwal penerbangan Anda 24 jam tanpa biaya tunggu tambahan jika pesawat mengalami delay.',
+        },
+        {
+          title: '4. Perubahan Jadwal, Pembatalan & Overtime',
+          body: 'Perubahan jadwal (reschedule) minimal 48 jam sebelum keberangkatan tidak dikenakan biaya selama unit tersedia. Kelebihan jam pemakaian (overtime) dikenakan tarif transparan 10% dari harga sewa harian per jam. Pembatalan kurang dari 24 jam sebelum penjemputan menyebabkan DP hangus.',
+        },
+        {
+          title: '5. Keselamatan & Kenyamanan Kabin',
+          body: 'Jumlah penumpang wajib menyesuaikan kapasitas kursi resmi setiap kendaraan. Dilarang merokok, membawa barang terlarang, atau bahan berbahaya di dalam kabin. Pengemudi berhak menolak rute ekstrem yang membahayakan keselamatan penumpang.',
+        },
+      ];
+
+  return (
+    <>
+      <PageHeroHeader
+        eyebrow={isEn ? 'Legal & Rental Policy' : 'Ketentuan Layanan'}
+        title={isEn ? 'Terms & Conditions' : 'Syarat & Ketentuan Sewa'}
+        subtitle={
+          isEn
+            ? 'Clear, transparent rental terms for Haice Medan chauffeur-driven charters across Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba.'
+            : 'Ketentuan sewa yang jelas dan transparan untuk seluruh layanan charter Haice Medan di Medan, Bandara Kualanamu (KNO), Berastagi, dan Danau Toba.'
+        }
+      />
+      <section className="px-[var(--side-pad)] py-10 sm:py-14 max-w-4xl">
+        <div className="space-y-5">
+          {clauses.map((c) => (
+            <article key={c.title} className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-sm">
+              <h2 className="font-serif-display text-[20px] text-[#1d1a1c] mb-2">{c.title}</h2>
+              <p className="text-[14px] leading-relaxed text-[#5c5156]">{c.body}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 p-6 rounded-[20px] bg-[#f7d9c6]/45 border border-[#e6c7b4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="text-[13.5px] text-[#1d1a1c]">
+            <strong>{isEn ? 'Questions about corporate contracts or custom terms?' : 'Ada pertanyaan soal kontrak korporat atau ketentuan khusus?'}</strong>
+            <div className="text-[#5c5156] mt-0.5">{isEn ? 'Last updated: December 2026 · Haice Medan Dispatch' : 'Pembaruan terakhir: Desember 2026 · Admin Haice Medan'}</div>
+          </div>
+          <a
+            href={`https://wa.me/${waNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1a1c] hover:bg-[#25a25a] text-white px-5 py-2.5 text-[12.5px] font-semibold transition shrink-0"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>+62 822-7750-8804</span>
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function PrivacyPageContent({ lang, waNumber }: { lang: Lang; waNumber: string }) {
+  const isEn = lang === 'en';
+  const sections = isEn
+    ? [
+        {
+          title: '1. Information We Collect',
+          body: 'When you submit a booking request or contact us via WhatsApp (+62 822-7750-8804) or email (reservasi@hiacemedan.com), we collect only the details needed to coordinate your trip: your name, phone number, pickup location/hotel, flight number (for KNO pickups), travel dates, and passenger count.',
+        },
+        {
+          title: '2. How We Use Your Data',
+          body: 'Your trip information is used strictly to confirm vehicle availability, assign your chauffeur, monitor airport arrival times, and issue official invoices. We never sell, rent, or trade customer contact details to third-party marketers.',
+        },
+        {
+          title: '3. Zero Credit Card Storage & Local Browser Preferences',
+          body: 'Haice Medan does not collect or store credit card numbers on this website. Our site may use lightweight browser storage (localStorage) solely for interface preferences and internal CMS administration.',
+        },
+        {
+          title: '4. Data Retention & Contact Rights',
+          body: 'Reservation records are retained only as long as required for operational coordination and Indonesian accounting compliance. You may request correction or deletion of your personal contact details at any time by contacting our Medan office.',
+        },
+      ]
+    : [
+        {
+          title: '1. Informasi yang Kami Kumpulkan',
+          body: 'Saat Anda mengirimkan permintaan booking atau menghubungi kami melalui WhatsApp (+62 822-7750-8804) maupun email (reservasi@hiacemedan.com), kami hanya mengumpulkan data yang dibutuhkan untuk koordinasi perjalanan: nama, nomor telepon, lokasi/hotel penjemputan, nomor penerbangan (khusus jemput Bandara KNO), tanggal sewa, dan jumlah penumpang.',
+        },
+        {
+          title: '2. Penggunaan Data Pelanggan',
+          body: 'Data perjalanan Anda hanya digunakan untuk mengecek ketersediaan unit, menugaskan sopir, memantau jadwal kedatangan pesawat, serta menerbitkan invoice resmi. Kami tidak pernah menjual atau membagikan data kontak pelanggan kepada pihak ketiga untuk tujuan pemasaran.',
+        },
+        {
+          title: '3. Keamanan Pembayaran & Penyimpanan Browser',
+          body: 'Website Haice Medan tidak memproses atau menyimpan data kartu kredit secara langsung. Situs ini hanya menggunakan penyimpanan browser standar (localStorage) untuk preferensi antarmuka dan pengelolaan konten internal.',
+        },
+        {
+          title: '4. Penyimpanan Data & Hak Penghapusan',
+          body: 'Catatan reservasi disimpan seperlunya untuk koordinasi operasional dan administrasi pembukuan. Anda berhak meminta pembaruan atau penghapusan data kontak pribadi Anda kapan saja melalui kantor kami di Medan.',
+        },
+      ];
+
+  return (
+    <>
+      <PageHeroHeader
+        eyebrow={isEn ? 'Data Protection' : 'Perlindungan Data'}
+        title={isEn ? 'Privacy Policy' : 'Kebijakan Privasi'}
+        subtitle={
+          isEn
+            ? 'How Haice Medan handles your reservation details, WhatsApp inquiries, and personal privacy responsibly.'
+            : 'Bagaimana Haice Medan menjaga kerahasiaan data reservasi, komunikasi WhatsApp, dan privasi pelanggan secara bertanggung jawab.'
+        }
+      />
+      <section className="px-[var(--side-pad)] py-10 sm:py-14 max-w-4xl">
+        <div className="space-y-5">
+          {sections.map((s) => (
+            <article key={s.title} className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-sm">
+              <h2 className="font-serif-display text-[20px] text-[#1d1a1c] mb-2">{s.title}</h2>
+              <p className="text-[14px] leading-relaxed text-[#5c5156]">{s.body}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 p-6 rounded-[20px] bg-[#fffcf9] border border-[#1d1a1c]/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="text-[13.5px] text-[#5c5156]">
+            <div className="font-semibold text-[#1d1a1c]">Haice Medan — Jl. Sisingamangaraja No. 128, Harjosari, Medan 20147</div>
+            <div className="mt-0.5">Email: reservasi@hiacemedan.com · WhatsApp: +62 822-7750-8804</div>
+          </div>
+          <a
+            href={`https://wa.me/${waNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1a1c] hover:bg-[#25a25a] text-white px-5 py-2.5 text-[12.5px] font-semibold transition shrink-0"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>{isEn ? 'Contact Admin' : 'Hubungi Admin'}</span>
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}

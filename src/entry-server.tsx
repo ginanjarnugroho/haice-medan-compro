@@ -73,6 +73,30 @@ const SUBPAGE_META: Record<
       name: 'Kontak',
     },
   },
+  terms: {
+    en: {
+      title: 'Terms & Conditions — Charter Policy | Haice Medan',
+      desc: 'Read Haice Medan rental terms: chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and overtime policy.',
+      name: 'Terms & Conditions',
+    },
+    id: {
+      title: 'Syarat & Ketentuan Sewa Hiace | Haice Medan',
+      desc: 'Syarat & ketentuan sewa armada Haice Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan ketentuan reschedule.',
+      name: 'Syarat & Ketentuan',
+    },
+  },
+  privacy: {
+    en: {
+      title: 'Privacy Policy — Data Protection | Haice Medan',
+      desc: 'How Haice Medan collects and protects your reservation details, WhatsApp inquiries, and personal data without storing payment card details.',
+      name: 'Privacy Policy',
+    },
+    id: {
+      title: 'Kebijakan Privasi Pelanggan | Haice Medan',
+      desc: 'Komitmen Haice Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan.',
+      name: 'Kebijakan Privasi',
+    },
+  },
 };
 
 export function render({

@@ -13,6 +13,8 @@ Haice Medan operates 24/7 with transparent daily rates, professional local drive
 - [Travel Blog Hub (EN)](https://hiacemedan.com/blog) & [Blog Wisata (ID)](https://hiacemedan.com/id/blog): All itineraries, road trip guides, and stories.
 - [Rental FAQ (EN)](https://hiacemedan.com/faq) & [FAQ Sewa (ID)](https://hiacemedan.com/id/faq): Policies on driver, fuel, tolls, overtime, and airport pickup.
 - [Contact & 24/7 Dispatch (EN)](https://hiacemedan.com/contact) & [Kontak (ID)](https://hiacemedan.com/id/contact): Medan garage NAP and instant WhatsApp booking form.
+- [Terms & Conditions (EN)](https://hiacemedan.com/terms) & [Syarat & Ketentuan (ID)](https://hiacemedan.com/id/terms): Chauffeur policy, operating hours, overtime, and Kualanamu flight delay guarantee.
+- [Privacy Policy (EN)](https://hiacemedan.com/privacy) & [Kebijakan Privasi (ID)](https://hiacemedan.com/id/privacy): Reservation data protection and privacy practices.
 - [XML Sitemap](https://hiacemedan.com/sitemap.xml): Complete list of all indexable English and Indonesian pages.
 
 ## Fleet Catalog (English & Bahasa Indonesia)

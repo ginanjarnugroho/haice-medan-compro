@@ -3,7 +3,7 @@ import { Globe, Menu, MessageCircle, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { COPY, type Lang } from '../data/i18n';
 
-export type ActivePage = 'home' | 'fleet' | 'routes' | 'blog' | 'faq' | 'contact';
+export type ActivePage = 'home' | 'fleet' | 'routes' | 'blog' | 'faq' | 'contact' | 'terms' | 'privacy';
 
 interface SiteNavbarProps {
   lang: Lang;

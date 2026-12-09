@@ -8,6 +8,8 @@ import {
   BlogHubPageContent,
   FaqPageContent,
   ContactPageContent,
+  TermsPageContent,
+  PrivacyPageContent,
 } from './components/SubPages';
 import CarDetailShowcase, { type BookingDetails } from './components/CarDetailShowcase';
 import BlogDetailPage from './components/BlogDetailPage';
@@ -66,6 +68,8 @@ export default function App({
     if (page === 'blog') return l === 'en' ? 'Medan & Lake Toba Travel Blog | Haice Medan' : 'Blog Wisata Medan & Danau Toba | Haice Medan';
     if (page === 'faq') return l === 'en' ? 'Rental FAQ & Terms | Haice Medan' : 'FAQ & Ketentuan Sewa | Haice Medan';
     if (page === 'contact') return l === 'en' ? 'Contact & 24/7 WhatsApp Dispatch | Haice Medan' : 'Kontak & Booking WhatsApp 24 Jam | Haice Medan';
+    if (page === 'terms') return l === 'en' ? 'Terms & Conditions | Haice Medan' : 'Syarat & Ketentuan Sewa | Haice Medan';
+    if (page === 'privacy') return l === 'en' ? 'Privacy Policy | Haice Medan' : 'Kebijakan Privasi | Haice Medan';
     return COPY[l].metaTitle;
   };
 
@@ -193,7 +197,7 @@ export default function App({
       const nextLang: Lang = isId ? 'id' : 'en';
       const blogMatch = p.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
       const fleetMatch = p.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
-      const pageMatch = p.match(/^\/(?:id\/)?(fleet|routes|blog|faq|contact)\/?$/);
+      const pageMatch = p.match(/^\/(?:id\/)?(fleet|routes|blog|faq|contact|terms|privacy)\/?$/);
       const nextPage: ActivePage = pageMatch ? (pageMatch[1] as ActivePage) : 'home';
       setLang(nextLang);
       setActivePage(nextPage);
@@ -1256,6 +1260,10 @@ export default function App({
         {activePage === 'contact' && (
           <ContactPageContent lang={lang} fleet={FLEET} waNumber={WA_NUMBER} />
         )}
+
+        {activePage === 'terms' && <TermsPageContent lang={lang} waNumber={WA_NUMBER} />}
+
+        {activePage === 'privacy' && <PrivacyPageContent lang={lang} waNumber={WA_NUMBER} />}
       </main>
 
       {/* Layered Glass Footer */}

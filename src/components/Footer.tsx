@@ -111,8 +111,32 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
         {/* Bottom Legal Bar */}
         <div className="px-6 sm:px-10 lg:px-12 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6 text-[13.5px] sm:text-[14.5px]">
           <p className="text-[#5c5156] font-medium text-center sm:text-left">{t.rights}</p>
-          <div className="flex gap-5 sm:gap-7 text-[#5c5156] font-medium items-center">
-            <a href="#faq" className="hover:text-[#1d1a1c] transition-colors">{t.terms}</a>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-[#5c5156] font-medium items-center">
+            <a
+              href={`${p}/terms`}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('terms');
+                }
+              }}
+              className="hover:text-[#1d1a1c] transition-colors"
+            >
+              {lang === 'en' ? 'Terms & Conditions' : 'Syarat & Ketentuan'}
+            </a>
+            <div className="w-[1px] h-4 bg-[#1d1a1c]/20" />
+            <a
+              href={`${p}/privacy`}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('privacy');
+                }
+              }}
+              className="hover:text-[#1d1a1c] transition-colors"
+            >
+              {lang === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}
+            </a>
             <div className="w-[1px] h-4 bg-[#1d1a1c]/20" />
             <a
               href="https://maps.google.com/?q=Medan+Sumatera+Utara"
