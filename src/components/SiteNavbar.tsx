@@ -3,7 +3,7 @@ import { Globe, Menu, MessageCircle, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { COPY, type Lang } from '../data/i18n';
 
-export type ActivePage = 'home' | 'fleet' | 'routes' | 'blog' | 'faq' | 'contact' | 'terms' | 'privacy';
+export type ActivePage = 'home' | 'routes' | 'blog' | 'faq' | 'contact' | 'terms' | 'privacy';
 
 interface SiteNavbarProps {
   lang: Lang;
@@ -27,7 +27,6 @@ export default function SiteNavbar({
   const prefix = lang === 'id' ? '/id' : '';
 
   const navItems: { id: ActivePage; label: string; href: string }[] = [
-    { id: 'fleet', label: t.nav.fleet, href: `${prefix}/fleet` },
     { id: 'routes', label: t.nav.routes, href: `${prefix}/routes` },
     { id: 'blog', label: t.nav.blog, href: `${prefix}/blog` },
     { id: 'faq', label: t.nav.faq, href: `${prefix}/faq` },

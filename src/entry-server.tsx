@@ -13,18 +13,6 @@ const SUBPAGE_META: Record<
     id: { title: string; desc: string; name: string };
   }
 > = {
-  fleet: {
-    en: {
-      title: 'Fleet & Rates — Hiace & Bus Rental | Haice Medan',
-      desc: 'Compare Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Big Bus SHD, and Alphard VIP with licensed driver in Medan & Lake Toba.',
-      name: 'Fleet',
-    },
-    id: {
-      title: 'Armada & Harga Sewa Hiace Medan | Haice Medan',
-      desc: 'Daftar lengkap Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Bus Pariwisata SHD, dan Alphard VIP dengan sopir profesional di Medan.',
-      name: 'Armada',
-    },
-  },
   routes: {
     en: {
       title: 'Routes & Tour Rates — KNO & Toba | Haice Medan',
@@ -308,7 +296,7 @@ export function render({
           acceptedAnswer: { '@type': 'Answer', text: item.a },
         })),
       });
-    } else if (page === 'contact' || page === 'fleet' || page === 'routes') {
+    } else if (page === 'contact' || page === 'routes') {
       graph.push({
         '@type': 'AutoRental',
         name: 'Haice Medan',
@@ -390,7 +378,7 @@ export function render({
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Beranda', item: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id' },
-            { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Fleet' : 'Armada', item: lang === 'en' ? 'https://hiacemedan.com/fleet' : 'https://hiacemedan.com/id/fleet' },
+            { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Fleet' : 'Armada', item: lang === 'en' ? 'https://hiacemedan.com/#armada' : 'https://hiacemedan.com/id#armada' },
           ],
         },
       ],

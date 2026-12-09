@@ -23,22 +23,6 @@
 
   <!-- Multi-Page Hub Pages (EN & ID) -->
   <url>
-    <loc>https://hiacemedan.com/fleet</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet" />
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://hiacemedan.com/id/fleet</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet" />
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
     <loc>https://hiacemedan.com/routes</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/routes" />
     <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/routes" />

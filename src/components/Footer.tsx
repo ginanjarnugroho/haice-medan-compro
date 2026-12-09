@@ -23,7 +23,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
         { label: lang === 'en' ? 'Kualanamu Airport' : 'Bandara Kualanamu', href: `${p}/routes`, page: 'routes' },
         { label: 'Medan City Tour', href: `${p}/routes`, page: 'routes' },
         { label: lang === 'en' ? 'Berastagi & Lake Toba' : 'Berastagi & Toba', href: `${p}/routes`, page: 'routes' },
-        { label: lang === 'en' ? 'All Fleet Units' : 'Semua Armada', href: `${p}/fleet`, page: 'fleet' },
+        { label: lang === 'en' ? 'All Fleet Units' : 'Semua Armada', href: `${p || '/'}#armada` },
       ],
     },
     {

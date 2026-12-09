@@ -27,7 +27,7 @@ for (const routePath of allRoutes) {
   const lang = isId ? 'id' : 'en';
   const blogMatch = routePath.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
   const fleetMatch = routePath.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
-  const pageMatch = routePath.match(/^\/(?:id\/)?(fleet|routes|blog|faq|contact|terms|privacy)\/?$/);
+  const pageMatch = routePath.match(/^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy)\/?$/);
 
   const {
     html: appHtml,

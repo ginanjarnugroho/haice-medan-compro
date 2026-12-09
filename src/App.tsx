@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { MapPin, Calendar, Users, Send, MessageCircle, X } from 'lucide-react';
+import { MapPin, Calendar, Users, Send, MessageCircle, X, ShieldCheck, Clock, Award, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import Footer from './components/Footer';
 import SiteNavbar, { type ActivePage } from './components/SiteNavbar';
 import {
-  PageHeroHeader,
   RoutesPageContent,
   BlogHubPageContent,
   FaqPageContent,
@@ -63,7 +63,6 @@ export default function App({
   const fmtFull = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]} ${d.getFullYear()}`;
 
   const getPageTitle = (page: ActivePage, l: Lang) => {
-    if (page === 'fleet') return l === 'en' ? 'Fleet & Rates — Hiace & Bus Rental | Haice Medan' : 'Armada & Harga Sewa Hiace Medan | Haice Medan';
     if (page === 'routes') return l === 'en' ? 'Routes & Tour Rates | Haice Medan' : 'Rute & Tarif Paket Wisata | Haice Medan';
     if (page === 'blog') return l === 'en' ? 'Medan & Lake Toba Travel Blog | Haice Medan' : 'Blog Wisata Medan & Danau Toba | Haice Medan';
     if (page === 'faq') return l === 'en' ? 'Rental FAQ & Terms | Haice Medan' : 'FAQ & Ketentuan Sewa | Haice Medan';
@@ -82,7 +81,7 @@ export default function App({
       const path = page === 'home' ? (lang === 'id' ? '/id' : '/') : `${prefix}/${page}`;
       window.history.pushState({ page, lang }, '', path);
       document.title = getPageTitle(page, lang);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
   };
 
@@ -197,7 +196,7 @@ export default function App({
       const nextLang: Lang = isId ? 'id' : 'en';
       const blogMatch = p.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
       const fleetMatch = p.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
-      const pageMatch = p.match(/^\/(?:id\/)?(fleet|routes|blog|faq|contact|terms|privacy)\/?$/);
+      const pageMatch = p.match(/^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy)\/?$/);
       const nextPage: ActivePage = pageMatch ? (pageMatch[1] as ActivePage) : 'home';
       setLang(nextLang);
       setActivePage(nextPage);
@@ -461,7 +460,15 @@ export default function App({
         waNumber={WA_NUMBER}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activePage}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          >
         {activePage === 'home' && (
           <>
         {/* Cinematic 3-Slide Hero */}
@@ -837,23 +844,19 @@ export default function App({
             </div>
         </div>
 
-        {/* Simple Fleet Grid (Featured 4 on Home) */}
+        {/* Complete Fleet Grid on Home */}
         <section id="armada" className="relative z-[15] pt-10 sm:pt-14 px-[var(--side-pad)] pb-12 sm:pb-16">
           <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
-            <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c]">
-              {t.fleetSection.heading}
-            </h2>
-            <a
-              href={lang === 'en' ? '/fleet' : '/id/fleet'}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo('fleet');
-              }}
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8C431C] hover:underline"
-            >
-              <span>{lang === 'en' ? 'View All Fleet' : 'Lihat Semua Armada'}</span>
-              <span>&rarr;</span>
-            </a>
+            <div>
+              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c]">
+                {t.fleetSection.heading}
+              </h2>
+              <p className="text-[14px] text-[#5c5156] mt-1">
+                {lang === 'en'
+                  ? 'Select a unit to inspect cabin interior, customize your route, and book via WhatsApp.'
+                  : 'Pilih unit untuk melihat interior kabin, atur rute perjalanan, dan pesan langsung via WhatsApp.'}
+              </p>
+            </div>
           </div>
 
           <div className="flex gap-2 overflow-x-auto pb-2 mb-6">
@@ -882,7 +885,7 @@ export default function App({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {filteredFleet.slice(0, 4).map((u) => {
+            {filteredFleet.map((u) => {
               const isPicked = compareIds.includes(u.id);
               const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
               return (
@@ -954,7 +957,61 @@ export default function App({
           </div>
         </section>
 
-        {/* Paket Rute Populer (Featured 2 on Home) */}
+        {/* Why Choose Haice Medan (Trust Strip) */}
+        <section className="px-[var(--side-pad)] py-6 sm:py-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: Clock,
+                title: lang === 'en' ? '24/7 Kualanamu Tracking' : 'Pantau Flight KNO 24 Jam',
+                desc:
+                  lang === 'en'
+                    ? 'Flight delayed? Our chauffeur waits at KNO arrivals with zero extra waiting fees.'
+                    : 'Pesawat delay? Sopir kami tetap siaga di kedatangan Kualanamu tanpa biaya tunggu.',
+              },
+              {
+                icon: ShieldCheck,
+                title: lang === 'en' ? 'Licensed Local Drivers' : 'Sopir Resmi & Berpengalaman',
+                desc:
+                  lang === 'en'
+                    ? 'Fluent in Medan, Berastagi, and Lake Toba mountain routes with smooth defensive driving.'
+                    : 'Menguasai medan pegunungan Berastagi, Tele, dan Parapat dengan standar keselamatan tinggi.',
+              },
+              {
+                icon: Sparkles,
+                title: lang === 'en' ? 'Sanitized Executive Cabins' : 'Kabin Bersih & Terawat',
+                desc:
+                  lang === 'en'
+                    ? 'Deep-cleaned interiors, strong dual-blower AC, and full mechanical checks before every trip.'
+                    : 'Interior wangi bebas asap rokok, AC dingin merata, dan cek mesin rutin sebelum jalan.',
+              },
+              {
+                icon: Award,
+                title: lang === 'en' ? 'Transparent Flat Rates' : 'Tarif Transparan Tanpa Biaya Tersembunyi',
+                desc:
+                  lang === 'en'
+                    ? 'Choose Unit + Driver or All-In (Fuel & Tolls) upfront with official corporate invoicing.'
+                    : 'Pilih Unit + Sopir atau Paket All-In BBM & Tol di awal lengkap dengan invoice resmi.',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 shadow-[0_6px_20px_rgba(110,60,50,0.04)] flex flex-col gap-2.5"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#f7d9c6]/70 text-[#8C431C] flex items-center justify-center">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-serif-display text-[17.5px] text-[#1d1a1c] leading-snug">{item.title}</h3>
+                  <p className="text-[12.5px] leading-relaxed text-[#5c5156]">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Paket Rute Populer (4 Cards + Link to Full Route Matrix) */}
         <section id="layanan" className="px-[var(--side-pad)] py-10 sm:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -971,12 +1028,12 @@ export default function App({
               }}
               className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8C431C] hover:underline shrink-0"
             >
-              <span>{lang === 'en' ? 'View All Routes' : 'Lihat Semua Rute'}</span>
+              <span>{lang === 'en' ? 'Explore Route Matrix' : 'Lihat Matriks Rute'}</span>
               <span>&rarr;</span>
             </a>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-7">
-            {t.routesSection.items.slice(0, 2).map((r, idx) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-7">
+            {t.routesSection.items.map((r, idx) => {
               const targetUnit = FLEET[idx % FLEET.length];
               const routeHref = lang === 'en' ? `/fleet/${targetUnit.slug}` : `/id/fleet/${targetUnit.slug}`;
               return (
@@ -1049,7 +1106,7 @@ export default function App({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-7">
-            {BLOGS.slice(0, 2).map((post) => {
+            {BLOGS.slice(0, 4).map((post) => {
               const blogHref = lang === 'en' ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
               return (
                 <a
@@ -1127,118 +1184,6 @@ export default function App({
           </>
         )}
 
-        {activePage === 'fleet' && (
-          <>
-            <PageHeroHeader
-              eyebrow={lang === 'en' ? 'Medan Chauffeur Fleet' : 'Armada Resmi Medan'}
-              title={lang === 'en' ? 'Complete Fleet & Daily Rates' : 'Daftar Armada & Harga Sewa'}
-              subtitle={
-                lang === 'en'
-                  ? 'Choose from Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Big Bus SHD, and Alphard VIP. All units include a licensed Medan chauffeur.'
-                  : 'Pilih unit Toyota Hiace Premio Luxury, Commuter, Isuzu Elf Long, Bus Pariwisata SHD, hingga Alphard VIP lengkap dengan sopir berpengalaman.'
-              }
-            />
-            <section id="armada" className="relative z-[15] pt-8 sm:pt-10 px-[var(--side-pad)] pb-12 sm:pb-16">
-              <div className="flex gap-2 overflow-x-auto pb-2 mb-6">
-                {(['all', 'Hiace', 'Mini Bus', 'Bus Gedek', 'Mobil Premium'] as const).map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    onClick={() => setActiveGroup(g)}
-                    className={`shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold border transition cursor-pointer ${
-                      activeGroup === g
-                        ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
-                        : 'bg-white/65 text-[#5c5156] border-black/10 hover:bg-white'
-                    }`}
-                  >
-                    {g === 'all'
-                      ? t.fleetSection.all
-                      : g === 'Hiace'
-                        ? t.fleetSection.hiace
-                        : g === 'Bus Gedek' && lang === 'en'
-                          ? 'Big Bus SHD'
-                          : g === 'Mobil Premium' && lang === 'en'
-                            ? 'Luxury Cars'
-                            : g}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                {filteredFleet.map((u) => {
-                  const isPicked = compareIds.includes(u.id);
-                  const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
-                  return (
-                    <article
-                      key={u.id}
-                      className="bg-[#fffcf9] rounded-[18px] overflow-hidden border border-[#1d1a1c]/[0.08] shadow-[0_8px_24px_rgba(110,60,50,.06)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(110,60,50,.12)] transition-all duration-400 group flex flex-col"
-                    >
-                      <a
-                        href={fleetHref}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          openFleetDetail(u);
-                        }}
-                        className="block flex-1"
-                      >
-                        <div className="aspect-[16/11] overflow-hidden bg-[#f4ece7]">
-                          <img
-                            src={u.img}
-                            alt={u.name}
-                            width={800}
-                            height={550}
-                            loading="lazy"
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
-                        </div>
-                        <div className="p-4 sm:p-5 pb-0 sm:pb-0">
-                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8a7f83]">
-                            {u.category} &middot; {u.seats}
-                          </div>
-                          <h2 className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1 group-hover:underline">
-                            {u.name}
-                          </h2>
-                          <p className="text-[12.5px] text-[#5c5156] mt-1 line-clamp-1">
-                            {u.cabin}
-                          </p>
-                        </div>
-                      </a>
-                      <div className="p-4 sm:p-5 pt-3.5 sm:pt-3.5 mt-4 border-t border-black/[0.07] flex items-center justify-between gap-2">
-                        <div>
-                          <span className="text-[15px] font-semibold text-[#1d1a1c]">{u.price}</span>
-                          <span className="text-[11px] text-[#8a7f83]">{t.fleetSection.perDay}</span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() => toggleCompare(u.id)}
-                            className={`text-[11.5px] font-semibold transition cursor-pointer ${
-                              isPicked ? 'text-[#f39419]' : 'text-[#8a7f83] hover:text-[#1d1a1c]'
-                            }`}
-                          >
-                            {isPicked ? t.fleetSection.picked : t.fleetSection.compare}
-                          </button>
-                          <a
-                            href={fleetHref}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              openFleetDetail(u);
-                            }}
-                            aria-label={`View ${u.name}`}
-                            className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform"
-                          >
-                            &rarr;
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-          </>
-        )}
-
         {activePage === 'routes' && (
           <RoutesPageContent lang={lang} fleet={FLEET} onOpenFleetDetail={openFleetDetail} />
         )}
@@ -1264,6 +1209,8 @@ export default function App({
         {activePage === 'terms' && <TermsPageContent lang={lang} waNumber={WA_NUMBER} />}
 
         {activePage === 'privacy' && <PrivacyPageContent lang={lang} waNumber={WA_NUMBER} />}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Layered Glass Footer */}

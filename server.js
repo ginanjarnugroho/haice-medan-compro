@@ -29,7 +29,7 @@ function detectRoute(url) {
   const blogSlug = blogMatch ? blogMatch[1] : null;
   const fleetMatch = pathname.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
   const fleetSlug = fleetMatch ? fleetMatch[1] : null;
-  const pageMatch = pathname.match(/^\/(?:id\/)?(fleet|routes|blog|faq|contact|terms|privacy)\/?$/);
+  const pageMatch = pathname.match(/^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy)\/?$/);
   const page = pageMatch ? pageMatch[1] : 'home';
   const isAdmin = pathname === '/admin' || pathname === '/admin/';
   const isKnownHome = pathname === '/' || pathname === '/id' || pathname === '/id/';

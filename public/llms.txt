@@ -8,7 +8,6 @@ Haice Medan operates 24/7 with transparent daily rates, professional local drive
 
 - [Haice Medan Home (English)](https://hiacemedan.com/): Main landing page, instant trip search, featured fleet, and highlights.
 - [Haice Medan Beranda (Bahasa Indonesia)](https://hiacemedan.com/id): Halaman utama sewa Hiace, Mini Bus, Bus Pariwisata, dan Alphard di Medan.
-- [Complete Fleet & Rates (EN)](https://hiacemedan.com/fleet) & [Armada & Harga (ID)](https://hiacemedan.com/id/fleet): Full vehicle catalog with side-by-side comparison.
 - [Routes & Tour Rates (EN)](https://hiacemedan.com/routes) & [Rute & Tarif (ID)](https://hiacemedan.com/id/routes): Kualanamu (KNO), Berastagi, Lake Toba, and Samosir packages & travel times.
 - [Travel Blog Hub (EN)](https://hiacemedan.com/blog) & [Blog Wisata (ID)](https://hiacemedan.com/id/blog): All itineraries, road trip guides, and stories.
 - [Rental FAQ (EN)](https://hiacemedan.com/faq) & [FAQ Sewa (ID)](https://hiacemedan.com/id/faq): Policies on driver, fuel, tolls, overtime, and airport pickup.
