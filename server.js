@@ -29,9 +29,10 @@ function detectRoute(url) {
   const blogSlug = blogMatch ? blogMatch[1] : null;
   const fleetMatch = pathname.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
   const fleetSlug = fleetMatch ? fleetMatch[1] : null;
+  const isAdmin = pathname === '/admin' || pathname === '/admin/';
   const isKnownHome = pathname === '/' || pathname === '/id' || pathname === '/id/';
-  const isUnknownRoute = !isKnownHome && !blogSlug && !fleetSlug;
-  return { lang, blogSlug, fleetSlug, isUnknownRoute };
+  const isUnknownRoute = !isKnownHome && !blogSlug && !fleetSlug && !isAdmin;
+  return { lang, blogSlug, fleetSlug, isAdmin, isUnknownRoute };
 }
 
 async function startServer() {
@@ -57,7 +58,7 @@ async function startServer() {
 
     const handleSSR = async () => {
       try {
-        const { lang, blogSlug, fleetSlug, isUnknownRoute } = detectRoute(url);
+        const { lang, blogSlug, fleetSlug, isAdmin, isUnknownRoute } = detectRoute(url);
         if (isUnknownRoute) {
           res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
           res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Page Not Found | Haice Medan</title></head><body style="font-family:sans-serif;padding:48px;text-align:center;background:#faf9f6;color:#1d1a1c"><h1>404 — Page Not Found</h1><p>The page you requested could not be found.</p><p><a href="/" style="color:#8C431C">Return to Haice Medan Home</a></p></body></html>');
@@ -86,7 +87,7 @@ async function startServer() {
           hreflangId,
           jsonLd,
           isBlogFound,
-        } = render({ lang, blogSlug, fleetSlug });
+        } = render({ lang, blogSlug, fleetSlug, isAdmin });
         if (!isBlogFound) {
           res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
           res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Page Not Found | Haice Medan</title></head><body style="font-family:sans-serif;padding:48px;text-align:center;background:#faf9f6;color:#1d1a1c"><h1>404 — Page Not Found</h1><p>The page you requested could not be found.</p><p><a href="/" style="color:#8C431C">Return to Haice Medan Home</a></p></body></html>');
@@ -106,8 +107,12 @@ async function startServer() {
           .replace('<!--app-jsonld-->', jsonLd || '')
           .replace('<!--app-html-->', appHtml);
 
+        const finalHtml = isAdmin
+          ? html.replace('<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />', '<meta name="robots" content="noindex, nofollow" />')
+          : html;
+
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(html);
+        res.end(finalHtml);
       } catch (err) {
         if (!isProd && vite) vite.ssrFixStacktrace(err);
         console.error(err);

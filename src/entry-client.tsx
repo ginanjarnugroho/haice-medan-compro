@@ -16,10 +16,16 @@ const initialBlogSlug = blogMatch ? blogMatch[1] : null;
 
 const fleetMatch = pathname.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
 const initialFleetSlug = fleetMatch ? fleetMatch[1] : null;
+const initialAdmin = pathname === '/admin' || pathname === '/admin/';
 
 hydrateRoot(
   document.getElementById('root')!,
   <StrictMode>
-    <App initialLang={initialLang} initialBlogSlug={initialBlogSlug} initialFleetSlug={initialFleetSlug} />
+    <App
+      initialLang={initialLang}
+      initialBlogSlug={initialBlogSlug}
+      initialFleetSlug={initialFleetSlug}
+      initialAdmin={initialAdmin}
+    />
   </StrictMode>,
 );

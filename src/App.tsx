@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import BrandLogo from './components/BrandLogo';
 import CarDetailShowcase, { type BookingDetails } from './components/CarDetailShowcase';
 import BlogDetailPage from './components/BlogDetailPage';
+import AdminCmsPage from './components/AdminCmsPage';
 import { getFleet, type FleetItem } from './data/fleet';
 import { getBlogs } from './data/blogs';
 import { COPY, type Lang } from './data/i18n';
@@ -29,12 +30,15 @@ export default function App({
   initialLang = 'en',
   initialBlogSlug = null,
   initialFleetSlug = null,
+  initialAdmin = false,
 }: {
   initialLang?: Lang;
   initialBlogSlug?: string | null;
   initialFleetSlug?: string | null;
+  initialAdmin?: boolean;
 }) {
   const [lang, setLang] = useState<Lang>(initialLang);
+  const [adminMode, setAdminMode] = useState<boolean>(initialAdmin);
   const [activeBlogSlug, setActiveBlogSlug] = useState<string | null>(initialBlogSlug);
   const [detailUnitSlug, setDetailUnitSlug] = useState<string | null>(initialFleetSlug);
   const t = COPY[lang];
@@ -353,6 +357,20 @@ export default function App({
   const computedDateIso = checkinDate
     ? `${checkinDate.getFullYear()}-${String(checkinDate.getMonth() + 1).padStart(2, '0')}-${String(checkinDate.getDate()).padStart(2, '0')}`
     : '2026-12-22';
+
+  if (adminMode) {
+    return (
+      <AdminCmsPage
+        onBackHome={() => {
+          setAdminMode(false);
+          if (typeof window !== 'undefined') {
+            window.history.pushState({}, '', '/');
+            document.title = COPY[lang].metaTitle;
+          }
+        }}
+      />
+    );
+  }
 
   if (activeBlog) {
     return (

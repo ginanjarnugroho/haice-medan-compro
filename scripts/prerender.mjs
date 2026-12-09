@@ -65,6 +65,23 @@ for (const routePath of allRoutes) {
   fs.writeFileSync(outFile, rendered, 'utf-8');
 }
 
+// Pre-render /admin CMS page with noindex, nofollow (excluded from sitemap)
+const adminRes = render({ lang: 'id', isAdmin: true });
+const adminHtml = template
+  .replace('<html lang="en">', '<html lang="id">')
+  .replace('<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />', '<meta name="robots" content="noindex, nofollow" />')
+  .replaceAll('<!--app-title-->', adminRes.title)
+  .replaceAll('<!--app-desc-->', adminRes.description)
+  .replaceAll('<!--app-canonical-->', adminRes.canonical)
+  .replaceAll('<!--app-og-image-->', adminRes.ogImage)
+  .replaceAll('<!--app-hreflang-en-->', adminRes.hreflangEn)
+  .replaceAll('<!--app-hreflang-id-->', adminRes.hreflangId)
+  .replace('<!--app-og-locale-->', 'id_ID')
+  .replace('<!--app-jsonld-->', '')
+  .replace('<!--app-html-->', adminRes.html);
+fs.mkdirSync(path.join(staticDir, 'admin'), { recursive: true });
+fs.writeFileSync(path.join(staticDir, 'admin/index.html'), adminHtml, 'utf-8');
+
 // Real 404 page (so missing URLs never return soft-404 200)
 const notFoundHtml = `<!doctype html>
 <html lang="en">

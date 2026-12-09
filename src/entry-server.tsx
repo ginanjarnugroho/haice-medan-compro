@@ -9,10 +9,12 @@ export function render({
   lang = 'en',
   blogSlug = null,
   fleetSlug = null,
+  isAdmin = false,
 }: {
   lang?: Lang;
   blogSlug?: string | null;
   fleetSlug?: string | null;
+  isAdmin?: boolean;
 } = {}) {
   const blogs = getBlogs(lang);
   const post = blogSlug ? blogs.find((b) => b.slug === blogSlug) || null : null;
@@ -25,9 +27,24 @@ export function render({
         initialLang={lang}
         initialBlogSlug={post ? post.slug : null}
         initialFleetSlug={unit ? unit.slug : null}
+        initialAdmin={isAdmin}
       />
     </StrictMode>,
   );
+
+  if (isAdmin) {
+    return {
+      html,
+      title: 'Haice Medan Studio CMS',
+      description: 'Internal fleet catalog and manual blog manager.',
+      canonical: 'https://hiacemedan.com/admin/',
+      ogImage: 'https://hiacemedan.com/assets/hero-hiace.webp',
+      hreflangEn: 'https://hiacemedan.com/',
+      hreflangId: 'https://hiacemedan.com/id',
+      jsonLd: '',
+      isBlogFound: true,
+    };
+  }
 
   if (post) {
     const urlPath = lang === 'en' ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
