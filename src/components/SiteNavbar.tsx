@@ -27,6 +27,7 @@ export default function SiteNavbar({
   const prefix = lang === 'id' ? '/id' : '';
 
   const navItems: { id: ActivePage; label: string; href: string }[] = [
+    { id: 'home', label: t.nav.home, href: prefix || '/' },
     { id: 'routes', label: t.nav.routes, href: `${prefix}/routes` },
     { id: 'blog', label: t.nav.blog, href: `${prefix}/blog` },
     { id: 'faq', label: t.nav.faq, href: `${prefix}/faq` },

@@ -6,6 +6,7 @@ export const COPY = {
     metaDesc:
       'Sewa Hiace Premio, Commuter, Mini Bus Isuzu Elf, Big Bus SHD & Alphard di Medan dan Danau Toba. Harga transparan, sopir 24 jam.',
     nav: {
+      home: 'Beranda',
       charter: 'Charter',
       fleet: 'Armada',
       routes: 'Rute & Tarif',
@@ -115,10 +116,11 @@ export const COPY = {
     metaDesc:
       'Rent Toyota Hiace Premio, Commuter, Isuzu Elf, Big Bus SHD & Alphard in Medan & Lake Toba with transparent rates and 24/7 drivers.',
     nav: {
+      home: 'Home',
       charter: 'Charter',
       fleet: 'Fleet',
       routes: 'Routes & Rates',
-      blog: 'Guides',
+      blog: 'Travel Blog',
       faq: 'FAQ',
       contact: 'Contact',
       partner: 'Partner',

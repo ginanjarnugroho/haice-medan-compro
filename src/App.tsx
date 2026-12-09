@@ -957,6 +957,178 @@ export default function App({
           </div>
         </section>
 
+        {/* Exclusive Promo & Discount Cards */}
+        <section id="promo" className="px-[var(--side-pad)] py-8 sm:py-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
+                {lang === 'en' ? 'Exclusive Travel Deals' : 'Promo & Paket Hemat'}
+              </div>
+              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c] mt-1">
+                {lang === 'en' ? 'Special Charter Discounts' : 'Penawaran Spesial Bulan Ini'}
+              </h2>
+            </div>
+            <p className="text-[13px] text-[#5c5156] max-w-md">
+              {lang === 'en'
+                ? 'Tap any offer below to claim the promo rate directly with our 24/7 Medan WhatsApp dispatch.'
+                : 'Klik salah satu promo di bawah untuk langsung klaim harga spesial lewat admin WhatsApp 24 jam.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                badge: lang === 'en' ? 'SAVE 10% · CODE: TOBA10' : 'HEMAT 10% · KODE: TOBA10',
+                title: lang === 'en' ? 'Lake Toba & Samosir 3D2N Bundle' : 'Paket Wisata Danau Toba 3H2M',
+                desc:
+                  lang === 'en'
+                    ? 'Book Hiace Premio Luxury or Commuter for 3+ days and enjoy 10% off daily charter + free Kualanamu (KNO) pickup.'
+                    : 'Sewa Hiace Premio Luxury atau Commuter minimal 3 hari, langsung diskon 10% + gratis jemput Bandara Kualanamu.',
+                oldPrice: 'Rp 5.550.000',
+                newPrice: 'Rp 4.995.000',
+                unitNote: lang === 'en' ? '/ 3 days Hiace Premio' : '/ 3 hari Hiace Premio',
+                dark: true,
+                waText:
+                  lang === 'en'
+                    ? 'Hello Haice Medan, I want to claim promo TOBA10 (10% off 3D2N Lake Toba Hiace charter).'
+                    : 'Halo Haice Medan, saya ingin klaim promo TOBA10 (Diskon 10% Paket Danau Toba 3H2M).',
+              },
+              {
+                badge: lang === 'en' ? 'FLAT RATE · KNO TRANSFER' : 'TARIF FLAT · JEMPUT KNO',
+                title: lang === 'en' ? 'Kualanamu Airport (KNO) Express' : 'Antar-Jemput Bandara Kualanamu',
+                desc:
+                  lang === 'en'
+                    ? 'Direct private Hiace transfer between KNO Airport and Medan CBD hotels with 24/7 flight-delay standby.'
+                    : 'Drop-off atau pickup privat dari Bandara KNO ke Hotel Kota Medan, termasuk pantau delay pesawat 24 jam.',
+                oldPrice: 'Rp 900.000',
+                newPrice: 'Rp 750.000',
+                unitNote: lang === 'en' ? '/ one-way toll incl.' : '/ sekali jalan + tol',
+                dark: false,
+                waText:
+                  lang === 'en'
+                    ? 'Hello Haice Medan, I want to book the Flat Rp 750.000 Kualanamu (KNO) Airport Express transfer.'
+                    : 'Halo Haice Medan, saya ingin pesan promo Flat Rp 750.000 Antar-Jemput Bandara Kualanamu (KNO).',
+              },
+              {
+                badge: lang === 'en' ? 'UP TO 15% OFF · CORPORATE' : 'DISKON S/D 15% · KORPORAT',
+                title: lang === 'en' ? 'Multi-Unit & Big Bus SHD Outing' : 'Charter Rombongan & Big Bus SHD',
+                desc:
+                  lang === 'en'
+                    ? 'Special corporate & family gathering rates when booking 2+ Hiace units or Big Bus SHD (45 seats) with official tax invoice.'
+                    : 'Harga khusus gathering kantor & rombongan keluarga untuk pemesanan 2+ unit Hiace atau Big Bus SHD lengkap faktur resmi.',
+                oldPrice: 'Rp 3.800.000',
+                newPrice: 'Rp 3.230.000',
+                unitNote: lang === 'en' ? '/ day Big Bus SHD' : '/ hari Big Bus SHD',
+                dark: false,
+                waText:
+                  lang === 'en'
+                    ? 'Hello Haice Medan, I want to request the 15% Corporate / Multi-Unit group charter discount.'
+                    : 'Halo Haice Medan, saya ingin tanya promo Diskon 15% Charter Rombongan / Korporat.',
+              },
+            ].map((deal) => (
+              <div
+                key={deal.title}
+                className={`rounded-[22px] p-6 border flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1 ${
+                  deal.dark
+                    ? 'bg-[#1d1a1c] text-white border-[#1d1a1c] shadow-[0_18px_40px_rgba(29,26,28,0.18)]'
+                    : 'bg-[#fffcf9] text-[#1d1a1c] border-[#1d1a1c]/[0.09] shadow-[0_10px_28px_rgba(110,60,50,0.06)]'
+                }`}
+              >
+                <div className="space-y-3">
+                  <span
+                    className={`inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.14em] uppercase ${
+                      deal.dark ? 'bg-[#f39419] text-white' : 'bg-[#f7d9c6] text-[#8C431C]'
+                    }`}
+                  >
+                    {deal.badge}
+                  </span>
+                  <h3 className="font-serif-display text-[22px] leading-snug">{deal.title}</h3>
+                  <p className={`text-[13px] leading-relaxed ${deal.dark ? 'text-white/75' : 'text-[#5c5156]'}`}>
+                    {deal.desc}
+                  </p>
+                </div>
+
+                <div className={`pt-4 border-t ${deal.dark ? 'border-white/15' : 'border-black/[0.08]'} space-y-4`}>
+                  <div>
+                    <div className={`text-[11.5px] line-through ${deal.dark ? 'text-white/50' : 'text-[#8a7f83]'}`}>
+                      {deal.oldPrice}
+                    </div>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-[22px] font-bold tracking-tight">{deal.newPrice}</span>
+                      <span className={`text-[11.5px] ${deal.dark ? 'text-white/65' : 'text-[#8a7f83]'}`}>
+                        {deal.unitNote}
+                      </span>
+                    </div>
+                  </div>
+                  <a
+                    href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(deal.waText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full h-10 rounded-full text-[12.5px] font-semibold inline-flex items-center justify-center gap-2 transition ${
+                      deal.dark
+                        ? 'bg-white text-[#1d1a1c] hover:bg-[#f39419] hover:text-white'
+                        : 'bg-[#1d1a1c] text-white hover:bg-[#25a25a]'
+                    }`}
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>{lang === 'en' ? 'Claim Offer via WhatsApp' : 'Klaim Promo via WhatsApp'}</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* How It Works (3-Step Booking Flow) */}
+        <section className="px-[var(--side-pad)] py-8 sm:py-12">
+          <div className="bg-[#f7d9c6]/45 border border-[#e6c7b4] rounded-[26px] p-6 sm:p-9">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
+                  {lang === 'en' ? 'Simple Booking Process' : 'Cara Pesan Mudah'}
+                </div>
+                <h2 className="font-serif-display text-[clamp(24px,2.2vw,32px)] text-[#1d1a1c] mt-1">
+                  {lang === 'en' ? 'Reserve Your Hiace in 3 Easy Steps' : 'Booking Armada Praktis dalam 3 Langkah'}
+                </h2>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  step: '01',
+                  title: lang === 'en' ? 'Choose Your Vehicle' : 'Pilih Unit & Tanggal',
+                  desc:
+                    lang === 'en'
+                      ? 'Browse our 8-unit fleet above, compare seat capacity, and inspect cabin photos.'
+                      : 'Pilih armada sesuai jumlah penumpang di atas, bandingkan fitur kabin dan tarif.',
+                },
+                {
+                  step: '02',
+                  title: lang === 'en' ? 'Configure Route & Package' : 'Tentukan Rute & Paket',
+                  desc:
+                    lang === 'en'
+                      ? 'Pick Medan City, Kualanamu Airport, Berastagi, or Lake Toba with Unit + Driver or All-In.'
+                      : 'Pilih rute Medan, Bandara KNO, Berastagi, atau Danau Toba dengan paket Unit + Sopir atau All-In.',
+                },
+                {
+                  step: '03',
+                  title: lang === 'en' ? 'Instant WhatsApp Dispatch' : 'Konfirmasi Instan WhatsApp',
+                  desc:
+                    lang === 'en'
+                      ? 'Receive driver details, plate number, and official booking confirmation in minutes.'
+                      : 'Terima kontak sopir, nomor polisi armada, dan jadwal jemput resmi dalam hitungan menit.',
+                },
+              ].map((s) => (
+                <div key={s.step} className="bg-[#fffcf9] rounded-[18px] p-5 border border-[#1d1a1c]/[0.07]">
+                  <div className="text-[11px] font-bold tracking-[0.16em] text-[#f39419] mb-1.5">STEP {s.step}</div>
+                  <h3 className="font-serif-display text-[19px] text-[#1d1a1c] mb-1.5">{s.title}</h3>
+                  <p className="text-[13px] leading-relaxed text-[#5c5156]">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Why Choose Haice Medan (Trust Strip) */}
         <section className="px-[var(--side-pad)] py-6 sm:py-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
