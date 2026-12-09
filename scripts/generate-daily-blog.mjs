@@ -197,9 +197,13 @@ const newEntries = `
 sitemap = sitemap.replace('</urlset>', newEntries);
 fs.writeFileSync(sitemapPath, sitemap, 'utf-8');
 
-// 4. Update public/llms.txt
+// 4. Update public/llms.txt with proper Markdown links (llmstxt.org compliant)
 const llmsPath = path.join(rootDir, 'public/llms.txt');
 const llms = fs.readFileSync(llmsPath, 'utf-8');
-fs.writeFileSync(llmsPath, llms.trimEnd() + `\n- [${today}] ${enUrl} | ${idUrl}\n`, 'utf-8');
+fs.writeFileSync(
+  llmsPath,
+  llms.trimEnd() + `\n- [${parsed.en.title}](${enUrl}): ${parsed.en.metaDesc}\n- [${parsed.id.title}](${idUrl}): ${parsed.id.metaDesc}\n`,
+  'utf-8',
+);
 
 console.log(`Generated daily bilingual blog:\n  EN: ${enUrl}\n  ID: ${idUrl}`);
