@@ -180,7 +180,46 @@ export function render({
     ogImage: 'https://hiacemedan.com/assets/hero-hiace.webp',
     hreflangEn: 'https://hiacemedan.com/',
     hreflangId: 'https://hiacemedan.com/id',
-    jsonLd: '',
+    jsonLd: `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AutoRental',
+          name: 'Haice Medan',
+          description: COPY[lang].metaDesc,
+          url: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id',
+          telephone: '+62-822-7750-8804',
+          email: 'reservasi@hiacemedan.com',
+          priceRange: 'Rp 1.350.000 - Rp 4.500.000',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Jl. Sisingamangaraja No. 128, Harjosari',
+            addressLocality: 'Medan',
+            addressRegion: 'Sumatera Utara',
+            postalCode: '20147',
+            addressCountry: 'ID',
+          },
+          areaServed: ['Medan', 'Kualanamu Airport', 'Berastagi', 'Lake Toba', 'Samosir'],
+          sameAs: ['https://www.instagram.com/haicemedan', 'https://wa.me/6282277508804'],
+          speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hm-slide-title'] },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: COPY[lang].faqSection.items.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Beranda', item: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id' },
+            { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Fleet' : 'Armada', item: 'https://hiacemedan.com/#armada' },
+          ],
+        },
+      ],
+    })}</script>`,
     isBlogFound: !blogSlug && !fleetSlug,
   };
 }

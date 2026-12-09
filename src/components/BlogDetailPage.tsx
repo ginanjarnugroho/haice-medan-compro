@@ -118,6 +118,8 @@ export default function BlogDetailPage({
           <img
             src={post.img}
             alt={post.title}
+            width={1200}
+            height={630}
             className="h-[260px] w-full object-cover sm:h-[420px]"
             loading="eager"
           />
@@ -329,6 +331,8 @@ export default function BlogDetailPage({
                     <img
                       src={rel.img}
                       alt={rel.title}
+                      width={800}
+                      height={500}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       loading="lazy"
                     />

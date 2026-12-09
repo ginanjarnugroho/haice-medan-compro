@@ -386,6 +386,22 @@ export default function App({
     );
   }
 
+  if (detailUnit) {
+    return (
+      <CarDetailShowcase
+        lang={lang}
+        unit={detailUnit}
+        checkinText={checkinDate ? fmtFull(checkinDate) : (lang === 'en' ? 'Dec 22, 2026' : '22 Des 2026')}
+        checkoutText={checkoutDate ? fmtFull(checkoutDate) : (lang === 'en' ? 'Dec 27, 2026' : '27 Des 2026')}
+        initialDays={computedDays}
+        initialDateIso={computedDateIso}
+        paxCount={adults + children}
+        onClose={closeFleetDetail}
+        onBookWa={(u, details) => bookViaWa(u, details)}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navbar */}
@@ -412,15 +428,18 @@ export default function App({
         </nav>
 
         <div className="flex items-center gap-3 sm:gap-4">
-          <button
-            type="button"
-            onClick={toggleLanguage}
+          <a
+            href={lang === 'en' ? '/id' : '/'}
+            onClick={(e) => {
+              e.preventDefault();
+              toggleLanguage();
+            }}
             aria-label="Switch language (ID / EN)"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-current/30 text-[11.5px] font-bold tracking-wider uppercase hover:bg-white/15 transition cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5 stroke-[1.7]" />
             <span>{lang.toUpperCase()}</span>
-          </button>
+          </a>
 
           <a
             href={`https://wa.me/${WA_NUMBER}`}
@@ -481,6 +500,8 @@ export default function App({
                   <img
                     src={s.src}
                     alt={t.heroSlides[idx].alt}
+                    width={1920}
+                    height={1080}
                     className="w-full h-full object-cover block select-none"
                     style={{ objectPosition: s.pos }}
                     fetchPriority={idx === 0 ? 'high' : 'low'}
@@ -874,55 +895,68 @@ export default function App({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {filteredFleet.map((u) => {
               const isPicked = compareIds.includes(u.id);
+              const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
               return (
                 <article
                   key={u.id}
-                  onClick={() => openFleetDetail(u)}
-                  className="bg-[#fffcf9] rounded-[18px] overflow-hidden border border-[#1d1a1c]/[0.08] shadow-[0_8px_24px_rgba(110,60,50,.06)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(110,60,50,.12)] transition-all duration-400 cursor-pointer group flex flex-col"
+                  className="bg-[#fffcf9] rounded-[18px] overflow-hidden border border-[#1d1a1c]/[0.08] shadow-[0_8px_24px_rgba(110,60,50,.06)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(110,60,50,.12)] transition-all duration-400 group flex flex-col"
                 >
-                  <div className="aspect-[16/11] overflow-hidden bg-[#f4ece7]">
-                    <img
-                      src={u.img}
-                      alt={u.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                    <div>
+                  <a
+                    href={fleetHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openFleetDetail(u);
+                    }}
+                    className="block flex-1"
+                  >
+                    <div className="aspect-[16/11] overflow-hidden bg-[#f4ece7]">
+                      <img
+                        src={u.img}
+                        alt={u.name}
+                        width={800}
+                        height={550}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4 sm:p-5 pb-0 sm:pb-0">
                       <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8a7f83]">
                         {u.category} &middot; {u.seats}
                       </div>
-                      <h3 className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1">
+                      <h3 className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1 group-hover:underline">
                         {u.name}
                       </h3>
                       <p className="text-[12.5px] text-[#5c5156] mt-1 line-clamp-1">
                         {u.cabin}
                       </p>
                     </div>
-
-                    <div className="pt-3.5 mt-4 border-t border-black/[0.07] flex items-center justify-between gap-2">
-                      <div>
-                        <span className="text-[15px] font-semibold text-[#1d1a1c]">{u.price}</span>
-                        <span className="text-[11px] text-[#8a7f83]">{t.fleetSection.perDay}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleCompare(u.id);
-                          }}
-                          className={`text-[11.5px] font-semibold transition cursor-pointer ${
-                            isPicked ? 'text-[#f39419]' : 'text-[#8a7f83] hover:text-[#1d1a1c]'
-                          }`}
-                        >
-                          {isPicked ? t.fleetSection.picked : t.fleetSection.compare}
-                        </button>
-                        <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">
-                          &rarr;
-                        </span>
-                      </div>
+                  </a>
+                  <div className="p-4 sm:p-5 pt-3.5 sm:pt-3.5 mt-4 border-t border-black/[0.07] flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[15px] font-semibold text-[#1d1a1c]">{u.price}</span>
+                      <span className="text-[11px] text-[#8a7f83]">{t.fleetSection.perDay}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(u.id)}
+                        className={`text-[11.5px] font-semibold transition cursor-pointer ${
+                          isPicked ? 'text-[#f39419]' : 'text-[#8a7f83] hover:text-[#1d1a1c]'
+                        }`}
+                      >
+                        {isPicked ? t.fleetSection.picked : t.fleetSection.compare}
+                      </button>
+                      <a
+                        href={fleetHref}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openFleetDetail(u);
+                        }}
+                        aria-label={`View ${u.name}`}
+                        className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform"
+                      >
+                        &rarr;
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -942,28 +976,36 @@ export default function App({
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-7">
-            {t.routesSection.items.map((r, idx) => (
-              <article
-                key={r.title}
-                onClick={() => openFleetDetail(FLEET[idx % FLEET.length])}
-                className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-all duration-300 cursor-pointer group"
-              >
-                <div>
-                  <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#8C431C]">
-                    {r.badge}
-                  </span>
-                  <h3 className="font-serif-display text-[20px] text-[#1d1a1c] mt-2 leading-snug">{r.title}</h3>
-                  <p className="text-[13px] text-[#5c5156] mt-2 leading-relaxed">{r.desc}</p>
-                </div>
-                <div className="pt-3.5 border-t border-black/[0.07] flex items-baseline justify-between">
+            {t.routesSection.items.map((r, idx) => {
+              const targetUnit = FLEET[idx % FLEET.length];
+              const routeHref = lang === 'en' ? `/fleet/${targetUnit.slug}` : `/id/fleet/${targetUnit.slug}`;
+              return (
+                <a
+                  key={r.title}
+                  href={routeHref}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openFleetDetail(targetUnit);
+                  }}
+                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-all duration-300 group"
+                >
                   <div>
-                    <span className="text-[15.5px] font-semibold text-[#1d1a1c]">{r.price}</span>
-                    <span className="text-[11.5px] text-[#8a7f83] ml-1">{r.unit}</span>
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#8C431C]">
+                      {r.badge}
+                    </span>
+                    <h3 className="font-serif-display text-[20px] text-[#1d1a1c] mt-2 leading-snug">{r.title}</h3>
+                    <p className="text-[13px] text-[#5c5156] mt-2 leading-relaxed">{r.desc}</p>
                   </div>
-                  <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
-                </div>
-              </article>
-            ))}
+                  <div className="pt-3.5 border-t border-black/[0.07] flex items-baseline justify-between">
+                    <div>
+                      <span className="text-[15.5px] font-semibold text-[#1d1a1c]">{r.price}</span>
+                      <span className="text-[11.5px] text-[#8a7f83] ml-1">{r.unit}</span>
+                    </div>
+                    <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
 
@@ -1019,34 +1061,41 @@ export default function App({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-7">
-            {pagedBlogs.map((post) => (
-              <article
-                key={post.slug}
-                onClick={() => openBlog(post.slug)}
-                className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] overflow-hidden shadow-[0_8px_24px_rgba(110,60,50,0.05)] hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(110,60,50,0.11)] transition-all duration-300 cursor-pointer flex flex-col sm:flex-row group"
-              >
-                <div className="sm:w-[42%] aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#f4ece7] shrink-0">
-                  <img src={post.img} alt={post.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                </div>
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8C431C] mb-1.5">
-                      <span>{post.category}</span>
-                      <span className="text-black/25">&middot;</span>
-                      <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+            {pagedBlogs.map((post) => {
+              const blogHref = lang === 'en' ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
+              return (
+                <a
+                  key={post.slug}
+                  href={blogHref}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openBlog(post.slug);
+                  }}
+                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] overflow-hidden shadow-[0_8px_24px_rgba(110,60,50,0.05)] hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(110,60,50,0.11)] transition-all duration-300 flex flex-col sm:flex-row group"
+                >
+                  <div className="sm:w-[42%] aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#f4ece7] shrink-0">
+                    <img src={post.img} alt={post.title} width={800} height={500} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </div>
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8C431C] mb-1.5">
+                        <span>{post.category}</span>
+                        <span className="text-black/25">&middot;</span>
+                        <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+                      </div>
+                      <h3 className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
+                        {post.title}
+                      </h3>
+                      <p className="text-[13px] leading-relaxed text-[#5c5156] line-clamp-2">{post.excerpt}</p>
                     </div>
-                    <h3 className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
-                      {post.title}
-                    </h3>
-                    <p className="text-[13px] leading-relaxed text-[#5c5156] line-clamp-2">{post.excerpt}</p>
+                    <div className="pt-3 border-t border-black/[0.07] flex items-center justify-between text-[12px] font-semibold text-[#1d1a1c]">
+                      <span>{t.blogSection.readMore}</span>
+                      <span className="text-[#8C431C]">{post.recommendedUnitName} &rarr;</span>
+                    </div>
                   </div>
-                  <div className="pt-3 border-t border-black/[0.07] flex items-center justify-between text-[12px] font-semibold text-[#1d1a1c]">
-                    <span>{t.blogSection.readMore}</span>
-                    <span className="text-[#8C431C]">{post.recommendedUnitName} &rarr;</span>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </a>
+              );
+            })}
           </div>
 
           {/* Blog Pagination Controls */}
