@@ -3,19 +3,19 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <!-- Home (English Default & Indonesian) -->
   <url>
-    <loc>https://haicemedan.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://haicemedan.com/" />
+    <loc>https://hiacemedan.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiacemedan.com/" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://haicemedan.com/" />
+    <loc>https://hiacemedan.com/id</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiacemedan.com/" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -23,81 +23,81 @@
 
   <!-- 10 English Blog Pages -->
   <url>
-    <loc>https://haicemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/itinerary-wisata-danau-toba-dari-medan-sewa-hiace" />
+    <loc>https://hiacemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/itinerary-wisata-danau-toba-dari-medan-sewa-hiace" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/perbedaan-hiace-premio-commuter-dan-elf-long-medan" />
+    <loc>https://hiacemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/perbedaan-hiace-premio-commuter-dan-elf-long-medan" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/kualanamu-airport-to-medan-berastagi-transfer-24h</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/kualanamu-airport-to-medan-berastagi-transfer-24h" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/transportasi-bandara-kualanamu-ke-medan-dan-berastagi" />
+    <loc>https://hiacemedan.com/blog/kualanamu-airport-to-medan-berastagi-transfer-24h</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/kualanamu-airport-to-medan-berastagi-transfer-24h" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/transportasi-bandara-kualanamu-ke-medan-dan-berastagi" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/tour-bus-shd-rental-medan-corporate-gathering</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/tour-bus-shd-rental-medan-corporate-gathering" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/tips-sewa-bus-pariwisata-big-bus-shd-medan" />
+    <loc>https://hiacemedan.com/blog/tour-bus-shd-rental-medan-corporate-gathering</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/tour-bus-shd-rental-medan-corporate-gathering" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/tips-sewa-bus-pariwisata-big-bus-shd-medan" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/luxury-car-wedding-alphard-mercedes-medan</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/luxury-car-wedding-alphard-mercedes-medan" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/rekomendasi-sewa-alphard-dan-wedding-car-medan" />
+    <loc>https://hiacemedan.com/blog/luxury-car-wedding-alphard-mercedes-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/luxury-car-wedding-alphard-mercedes-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/rekomendasi-sewa-alphard-dan-wedding-car-medan" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/3am-kualanamu-never-leave-family-waiting</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/3am-kualanamu-never-leave-family-waiting" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/jemput-jam-3-pagi-kualanamu-keluarga" />
+    <loc>https://hiacemedan.com/blog/3am-kualanamu-never-leave-family-waiting</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/3am-kualanamu-never-leave-family-waiting" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/jemput-jam-3-pagi-kualanamu-keluarga" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/sunset-tele-tower-14-friends-hiace-story</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/sunset-tele-tower-14-friends-hiace-story" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/senja-menara-tele-14-sahabat-hiace" />
+    <loc>https://hiacemedan.com/blog/sunset-tele-tower-14-friends-hiace-story</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/sunset-tele-tower-14-friends-hiace-story" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/senja-menara-tele-14-sahabat-hiace" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/medan-wedding-morning-calm-black-alphard</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/medan-wedding-morning-calm-black-alphard" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/pagi-pernikahan-medan-tenang-dalam-alphard-hitam" />
+    <loc>https://hiacemedan.com/blog/medan-wedding-morning-calm-black-alphard</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/medan-wedding-morning-calm-black-alphard" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/pagi-pernikahan-medan-tenang-dalam-alphard-hitam" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/45-teachers-big-bus-berastagi-mountain-story</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/45-teachers-big-bus-berastagi-mountain-story" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/45-guru-satu-big-bus-jalan-berastagi" />
+    <loc>https://hiacemedan.com/blog/45-teachers-big-bus-berastagi-mountain-story</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/45-teachers-big-bus-berastagi-mountain-story" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/45-guru-satu-big-bus-jalan-berastagi" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/blog/north-sumatra-roads-cinema-captain-seat-story</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/north-sumatra-roads-cinema-captain-seat-story" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/jalan-sumatera-utara-layar-bioskop-captain-seat" />
+    <loc>https://hiacemedan.com/blog/north-sumatra-roads-cinema-captain-seat-story</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/north-sumatra-roads-cinema-captain-seat-story" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/jalan-sumatera-utara-layar-bioskop-captain-seat" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -105,146 +105,146 @@
 
   <!-- 10 Indonesian Blog Pages -->
   <url>
-    <loc>https://haicemedan.com/id/blog/itinerary-wisata-danau-toba-dari-medan-sewa-hiace</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/itinerary-wisata-danau-toba-dari-medan-sewa-hiace" />
+    <loc>https://hiacemedan.com/id/blog/itinerary-wisata-danau-toba-dari-medan-sewa-hiace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/itinerary-wisata-danau-toba-dari-medan-sewa-hiace" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/perbedaan-hiace-premio-commuter-dan-elf-long-medan</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/perbedaan-hiace-premio-commuter-dan-elf-long-medan" />
+    <loc>https://hiacemedan.com/id/blog/perbedaan-hiace-premio-commuter-dan-elf-long-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/perbedaan-hiace-premio-commuter-dan-elf-long-medan" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/transportasi-bandara-kualanamu-ke-medan-dan-berastagi</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/kualanamu-airport-to-medan-berastagi-transfer-24h" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/transportasi-bandara-kualanamu-ke-medan-dan-berastagi" />
+    <loc>https://hiacemedan.com/id/blog/transportasi-bandara-kualanamu-ke-medan-dan-berastagi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/kualanamu-airport-to-medan-berastagi-transfer-24h" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/transportasi-bandara-kualanamu-ke-medan-dan-berastagi" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/tips-sewa-bus-pariwisata-big-bus-shd-medan</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/tour-bus-shd-rental-medan-corporate-gathering" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/tips-sewa-bus-pariwisata-big-bus-shd-medan" />
+    <loc>https://hiacemedan.com/id/blog/tips-sewa-bus-pariwisata-big-bus-shd-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/tour-bus-shd-rental-medan-corporate-gathering" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/tips-sewa-bus-pariwisata-big-bus-shd-medan" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/rekomendasi-sewa-alphard-dan-wedding-car-medan</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/luxury-car-wedding-alphard-mercedes-medan" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/rekomendasi-sewa-alphard-dan-wedding-car-medan" />
+    <loc>https://hiacemedan.com/id/blog/rekomendasi-sewa-alphard-dan-wedding-car-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/luxury-car-wedding-alphard-mercedes-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/rekomendasi-sewa-alphard-dan-wedding-car-medan" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/jemput-jam-3-pagi-kualanamu-keluarga</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/3am-kualanamu-never-leave-family-waiting" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/jemput-jam-3-pagi-kualanamu-keluarga" />
+    <loc>https://hiacemedan.com/id/blog/jemput-jam-3-pagi-kualanamu-keluarga</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/3am-kualanamu-never-leave-family-waiting" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/jemput-jam-3-pagi-kualanamu-keluarga" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/senja-menara-tele-14-sahabat-hiace</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/sunset-tele-tower-14-friends-hiace-story" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/senja-menara-tele-14-sahabat-hiace" />
+    <loc>https://hiacemedan.com/id/blog/senja-menara-tele-14-sahabat-hiace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/sunset-tele-tower-14-friends-hiace-story" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/senja-menara-tele-14-sahabat-hiace" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/pagi-pernikahan-medan-tenang-dalam-alphard-hitam</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/medan-wedding-morning-calm-black-alphard" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/pagi-pernikahan-medan-tenang-dalam-alphard-hitam" />
+    <loc>https://hiacemedan.com/id/blog/pagi-pernikahan-medan-tenang-dalam-alphard-hitam</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/medan-wedding-morning-calm-black-alphard" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/pagi-pernikahan-medan-tenang-dalam-alphard-hitam" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/45-guru-satu-big-bus-jalan-berastagi</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/45-teachers-big-bus-berastagi-mountain-story" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/45-guru-satu-big-bus-jalan-berastagi" />
+    <loc>https://hiacemedan.com/id/blog/45-guru-satu-big-bus-jalan-berastagi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/45-teachers-big-bus-berastagi-mountain-story" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/45-guru-satu-big-bus-jalan-berastagi" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/id/blog/jalan-sumatera-utara-layar-bioskop-captain-seat</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/blog/north-sumatra-roads-cinema-captain-seat-story" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/blog/jalan-sumatera-utara-layar-bioskop-captain-seat" />
+    <loc>https://hiacemedan.com/id/blog/jalan-sumatera-utara-layar-bioskop-captain-seat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/north-sumatra-roads-cinema-captain-seat-story" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/jalan-sumatera-utara-layar-bioskop-captain-seat" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Fleet Detail Pages (English & Indonesian) -->
   <url>
-    <loc>https://haicemedan.com/fleet/hiace-premio-luxury</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/hiace-premio-luxury" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/hiace-premio-luxury" />
+    <loc>https://hiacemedan.com/fleet/hiace-premio-luxury</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/hiace-premio-luxury" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/hiace-premio-luxury" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/fleet/hiace-commuter-executive</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/hiace-commuter-executive" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/hiace-commuter-executive" />
+    <loc>https://hiacemedan.com/fleet/hiace-commuter-executive</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/hiace-commuter-executive" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/hiace-commuter-executive" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/fleet/hiace-premio-standard</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/hiace-premio-standard" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/hiace-premio-standard" />
+    <loc>https://hiacemedan.com/fleet/hiace-premio-standard</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/hiace-premio-standard" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/hiace-premio-standard" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/fleet/isuzu-elf-long-giga</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/isuzu-elf-long-giga" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/isuzu-elf-long-giga" />
+    <loc>https://hiacemedan.com/fleet/isuzu-elf-long-giga</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/isuzu-elf-long-giga" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/isuzu-elf-long-giga" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/fleet/medium-bus-pariwisata</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/medium-bus-pariwisata" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/medium-bus-pariwisata" />
+    <loc>https://hiacemedan.com/fleet/medium-bus-pariwisata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/medium-bus-pariwisata" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/medium-bus-pariwisata" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/fleet/big-bus-shd-luxury</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/big-bus-shd-luxury" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/big-bus-shd-luxury" />
+    <loc>https://hiacemedan.com/fleet/big-bus-shd-luxury</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/big-bus-shd-luxury" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/big-bus-shd-luxury" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/fleet/toyota-alphard-transformer</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/toyota-alphard-transformer" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/toyota-alphard-transformer" />
+    <loc>https://hiacemedan.com/fleet/toyota-alphard-transformer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/toyota-alphard-transformer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/toyota-alphard-transformer" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://haicemedan.com/fleet/mercedes-benz-s-class</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://haicemedan.com/fleet/mercedes-benz-s-class" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://haicemedan.com/id/fleet/mercedes-benz-s-class" />
+    <loc>https://hiacemedan.com/fleet/mercedes-benz-s-class</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/mercedes-benz-s-class" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/mercedes-benz-s-class" />
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>

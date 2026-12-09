@@ -31,13 +31,13 @@ export function render({
 
   if (post) {
     const urlPath = lang === 'en' ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
-    const canonical = `https://haicemedan.com${urlPath}`;
-    const ogImage = `https://haicemedan.com${post.img}`;
+    const canonical = `https://hiacemedan.com${urlPath}`;
+    const ogImage = `https://hiacemedan.com${post.img}`;
     const postIdx = blogs.findIndex((b) => b.slug === post.slug);
     const enPost = getBlogs('en')[postIdx];
     const idPost = getBlogs('id')[postIdx];
-    const hreflangEn = enPost ? `https://haicemedan.com/blog/${enPost.slug}` : 'https://haicemedan.com/';
-    const hreflangId = idPost ? `https://haicemedan.com/id/blog/${idPost.slug}` : 'https://haicemedan.com/id';
+    const hreflangEn = enPost ? `https://hiacemedan.com/blog/${enPost.slug}` : 'https://hiacemedan.com/';
+    const hreflangId = idPost ? `https://hiacemedan.com/id/blog/${idPost.slug}` : 'https://hiacemedan.com/id';
     const blogJsonLd = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -57,7 +57,7 @@ export function render({
             worksFor: {
               '@type': 'Organization',
               name: 'Haice Medan',
-              url: 'https://haicemedan.com/',
+              url: 'https://hiacemedan.com/',
             },
           },
           speakable: {
@@ -69,7 +69,7 @@ export function render({
             name: 'Haice Medan',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://haicemedan.com/assets/hero-hiace.webp',
+              url: 'https://hiacemedan.com/assets/hero-hiace.webp',
             },
           },
           mainEntityOfPage: {
@@ -84,7 +84,7 @@ export function render({
               '@type': 'ListItem',
               position: 1,
               name: lang === 'en' ? 'Home' : 'Beranda',
-              item: lang === 'en' ? 'https://haicemedan.com/' : 'https://haicemedan.com/id',
+              item: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id',
             },
             {
               '@type': 'ListItem',
@@ -133,8 +133,8 @@ export function render({
 
   if (unit) {
     const urlPath = lang === 'en' ? `/fleet/${unit.slug}` : `/id/fleet/${unit.slug}`;
-    const canonical = `https://haicemedan.com${urlPath}`;
-    const ogImage = `https://haicemedan.com${unit.img}`;
+    const canonical = `https://hiacemedan.com${urlPath}`;
+    const ogImage = `https://hiacemedan.com${unit.img}`;
     const baseUnitTitle =
       lang === 'en'
         ? `${unit.name} Rental Medan (${unit.seats})`
@@ -165,8 +165,8 @@ export function render({
       description: unitDesc.slice(0, 155),
       canonical,
       ogImage,
-      hreflangEn: `https://haicemedan.com/fleet/${unit.slug}`,
-      hreflangId: `https://haicemedan.com/id/fleet/${unit.slug}`,
+      hreflangEn: `https://hiacemedan.com/fleet/${unit.slug}`,
+      hreflangId: `https://hiacemedan.com/id/fleet/${unit.slug}`,
       jsonLd: `<script type="application/ld+json">${JSON.stringify(productJsonLd)}</script>`,
       isBlogFound: true,
     };
@@ -176,10 +176,10 @@ export function render({
     html,
     title: COPY[lang].metaTitle,
     description: COPY[lang].metaDesc,
-    canonical: lang === 'en' ? 'https://haicemedan.com/' : 'https://haicemedan.com/id',
-    ogImage: 'https://haicemedan.com/assets/hero-hiace.webp',
-    hreflangEn: 'https://haicemedan.com/',
-    hreflangId: 'https://haicemedan.com/id',
+    canonical: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id',
+    ogImage: 'https://hiacemedan.com/assets/hero-hiace.webp',
+    hreflangEn: 'https://hiacemedan.com/',
+    hreflangId: 'https://hiacemedan.com/id',
     jsonLd: '',
     isBlogFound: !blogSlug && !fleetSlug,
   };

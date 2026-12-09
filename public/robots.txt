@@ -22,4 +22,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://haicemedan.com/sitemap.xml
+Sitemap: https://hiacemedan.com/sitemap.xml

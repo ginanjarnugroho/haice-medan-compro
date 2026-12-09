@@ -16,10 +16,10 @@ const { render } = await import(serverEntry);
 
 // Parse all routes from sitemap.xml so static export matches 1:1
 const sitemap = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf-8');
-const locMatches = [...sitemap.matchAll(/<loc>https:\/\/haicemedan\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
+const locMatches = [...sitemap.matchAll(/<loc>https:\/\/hiacemedan\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
 
 // Also include /id/fleet/<slug> routes
-const fleetMatches = [...sitemap.matchAll(/href="https:\/\/haicemedan\.com(\/id\/fleet\/[^"]+)"/g)].map((m) => m[1]);
+const fleetMatches = [...sitemap.matchAll(/href="https:\/\/hiacemedan\.com(\/id\/fleet\/[^"]+)"/g)].map((m) => m[1]);
 const allRoutes = Array.from(new Set([...locMatches, ...fleetMatches]));
 
 for (const routePath of allRoutes) {
