@@ -5,7 +5,6 @@ import {
   KeyRound,
   Lock,
   LogOut,
-  Plus,
   Save,
   Trash2,
   UploadCloud,
@@ -15,6 +14,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import RichTextEditor from './RichTextEditor';
 import type { FleetCatalogRecord } from '../data/fleet';
 import { getFleetCatalog } from '../data/fleet';
 import { getBlogs, type BlogPost } from '../data/blogs';
@@ -153,7 +153,8 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
   const [blogImg, setBlogImg] = useState('/assets/card-hiace-lux.webp');
   const [blogExcerpt, setBlogExcerpt] = useState('');
   const [blogTldr, setBlogTldr] = useState('');
-  const [blogSections, setBlogSections] = useState([{ heading: '', body: '', linkToSlug: '', linkLabel: '' }]);
+  const [blogHtml, setBlogHtml] = useState('<p></p>');
+  const [blogLinkToSlug, setBlogLinkToSlug] = useState('');
   const [blogFaqs, setBlogFaqs] = useState([{ q: '', a: '' }]);
   const [blogRecUnitId, setBlogRecUnitId] = useState(0);
 
@@ -357,7 +358,8 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
     setBlogKeyword('');
     setBlogExcerpt('');
     setBlogTldr('');
-    setBlogSections([{ heading: '', body: '', linkToSlug: '', linkLabel: '' }]);
+    setBlogHtml('<p></p>');
+    setBlogLinkToSlug('');
     setBlogFaqs([{ q: '', a: '' }]);
   };
 
@@ -373,16 +375,11 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
     setBlogExcerpt(post.excerpt);
     setBlogTldr(post.tldr);
     setBlogRecUnitId(post.recommendedUnitId);
-    setBlogSections(
-      post.sections.length
-        ? post.sections.map((s) => ({
-            heading: s.heading,
-            body: s.body,
-            linkToSlug: s.linkToSlug || '',
-            linkLabel: s.linkLabel || '',
-          }))
-        : [{ heading: '', body: '', linkToSlug: '', linkLabel: '' }],
-    );
+    const combinedHtml = post.sections
+      .map((s) => `${s.heading ? `<h2>${s.heading}</h2>` : ''}${/<[a-z][\s\S]*>/i.test(s.body) ? s.body : `<p>${s.body}</p>`}`)
+      .join('');
+    setBlogHtml(combinedHtml || '<p></p>');
+    setBlogLinkToSlug(post.sections.find((s) => s.linkToSlug)?.linkToSlug || '');
     setBlogFaqs(post.faqs.length ? post.faqs : [{ q: '', a: '' }]);
   };
 
@@ -412,8 +409,9 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
   };
 
   const handlePublishBlog = async () => {
-    if (!blogTitle.trim() || !blogSections[0]?.body.trim()) {
-      setStatusMsg({ type: 'err', text: 'Judul artikel dan minimal 1 paragraf isi wajib diisi.' });
+    const plainBody = blogHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!blogTitle.trim() || !plainBody) {
+      setStatusMsg({ type: 'err', text: 'Judul artikel dan isi artikel wajib diisi.' });
       return;
     }
     setBusy(true);
@@ -422,8 +420,10 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
       const today = new Date().toISOString().slice(0, 10);
       const cleanSlug = blogSlug.trim() || slugify(blogTitle);
       const recUnit = fleetList.find((f) => f.id === blogRecUnitId) || fleetList[0];
-      const firstBody = blogSections[0].body.trim();
-      const autoSummary = firstBody.slice(0, 148).trim() + (firstBody.length > 148 ? '...' : '');
+      const autoSummary = plainBody.slice(0, 148).trim() + (plainBody.length > 148 ? '...' : '');
+      const h2Matches = [...blogHtml.matchAll(/<h2[^>]*>(.*?)<\/h2>/gi)]
+        .map((m) => m[1].replace(/<[^>]+>/g, '').trim())
+        .filter(Boolean);
 
       const postObj: BlogPost = {
         slug: cleanSlug,
@@ -439,14 +439,14 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
         img: blogImg,
         excerpt: blogExcerpt.trim() || autoSummary,
         tldr: blogTldr.trim() || autoSummary,
-        keyTakeaways: blogSections.filter((s) => s.heading.trim()).slice(0, 3).map((s) => s.heading.trim()),
-        sections: blogSections
-          .filter((s) => s.body.trim())
-          .map((s, idx) => ({
-            heading: s.heading.trim() || (idx === 0 ? blogTitle.trim() : `Bagian ${idx + 1}`),
-            body: s.body.trim(),
-            ...(s.linkToSlug ? { linkToSlug: s.linkToSlug, linkLabel: s.linkLabel || undefined } : {}),
-          })),
+        keyTakeaways: h2Matches.slice(0, 3),
+        sections: [
+          {
+            heading: '',
+            body: blogHtml.trim(),
+            ...(blogLinkToSlug ? { linkToSlug: blogLinkToSlug } : {}),
+          },
+        ],
         faqs: blogFaqs.filter((f) => f.q.trim() && f.a.trim()),
         relatedSlugs: allExistingPosts.filter((p) => p.slug !== cleanSlug).slice(0, 2).map((p) => p.slug),
         recommendedUnitId: recUnit.id,
@@ -871,43 +871,12 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
                 </div>
               </div>
 
-              {/* Clean Content Sections */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold uppercase text-[#5c5156]">Isi Artikel</label>
-                  <button
-                    type="button"
-                    onClick={() => setBlogSections([...blogSections, { heading: '', body: '', linkToSlug: '', linkLabel: '' }])}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-black/15 text-xs font-semibold cursor-pointer hover:bg-black/5"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Tambah Bagian
-                  </button>
-                </div>
-                {blogSections.map((sec, i) => (
-                  <div key={i} className="rounded-xl border border-black/10 p-3.5 space-y-2.5 bg-[#FAF9F6]">
-                    <input
-                      value={sec.heading}
-                      onChange={(e) => {
-                        const next = [...blogSections];
-                        next[i].heading = e.target.value;
-                        setBlogSections(next);
-                      }}
-                      placeholder={`Subjudul #${i + 1} (opsional)`}
-                      className="w-full h-9 px-3 rounded-lg border border-black/15 bg-white text-xs font-semibold"
-                    />
-                    <textarea
-                      rows={4}
-                      value={sec.body}
-                      onChange={(e) => {
-                        const next = [...blogSections];
-                        next[i].body = e.target.value;
-                        setBlogSections(next);
-                      }}
-                      placeholder="Tulis isi artikel di sini..."
-                      className="w-full p-3 rounded-lg border border-black/15 bg-white text-xs leading-relaxed"
-                    />
-                  </div>
-                ))}
+              {/* Rich Text WYSIWYG + HTML Editor (TipTap) */}
+              <div className="space-y-2">
+                <label className="text-[11px] font-bold uppercase text-[#5c5156]">
+                  Isi Artikel (Support Rich Text & Tag HTML)
+                </label>
+                <RichTextEditor value={blogHtml} onChange={setBlogHtml} />
               </div>
 
               {/* Collapsible Advanced SEO & FAQ */}
@@ -946,14 +915,10 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
                       <textarea rows={2} value={blogTldr} onChange={(e) => setBlogTldr(e.target.value)} className="mt-1 w-full p-2.5 rounded-lg border border-black/15 bg-white text-xs" />
                     </div>
                     <div>
-                      <label className="text-[10.5px] font-bold uppercase text-[#5c5156]">Internal Backlink (Section #1)</label>
+                      <label className="text-[10.5px] font-bold uppercase text-[#5c5156]">Internal Backlink (Artikel Terkait)</label>
                       <select
-                        value={blogSections[0]?.linkToSlug || ''}
-                        onChange={(e) => {
-                          const next = [...blogSections];
-                          next[0].linkToSlug = e.target.value;
-                          setBlogSections(next);
-                        }}
+                        value={blogLinkToSlug}
+                        onChange={(e) => setBlogLinkToSlug(e.target.value)}
                         className="mt-1 w-full h-9 px-2.5 rounded-lg border border-black/15 bg-white text-xs"
                       >
                         <option value="">-- Pilih artikel terkait (opsional) --</option>

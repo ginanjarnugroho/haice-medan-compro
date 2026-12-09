@@ -155,14 +155,25 @@ export default function BlogDetailPage({
               ? allPosts.find((p) => p.slug === section.linkToSlug)
               : undefined;
 
+            const isHtml = /<[a-z][\s\S]*>/i.test(section.body);
+
             return (
               <section key={idx} className="space-y-3.5">
-                <h2 className="font-serif text-2xl tracking-tight text-[#1A1A1A] sm:text-3xl">
-                  {section.heading}
-                </h2>
-                <p className="text-[15.5px] leading-[1.8] text-black/80 sm:text-[17px]">
-                  {section.body}
-                </p>
+                {section.heading && (
+                  <h2 className="font-serif text-2xl tracking-tight text-[#1A1A1A] sm:text-3xl">
+                    {section.heading}
+                  </h2>
+                )}
+                {isHtml ? (
+                  <div
+                    className="text-[15.5px] leading-[1.8] text-black/80 sm:text-[17px] space-y-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:text-[#1A1A1A] [&_h2]:mt-6 [&_h2]:mb-2 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:text-[#1A1A1A] [&_h3]:mt-4 [&_h3]:mb-1.5 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-1.5 [&_a]:text-[#8C431C] [&_a]:underline [&_strong]:font-semibold [&_strong]:text-[#1A1A1A] [&_blockquote]:border-l-2 [&_blockquote]:border-[#8C431C] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-black/70"
+                    dangerouslySetInnerHTML={{ __html: section.body }}
+                  />
+                ) : (
+                  <p className="text-[15.5px] leading-[1.8] text-black/80 sm:text-[17px]">
+                    {section.body}
+                  </p>
+                )}
 
                 {section.bullets && section.bullets.length > 0 && (
                   <ul className="mt-2 space-y-2 rounded-2xl border border-black/8 bg-white p-5 text-[14.5px] text-black/80">
