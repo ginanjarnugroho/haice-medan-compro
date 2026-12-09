@@ -1,0 +1,57 @@
+name: Daily Auto-Generate SEO Blog & Deploy
+
+on:
+  schedule:
+    # Runs every day at 07:00 WIB (00:00 UTC)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate today's trend-aware bilingual SEO blog
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-daily-blog.mjs
+
+      - name: Build SSR & Pre-rendered Static Site
+        run: npm run build:static
+
+      - name: Commit & push new blog post
+        run: |
+          git config user.name "Haice Medan Editorial Bot"
+          git config user.email "editorial-bot@hiacemedan.com"
+          git add src/data/generated-blogs.json public/sitemap.xml public/llms.txt
+          git diff --staged --quiet || git commit -m "chore(blog): auto-publish daily bilingual SEO article"
+          git push
+
+      - name: Deploy updated site to cPanel via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/static/
+          dangerous-clean-slate: true
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/cgi-bin/**
+
+      - name: Notify IndexNow (Bing, ChatGPT Search, Yandex)
+        run: node scripts/submit-indexnow.mjs

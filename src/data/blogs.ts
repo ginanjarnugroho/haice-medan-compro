@@ -1,3 +1,5 @@
+import generatedBlogs from './generated-blogs.json';
+
 export interface BlogSection {
   heading: string;
   body: string;
@@ -1289,5 +1291,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
 ];
 
 export function getBlogs(lang: 'id' | 'en'): BlogPost[] {
-  return lang === 'en' ? BLOG_POSTS_EN : BLOG_POSTS_ID;
+  const extra = (lang === 'en' ? generatedBlogs.en : generatedBlogs.id) as BlogPost[];
+  const base = lang === 'en' ? BLOG_POSTS_EN : BLOG_POSTS_ID;
+  return [...extra, ...base];
 }
