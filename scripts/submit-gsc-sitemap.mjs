@@ -49,19 +49,31 @@ try {
     throw new Error(`Failed to obtain Google OAuth token: ${JSON.stringify(tokenData)}`);
   }
 
-  const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE_URL)}/sitemaps/${encodeURIComponent(SITEMAP_URL)}`;
-  const gscRes = await fetch(endpoint, {
-    method: 'PUT',
-    headers: {
-      Authorization: `Bearer ${tokenData.access_token}`,
-    },
-  });
+  const candidates = process.env.GSC_SITE_URL
+    ? [process.env.GSC_SITE_URL]
+    : ['https://hiacemedan.com/', 'sc-domain:hiacemedan.com'];
 
-  if (gscRes.ok) {
-    console.log(`Successfully submitted ${SITEMAP_URL} to Google Search Console (HTTP ${gscRes.status}).`);
-  } else {
-    const errText = await gscRes.text();
-    console.warn(`Google Search Console API returned HTTP ${gscRes.status}: ${errText}`);
+  let submitted = false;
+  for (const siteUrl of candidates) {
+    const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/sitemaps/${encodeURIComponent(SITEMAP_URL)}`;
+    const gscRes = await fetch(endpoint, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${tokenData.access_token}`,
+      },
+    });
+
+    if (gscRes.ok) {
+      console.log(`Successfully submitted ${SITEMAP_URL} for ${siteUrl} (HTTP ${gscRes.status}).`);
+      submitted = true;
+      break;
+    } else {
+      const errText = await gscRes.text();
+      console.warn(`GSC API for ${siteUrl} returned HTTP ${gscRes.status}: ${errText}`);
+    }
+  }
+  if (!submitted) {
+    console.warn('Could not submit sitemap to GSC — verify Service Account permission on hiacemedan.com.');
   }
 } catch (err) {
   console.warn('Google Search Console sitemap submission warning (non-fatal):', err.message);
