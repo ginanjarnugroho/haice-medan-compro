@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { MapPin, Calendar, Users, Send, MessageCircle, X, ShieldCheck, Clock, Award, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Footer from './components/Footer';
@@ -13,10 +13,11 @@ import {
 } from './components/SubPages';
 import CarDetailShowcase, { type BookingDetails } from './components/CarDetailShowcase';
 import BlogDetailPage from './components/BlogDetailPage';
-import AdminCmsPage from './components/AdminCmsPage';
 import { getFleet, type FleetItem } from './data/fleet';
 import { getBlogs } from './data/blogs';
 import { COPY, type Lang } from './data/i18n';
+
+const AdminCmsPage = lazy(() => import('./components/AdminCmsPage'));
 
 const WA_NUMBER = '6282277508804';
 
@@ -209,8 +210,8 @@ export default function App({
   }, []);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setHeroReady(true), 250);
-    const t2 = setTimeout(() => setCaptionVisible(true), 900);
+    const t1 = setTimeout(() => setHeroReady(true), 40);
+    const t2 = setTimeout(() => setCaptionVisible(true), 350);
     const onResize = () => {
       setVw(window.innerWidth);
       if (heroRef.current) setHeroH(heroRef.current.offsetHeight);
@@ -389,15 +390,17 @@ export default function App({
 
   if (adminMode) {
     return (
-      <AdminCmsPage
-        onBackHome={() => {
-          setAdminMode(false);
-          if (typeof window !== 'undefined') {
-            window.history.pushState({}, '', '/');
-            document.title = COPY[lang].metaTitle;
-          }
-        }}
-      />
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#faf9f6] text-sm text-[#5c5156]">Loading Studio CMS...</div>}>
+        <AdminCmsPage
+          onBackHome={() => {
+            setAdminMode(false);
+            if (typeof window !== 'undefined') {
+              window.history.pushState({}, '', '/');
+              document.title = COPY[lang].metaTitle;
+            }
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -489,6 +492,8 @@ export default function App({
                     height={1080}
                     className="w-full h-full object-cover block select-none"
                     style={{ objectPosition: s.pos }}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
                     fetchPriority={idx === 0 ? 'high' : 'low'}
                   />
                 </div>
@@ -535,7 +540,7 @@ export default function App({
             <div
               className="hm-cloud-back absolute inset-0 bg-cover bg-bottom"
               style={{
-                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85')",
+                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=1200&q=75')",
                 WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
                 maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
               }}
@@ -543,7 +548,7 @@ export default function App({
             <div
               className="hm-cloud-front absolute inset-0 bg-cover bg-bottom"
               style={{
-                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85')",
+                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=1200&q=75')",
                 WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
                 maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
               }}
@@ -554,7 +559,7 @@ export default function App({
             <div
               className="absolute inset-0 bg-cover bg-bottom -scale-y-100"
               style={{
-                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85')",
+                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=1200&q=75')",
                 WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
                 maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
               }}
