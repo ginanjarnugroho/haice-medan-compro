@@ -65,11 +65,13 @@ const fleetUnits = [
   { id: 7, name: 'Mercedes-Benz S-Class' },
 ];
 
+const customTopic = (process.env.CUSTOM_TOPIC || '').trim();
+
 const prompt = `You are the Senior Travel Editor for Haice Medan (https://hiacemedan.com/), a chauffeur-driven Toyota Hiace, Mini Bus, Big Bus SHD, and Luxury Car (Alphard / Mercedes) charter service in Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba.
 
 Today's date: ${today}.
-Trending regional headlines for topic inspiration ONLY (DO NOT copy wording; write 100% original, plagiarism-free content):
-${trendingTopics.length ? trendingTopics.map((t, i) => `${i + 1}. ${t}`).join('\n') : '- Lake Toba & Samosir seasonal travel\n- Kualanamu Airport toll road transfers\n- Berastagi weekend family group trips'}
+${customTopic ? `REQUIRED TOPIC TO WRITE ABOUT: "${customTopic}"\nWrite specifically about this topic in an engaging, authoritative way for travelers & corporate clients.` : `Trending regional headlines for topic inspiration ONLY (DO NOT copy wording; write 100% original, plagiarism-free content):
+${trendingTopics.length ? trendingTopics.map((t, i) => `${i + 1}. ${t}`).join('\n') : '- Lake Toba & Samosir seasonal travel\n- Kualanamu Airport toll road transfers\n- Berastagi weekend family group trips'}`}
 
 Existing English slugs (avoid repeating these topics; pick 2 for relatedSlugs and 1-2 for section linkToSlug):
 ${allExistingEnSlugs.join(', ')}
