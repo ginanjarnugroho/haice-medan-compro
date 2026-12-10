@@ -12,6 +12,7 @@ export interface BookingDetails {
   pax: number;
   date: string;
   notes: string;
+  promoCode?: string;
   totalStr: string;
 }
 
@@ -29,6 +30,7 @@ interface Props {
   checkoutText: string;
   initialDays?: number;
   initialDateIso?: string;
+  initialPromoCode?: string | null;
   paxCount: number;
   onClose: () => void;
   onBookWa: (unit: FleetItem, details: BookingDetails) => void;
@@ -91,6 +93,7 @@ export default function CarDetailShowcase({
   checkoutText,
   initialDays = 2,
   initialDateIso = '2026-12-22',
+  initialPromoCode = null,
   paxCount,
   onClose,
   onBookWa,
@@ -102,11 +105,15 @@ export default function CarDetailShowcase({
   const [hotPin, setHotPin] = useState<number | null>(null);
   const [openStep, setOpenStep] = useState<number | null>(null);
   const [pkgType, setPkgType] = useState<'driver' | 'allin'>('driver');
-  const [days, setDays] = useState(initialDays);
+  const [days, setDays] = useState(() => (initialPromoCode === 'TOBA10' ? Math.max(3, initialDays) : initialDays));
   const [pax, setPax] = useState(() => Math.min(unit.maxPax, Math.max(1, paxCount || 4)));
   const [pickupDate, setPickupDate] = useState(initialDateIso);
   const [notes, setNotes] = useState('');
-  const [routeOption, setRouteOption] = useState<'Dalam Kota' | 'Bandara KNO' | 'Berastagi' | 'Danau Toba'>('Dalam Kota');
+  const [routeOption, setRouteOption] = useState<'Dalam Kota' | 'Bandara KNO' | 'Berastagi' | 'Danau Toba'>(() =>
+    initialPromoCode === 'TOBA10' ? 'Danau Toba' : initialPromoCode === 'KNO750' ? 'Bandara KNO' : 'Dalam Kota',
+  );
+  const [promoInput, setPromoInput] = useState(initialPromoCode || '');
+  const [appliedPromo, setAppliedPromo] = useState<string | null>(initialPromoCode ? initialPromoCode.toUpperCase() : null);
   const [sweepKey, setSweepKey] = useState(0);
 
   const [dragX, setDragX] = useState(0);
@@ -223,9 +230,37 @@ export default function CarDetailShowcase({
   const routeMult = routeMultMap[routeOption];
   const baseTripNum = Math.round(unit.priceNum * routeMult * days);
   const allInExtra = pkgType === 'allin' ? 450000 * days : 0;
-  const totalNum = baseTripNum + allInExtra;
+  const rawTotalNum = baseTripNum + allInExtra;
+
+  let discountNum = 0;
+  let validPromo: string | null = null;
+  let promoHint: string | null = null;
+  if (appliedPromo === 'TOBA10') {
+    if (days >= 3) {
+      discountNum = Math.round(rawTotalNum * 0.1);
+      validPromo = 'TOBA10';
+    } else {
+      promoHint = isEn ? 'TOBA10 requires min. 3 days' : 'Kupon TOBA10 minimal 3 hari sewa';
+    }
+  } else if (appliedPromo === 'KNO750') {
+    if (routeOption === 'Bandara KNO' && days === 1) {
+      discountNum = Math.max(0, rawTotalNum - 750000);
+      validPromo = 'KNO750';
+    } else {
+      promoHint = isEn ? 'KNO750 applies to 1-day Kualanamu route' : 'KNO750 khusus rute Bandara KNO (1 hari)';
+    }
+  } else if (appliedPromo === 'CORP15') {
+    discountNum = Math.round(rawTotalNum * 0.15);
+    validPromo = 'CORP15';
+  } else if (appliedPromo) {
+    promoHint = isEn ? 'Unknown code. Try TOBA10, KNO750, or CORP15' : 'Kode tidak dikenal. Coba TOBA10, KNO750, atau CORP15';
+  }
+
+  const totalNum = Math.max(0, rawTotalNum - discountNum);
   const baseTripStr = 'Rp ' + baseTripNum.toLocaleString('id-ID');
   const allInExtraStr = 'Rp ' + allInExtra.toLocaleString('id-ID');
+  const rawTotalStr = 'Rp ' + rawTotalNum.toLocaleString('id-ID');
+  const discountStr = 'Rp ' + discountNum.toLocaleString('id-ID');
   const totalStr = 'Rp ' + totalNum.toLocaleString('id-ID');
 
   const pins = [
@@ -762,6 +797,49 @@ export default function CarDetailShowcase({
 
         {/* Transparent Price Breakdown & Booking Footer (Always Visible) */}
         <div className="px-5 pt-3.5 pb-[calc(18px+env(safe-area-inset-bottom))] sm:px-7 sm:pb-6 border-t border-[#e6c7b4] bg-white">
+          {/* Promo Code Input */}
+          <div className="mb-3">
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                placeholder={isEn ? 'Promo code (e.g. TOBA10)' : 'Kode promo (misal: TOBA10)'}
+                className="flex-1 h-9 px-3 rounded-xl border border-[#e6c7b4] bg-[#faf9f6] text-[12px] font-semibold uppercase tracking-wider text-[#1d1a1c] placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-[#8a7f83]"
+              />
+              {appliedPromo ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedPromo(null);
+                    setPromoInput('');
+                  }}
+                  className="h-9 px-3 rounded-xl border border-black/15 text-[11.5px] font-semibold text-[#5c5156] hover:bg-black/5 cursor-pointer"
+                >
+                  {isEn ? 'Clear' : 'Hapus'}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setAppliedPromo(promoInput.trim().toUpperCase() || null)}
+                  className="h-9 px-3.5 rounded-xl bg-[#1d1a1c] text-white text-[11.5px] font-semibold hover:bg-[#f39419] transition cursor-pointer"
+                >
+                  {isEn ? 'Apply' : 'Pakai'}
+                </button>
+              )}
+            </div>
+            {validPromo && (
+              <div className="mt-1.5 text-[11px] font-semibold text-[#25a25a]">
+                ✓ {isEn ? `Coupon ${validPromo} applied (-${discountStr})` : `Kupon ${validPromo} aktif (Hemat ${discountStr})`}
+              </div>
+            )}
+            {promoHint && (
+              <div className="mt-1.5 text-[11px] font-medium text-[#8C431C]">
+                {promoHint}
+              </div>
+            )}
+          </div>
+
           <div className="flex items-end justify-between gap-3 mb-3.5">
             <div>
               <div className="text-[12.5px] font-bold text-[#1d1a1c]">
@@ -777,7 +855,11 @@ export default function CarDetailShowcase({
               )}
             </div>
             <div className="text-right">
-              <div className="text-[10.5px] text-[#8a7f83]">{unit.price}{isEn ? '/day' : '/hr'}</div>
+              {discountNum > 0 ? (
+                <div className="text-[11px] line-through text-[#8a7f83]">{rawTotalStr}</div>
+              ) : (
+                <div className="text-[10.5px] text-[#8a7f83]">{unit.price}{isEn ? '/day' : '/hr'}</div>
+              )}
               <div className="font-serif-display text-[22px] sm:text-[24px] text-[#1d1a1c] leading-none">{totalStr}</div>
             </div>
           </div>
@@ -792,6 +874,7 @@ export default function CarDetailShowcase({
                 pax,
                 date: pickupDate || checkinText,
                 notes: notes.trim(),
+                promoCode: validPromo || undefined,
                 totalStr,
               })
             }

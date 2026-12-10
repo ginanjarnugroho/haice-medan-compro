@@ -179,6 +179,7 @@ export default function App({
   const [blogFilter, setBlogFilter] = useState<'all' | 'guides' | 'stories'>('all');
   const [blogPage, setBlogPage] = useState(1);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [activePromoCode, setActivePromoCode] = useState<string | null>(null);
 
   // Refs for smooth animation without re-renders
   const heroRef = useRef<HTMLElement>(null);
@@ -351,10 +352,11 @@ export default function App({
     const isEn = lang === 'en';
     if (details) {
       const pkgLabel = details.pkg === 'allin' ? (isEn ? 'All-In (Fuel & Tolls)' : 'All-In (BBM & Tol)') : (isEn ? 'Unit + Driver' : 'Unit + Sopir');
+      const promoLine = details.promoCode ? `\n• Promo: *${details.promoCode}*` : '';
       const notesLine = details.notes ? `\n• ${isEn ? 'Notes' : 'Catatan'}: ${details.notes}` : '';
       const msg = isEn
-        ? `Hello Haice Medan, I would like to book:\n• Unit: *${u.name}*\n• Route: *${details.route}*\n• Package: *${pkgLabel}*\n• Pickup Date: *${details.date}*\n• Duration: *${details.days} days*\n• Passengers: *${details.pax} pax*\n• Est. Total: *${details.totalStr}*${notesLine}\nPlease confirm availability.`
-        : `Halo Haice Medan, saya ingin booking:\n• Unit: *${u.name}*\n• Rute: *${details.route}*\n• Paket: *${pkgLabel}*\n• Tanggal Jemput: *${details.date}*\n• Durasi: *${details.days} hari*\n• Penumpang: *${details.pax} orang*\n• Estimasi Total: *${details.totalStr}*${notesLine}\nMohon info ketersediaannya.`;
+        ? `Hello Haice Medan, I would like to book:\n• Unit: *${u.name}*\n• Route: *${details.route}*\n• Package: *${pkgLabel}*\n• Pickup Date: *${details.date}*\n• Duration: *${details.days} days*\n• Passengers: *${details.pax} pax*${promoLine}\n• Est. Total: *${details.totalStr}*${notesLine}\nPlease confirm availability.`
+        : `Halo Haice Medan, saya ingin booking:\n• Unit: *${u.name}*\n• Rute: *${details.route}*\n• Paket: *${pkgLabel}*\n• Tanggal Jemput: *${details.date}*\n• Durasi: *${details.days} hari*\n• Penumpang: *${details.pax} orang*${promoLine}\n• Estimasi Total: *${details.totalStr}*${notesLine}\nMohon info ketersediaannya.`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       return;
     }
@@ -428,6 +430,7 @@ export default function App({
             checkoutText={checkoutDate ? fmtFull(checkoutDate) : (lang === 'en' ? 'Dec 27, 2026' : '27 Des 2026')}
             initialDays={computedDays}
             initialDateIso={computedDateIso}
+            initialPromoCode={activePromoCode}
             paxCount={adults + children}
             onClose={closeFleetDetail}
             onBookWa={(u, details) => bookViaWa(u, details)}
@@ -446,6 +449,7 @@ export default function App({
         checkoutText={checkoutDate ? fmtFull(checkoutDate) : (lang === 'en' ? 'Dec 27, 2026' : '27 Des 2026')}
         initialDays={computedDays}
         initialDateIso={computedDateIso}
+        initialPromoCode={activePromoCode}
         paxCount={adults + children}
         onClose={closeFleetDetail}
         onBookWa={(u, details) => bookViaWa(u, details)}
@@ -868,13 +872,13 @@ export default function App({
             </div>
           </div>
 
-          <div className="flex gap-2.5 overflow-x-auto pb-2 mb-8">
+          <div className="flex gap-2.5 overflow-x-auto pb-2 mb-6 -mx-1 px-1">
             {(['all', 'Hiace', 'Mini Bus', 'Bus Gedek', 'Mobil Premium'] as const).map((g) => (
               <button
                 key={g}
                 type="button"
                 onClick={() => setActiveGroup(g)}
-                className={`shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold border transition cursor-pointer ${
+                className={`shrink-0 min-h-[40px] px-4 py-2 rounded-full text-[13px] font-semibold border transition cursor-pointer ${
                   activeGroup === g
                     ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
                     : 'bg-white/65 text-[#5c5156] border-black/10 hover:bg-white'
@@ -892,6 +896,25 @@ export default function App({
               </button>
             ))}
           </div>
+
+          {activePromoCode && (
+            <div className="mb-6 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#1d1a1c] text-white text-[12.5px] font-semibold shadow-md">
+              <span className="text-[#f39419]">★</span>
+              <span>
+                {lang === 'en'
+                  ? `Coupon ${activePromoCode} active — select any vehicle below to apply`
+                  : `Kupon ${activePromoCode} aktif — pilih armada di bawah untuk langsung pakai`}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActivePromoCode(null)}
+                aria-label="Remove active coupon"
+                className="opacity-70 hover:opacity-100 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {filteredFleet.map((u) => {
@@ -1107,19 +1130,35 @@ export default function App({
                         {isCopied ? <Check className="w-3.5 h-3.5 text-[#25a25a]" /> : <Copy className="w-3.5 h-3.5 opacity-70" />}
                       </button>
                     </div>
-                    <a
-                      href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(coupon.waText)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`w-full h-10 rounded-full text-[12.5px] font-bold inline-flex items-center justify-center gap-2 transition ${
-                        coupon.dark
-                          ? 'bg-[#f39419] text-white hover:bg-white hover:text-[#1d1a1c]'
-                          : 'bg-[#1d1a1c] text-white hover:bg-[#25a25a]'
-                      }`}
-                    >
-                      <MessageCircle className="w-3.5 h-3.5" />
-                      <span>{lang === 'en' ? 'Claim Coupon' : 'Klaim Kupon'}</span>
-                    </a>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActivePromoCode(coupon.code);
+                          document.getElementById('armada')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className={`min-h-[44px] px-3 rounded-full text-[12px] font-bold inline-flex items-center justify-center transition cursor-pointer ${
+                          coupon.dark
+                            ? 'bg-[#f39419] text-white hover:bg-white hover:text-[#1d1a1c]'
+                            : 'bg-[#1d1a1c] text-white hover:bg-[#25a25a]'
+                        }`}
+                      >
+                        {lang === 'en' ? 'Apply to Fleet' : 'Pakai ke Armada'}
+                      </button>
+                      <a
+                        href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(coupon.waText)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-3 rounded-full text-[12px] font-bold inline-flex items-center justify-center gap-1.5 border transition ${
+                          coupon.dark
+                            ? 'border-white/25 text-white hover:bg-white/10'
+                            : 'border-[#1d1a1c]/20 text-[#1d1a1c] hover:bg-black/5'
+                        }`}
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               );
@@ -1537,6 +1576,7 @@ export default function App({
           checkoutText={checkoutDate ? fmtFull(checkoutDate) : (lang === 'en' ? 'Dec 27, 2026' : '27 Des 2026')}
           initialDays={computedDays}
           initialDateIso={computedDateIso}
+          initialPromoCode={activePromoCode}
           paxCount={adults + children}
           onClose={closeFleetDetail}
           onBookWa={(u, details) => bookViaWa(u, details)}
