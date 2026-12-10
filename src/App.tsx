@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { MapPin, Calendar, Users, Send, MessageCircle, X, ShieldCheck, Clock, Award, Sparkles } from 'lucide-react';
+import { MapPin, Calendar, Users, Send, MessageCircle, X, ShieldCheck, Clock, Award, Sparkles, Copy, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Footer from './components/Footer';
 import SiteNavbar, { type ActivePage } from './components/SiteNavbar';
@@ -178,6 +178,7 @@ export default function App({
   const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [blogFilter, setBlogFilter] = useState<'all' | 'guides' | 'stories'>('all');
   const [blogPage, setBlogPage] = useState(1);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   // Refs for smooth animation without re-renders
   const heroRef = useRef<HTMLElement>(null);
@@ -849,22 +850,25 @@ export default function App({
             </div>
         </div>
 
-        {/* Complete Fleet Grid on Home */}
-        <section id="armada" className="relative z-[15] pt-10 sm:pt-14 px-[var(--side-pad)] pb-12 sm:pb-16">
-          <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
+        {/* Complete Fleet Grid on Home — SIXT-inspired spacious layout */}
+        <section id="armada" className="relative z-[15] pt-14 sm:pt-20 px-[var(--side-pad)] pb-16 sm:pb-24">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c]">
-                {t.fleetSection.heading}
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+                {lang === 'en' ? 'OUR FLEET' : 'PILIHAN ARMADA'}
+              </div>
+              <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+                {lang === 'en' ? 'Find the right ride.' : 'Pilih unit terbaik Anda.'}
               </h2>
-              <p className="text-[14px] text-[#5c5156] mt-1">
+              <p className="text-[14.5px] text-[#5c5156] mt-1.5 max-w-lg">
                 {lang === 'en'
-                  ? 'Select a unit to inspect cabin interior, customize your route, and book via WhatsApp.'
-                  : 'Pilih unit untuk melihat interior kabin, atur rute perjalanan, dan pesan langsung via WhatsApp.'}
+                  ? 'Chauffeur-driven Hiace, buses, and VIP cars ready across Medan & Lake Toba.'
+                  : 'Armada Hiace, bus pariwisata, dan mobil VIP lengkap dengan sopir resmi.'}
               </p>
             </div>
           </div>
 
-          <div className="flex gap-2 overflow-x-auto pb-2 mb-6">
+          <div className="flex gap-2.5 overflow-x-auto pb-2 mb-8">
             {(['all', 'Hiace', 'Mini Bus', 'Bus Gedek', 'Mobil Premium'] as const).map((g) => (
               <button
                 key={g}
@@ -889,7 +893,7 @@ export default function App({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {filteredFleet.map((u) => {
               const isPicked = compareIds.includes(u.id);
               const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
@@ -962,238 +966,285 @@ export default function App({
           </div>
         </section>
 
-        {/* Exclusive Promo & Discount Cards */}
-        <section id="promo" className="px-[var(--side-pad)] py-8 sm:py-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        {/* Coupon Promo Discounts (Ticket Style) */}
+        <section id="promo" className="px-[var(--side-pad)] py-14 sm:py-22">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
-                {lang === 'en' ? 'Exclusive Travel Deals' : 'Promo & Paket Hemat'}
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+                {lang === 'en' ? 'LIMITED VOUCHERS' : 'KUPON PROMO'}
               </div>
-              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] text-[#1d1a1c] mt-1">
-                {lang === 'en' ? 'Special Charter Discounts' : 'Penawaran Spesial Bulan Ini'}
+              <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+                {lang === 'en' ? 'Save more on every trip.' : 'Lebih hemat untuk setiap rute.'}
               </h2>
             </div>
-            <p className="text-[13px] text-[#5c5156] max-w-md">
+            <p className="text-[14px] text-[#5c5156] max-w-sm">
               {lang === 'en'
-                ? 'Tap any offer below to claim the promo rate directly with our 24/7 Medan WhatsApp dispatch.'
-                : 'Klik salah satu promo di bawah untuk langsung klaim harga spesial lewat admin WhatsApp 24 jam.'}
+                ? 'Copy a promo code or claim directly with our 24/7 WhatsApp team.'
+                : 'Salin kode kupon atau langsung klaim ke admin WhatsApp 24 jam.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {[
               {
-                badge: lang === 'en' ? 'SAVE 10% · CODE: TOBA10' : 'HEMAT 10% · KODE: TOBA10',
-                title: lang === 'en' ? 'Lake Toba & Samosir 3D2N Bundle' : 'Paket Wisata Danau Toba 3H2M',
+                code: 'TOBA10',
+                discount: lang === 'en' ? '10% OFF' : 'DISKON 10%',
+                tag: lang === 'en' ? 'MULTI-DAY CHARTER' : 'SEWA 3+ HARI',
+                title: lang === 'en' ? 'Lake Toba & Samosir 3D2N' : 'Paket Danau Toba 3H2M',
                 desc:
                   lang === 'en'
-                    ? 'Book Hiace Premio Luxury or Commuter for 3+ days and enjoy 10% off daily charter + free Kualanamu (KNO) pickup.'
-                    : 'Sewa Hiace Premio Luxury atau Commuter minimal 3 hari, langsung diskon 10% + gratis jemput Bandara Kualanamu.',
-                oldPrice: 'Rp 5.550.000',
-                newPrice: 'Rp 4.995.000',
-                unitNote: lang === 'en' ? '/ 3 days Hiace Premio' : '/ 3 hari Hiace Premio',
+                    ? 'Applies to Hiace Premio Luxury & Commuter + free KNO pickup.'
+                    : 'Berlaku untuk Hiace Premio Luxury & Commuter + gratis jemput KNO.',
                 dark: true,
                 waText:
                   lang === 'en'
-                    ? 'Hello Haice Medan, I want to claim promo TOBA10 (10% off 3D2N Lake Toba Hiace charter).'
-                    : 'Halo Haice Medan, saya ingin klaim promo TOBA10 (Diskon 10% Paket Danau Toba 3H2M).',
+                    ? 'Hello Haice Medan, I want to apply coupon TOBA10 (10% OFF 3D2N Lake Toba charter).'
+                    : 'Halo Haice Medan, saya ingin pakai kupon TOBA10 (Diskon 10% Paket Danau Toba 3H2M).',
               },
               {
-                badge: lang === 'en' ? 'FLAT RATE · KNO TRANSFER' : 'TARIF FLAT · JEMPUT KNO',
-                title: lang === 'en' ? 'Kualanamu Airport (KNO) Express' : 'Antar-Jemput Bandara Kualanamu',
+                code: 'KNO750',
+                discount: lang === 'en' ? 'FLAT Rp 750K' : 'FLAT Rp 750RB',
+                tag: lang === 'en' ? 'AIRPORT EXPRESS' : 'TRANSFER BANDARA',
+                title: lang === 'en' ? 'Kualanamu (KNO) – Medan' : 'Bandara Kualanamu – Medan',
                 desc:
                   lang === 'en'
-                    ? 'Direct private Hiace transfer between KNO Airport and Medan CBD hotels with 24/7 flight-delay standby.'
-                    : 'Drop-off atau pickup privat dari Bandara KNO ke Hotel Kota Medan, termasuk pantau delay pesawat 24 jam.',
-                oldPrice: 'Rp 900.000',
-                newPrice: 'Rp 750.000',
-                unitNote: lang === 'en' ? '/ one-way toll incl.' : '/ sekali jalan + tol',
+                    ? 'Private one-way Hiace transfer, toll included, 24/7 flight tracking.'
+                    : 'Antar-jemput privat sekali jalan termasuk tol & pantau delay pesawat.',
                 dark: false,
                 waText:
                   lang === 'en'
-                    ? 'Hello Haice Medan, I want to book the Flat Rp 750.000 Kualanamu (KNO) Airport Express transfer.'
-                    : 'Halo Haice Medan, saya ingin pesan promo Flat Rp 750.000 Antar-Jemput Bandara Kualanamu (KNO).',
+                    ? 'Hello Haice Medan, I want to apply coupon KNO750 (Flat Rp 750K Kualanamu transfer).'
+                    : 'Halo Haice Medan, saya ingin pakai kupon KNO750 (Flat Rp 750rb Jemput Kualanamu).',
               },
               {
-                badge: lang === 'en' ? 'UP TO 15% OFF · CORPORATE' : 'DISKON S/D 15% · KORPORAT',
-                title: lang === 'en' ? 'Multi-Unit & Big Bus SHD Outing' : 'Charter Rombongan & Big Bus SHD',
+                code: 'CORP15',
+                discount: lang === 'en' ? 'UP TO 15% OFF' : 'HEMAT S/D 15%',
+                tag: lang === 'en' ? 'GROUP & CORPORATE' : 'GRUP & KORPORAT',
+                title: lang === 'en' ? 'Multi-Unit & Big Bus SHD' : 'Charter Rombongan & Bus SHD',
                 desc:
                   lang === 'en'
-                    ? 'Special corporate & family gathering rates when booking 2+ Hiace units or Big Bus SHD (45 seats) with official tax invoice.'
-                    : 'Harga khusus gathering kantor & rombongan keluarga untuk pemesanan 2+ unit Hiace atau Big Bus SHD lengkap faktur resmi.',
-                oldPrice: 'Rp 3.800.000',
-                newPrice: 'Rp 3.230.000',
-                unitNote: lang === 'en' ? '/ day Big Bus SHD' : '/ hari Big Bus SHD',
+                    ? 'Book 2+ Hiace units or 45-seat Big Bus SHD with official tax invoice.'
+                    : 'Pesan 2+ unit Hiace atau Big Bus SHD 45 kursi lengkap faktur resmi.',
                 dark: false,
                 waText:
                   lang === 'en'
-                    ? 'Hello Haice Medan, I want to request the 15% Corporate / Multi-Unit group charter discount.'
-                    : 'Halo Haice Medan, saya ingin tanya promo Diskon 15% Charter Rombongan / Korporat.',
+                    ? 'Hello Haice Medan, I want to apply coupon CORP15 (15% OFF Group / Corporate charter).'
+                    : 'Halo Haice Medan, saya ingin pakai kupon CORP15 (Diskon s/d 15% Charter Grup).',
               },
-            ].map((deal) => (
-              <div
-                key={deal.title}
-                className={`rounded-[22px] p-6 border flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1 ${
-                  deal.dark
-                    ? 'bg-[#1d1a1c] text-white border-[#1d1a1c] shadow-[0_18px_40px_rgba(29,26,28,0.18)]'
-                    : 'bg-[#fffcf9] text-[#1d1a1c] border-[#1d1a1c]/[0.09] shadow-[0_10px_28px_rgba(110,60,50,0.06)]'
-                }`}
-              >
-                <div className="space-y-3">
-                  <span
-                    className={`inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.14em] uppercase ${
-                      deal.dark ? 'bg-[#f39419] text-white' : 'bg-[#f7d9c6] text-[#8C431C]'
-                    }`}
-                  >
-                    {deal.badge}
-                  </span>
-                  <h3 className="font-serif-display text-[22px] leading-snug">{deal.title}</h3>
-                  <p className={`text-[13px] leading-relaxed ${deal.dark ? 'text-white/75' : 'text-[#5c5156]'}`}>
-                    {deal.desc}
-                  </p>
-                </div>
-
-                <div className={`pt-4 border-t ${deal.dark ? 'border-white/15' : 'border-black/[0.08]'} space-y-4`}>
-                  <div>
-                    <div className={`text-[11.5px] line-through ${deal.dark ? 'text-white/50' : 'text-[#8a7f83]'}`}>
-                      {deal.oldPrice}
-                    </div>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-[22px] font-bold tracking-tight">{deal.newPrice}</span>
-                      <span className={`text-[11.5px] ${deal.dark ? 'text-white/65' : 'text-[#8a7f83]'}`}>
-                        {deal.unitNote}
-                      </span>
-                    </div>
-                  </div>
-                  <a
-                    href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(deal.waText)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`w-full h-10 rounded-full text-[12.5px] font-semibold inline-flex items-center justify-center gap-2 transition ${
-                      deal.dark
-                        ? 'bg-white text-[#1d1a1c] hover:bg-[#f39419] hover:text-white'
-                        : 'bg-[#1d1a1c] text-white hover:bg-[#25a25a]'
-                    }`}
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>{lang === 'en' ? 'Claim Offer via WhatsApp' : 'Klaim Promo via WhatsApp'}</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* How It Works (3-Step Booking Flow) */}
-        <section className="px-[var(--side-pad)] py-8 sm:py-12">
-          <div className="bg-[#f7d9c6]/45 border border-[#e6c7b4] rounded-[26px] p-6 sm:p-9">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
-                  {lang === 'en' ? 'Simple Booking Process' : 'Cara Pesan Mudah'}
-                </div>
-                <h2 className="font-serif-display text-[clamp(24px,2.2vw,32px)] text-[#1d1a1c] mt-1">
-                  {lang === 'en' ? 'Reserve Your Hiace in 3 Easy Steps' : 'Booking Armada Praktis dalam 3 Langkah'}
-                </h2>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {[
-                {
-                  step: '01',
-                  title: lang === 'en' ? 'Choose Your Vehicle' : 'Pilih Unit & Tanggal',
-                  desc:
-                    lang === 'en'
-                      ? 'Browse our 8-unit fleet above, compare seat capacity, and inspect cabin photos.'
-                      : 'Pilih armada sesuai jumlah penumpang di atas, bandingkan fitur kabin dan tarif.',
-                },
-                {
-                  step: '02',
-                  title: lang === 'en' ? 'Configure Route & Package' : 'Tentukan Rute & Paket',
-                  desc:
-                    lang === 'en'
-                      ? 'Pick Medan City, Kualanamu Airport, Berastagi, or Lake Toba with Unit + Driver or All-In.'
-                      : 'Pilih rute Medan, Bandara KNO, Berastagi, atau Danau Toba dengan paket Unit + Sopir atau All-In.',
-                },
-                {
-                  step: '03',
-                  title: lang === 'en' ? 'Instant WhatsApp Dispatch' : 'Konfirmasi Instan WhatsApp',
-                  desc:
-                    lang === 'en'
-                      ? 'Receive driver details, plate number, and official booking confirmation in minutes.'
-                      : 'Terima kontak sopir, nomor polisi armada, dan jadwal jemput resmi dalam hitungan menit.',
-                },
-              ].map((s) => (
-                <div key={s.step} className="bg-[#fffcf9] rounded-[18px] p-5 border border-[#1d1a1c]/[0.07]">
-                  <div className="text-[11px] font-bold tracking-[0.16em] text-[#f39419] mb-1.5">STEP {s.step}</div>
-                  <h3 className="font-serif-display text-[19px] text-[#1d1a1c] mb-1.5">{s.title}</h3>
-                  <p className="text-[13px] leading-relaxed text-[#5c5156]">{s.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Why Choose Haice Medan (Trust Strip) */}
-        <section className="px-[var(--side-pad)] py-6 sm:py-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                icon: Clock,
-                title: lang === 'en' ? '24/7 Kualanamu Tracking' : 'Pantau Flight KNO 24 Jam',
-                desc:
-                  lang === 'en'
-                    ? 'Flight delayed? Our chauffeur waits at KNO arrivals with zero extra waiting fees.'
-                    : 'Pesawat delay? Sopir kami tetap siaga di kedatangan Kualanamu tanpa biaya tunggu.',
-              },
-              {
-                icon: ShieldCheck,
-                title: lang === 'en' ? 'Licensed Local Drivers' : 'Sopir Resmi & Berpengalaman',
-                desc:
-                  lang === 'en'
-                    ? 'Fluent in Medan, Berastagi, and Lake Toba mountain routes with smooth defensive driving.'
-                    : 'Menguasai medan pegunungan Berastagi, Tele, dan Parapat dengan standar keselamatan tinggi.',
-              },
-              {
-                icon: Sparkles,
-                title: lang === 'en' ? 'Sanitized Executive Cabins' : 'Kabin Bersih & Terawat',
-                desc:
-                  lang === 'en'
-                    ? 'Deep-cleaned interiors, strong dual-blower AC, and full mechanical checks before every trip.'
-                    : 'Interior wangi bebas asap rokok, AC dingin merata, dan cek mesin rutin sebelum jalan.',
-              },
-              {
-                icon: Award,
-                title: lang === 'en' ? 'Transparent Flat Rates' : 'Tarif Transparan Tanpa Biaya Tersembunyi',
-                desc:
-                  lang === 'en'
-                    ? 'Choose Unit + Driver or All-In (Fuel & Tolls) upfront with official corporate invoicing.'
-                    : 'Pilih Unit + Sopir atau Paket All-In BBM & Tol di awal lengkap dengan invoice resmi.',
-              },
-            ].map((item) => {
-              const Icon = item.icon;
+            ].map((coupon) => {
+              const isCopied = copiedCode === coupon.code;
               return (
                 <div
-                  key={item.title}
-                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 shadow-[0_6px_20px_rgba(110,60,50,0.04)] flex flex-col gap-2.5"
+                  key={coupon.code}
+                  className={`relative rounded-[22px] overflow-hidden border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                    coupon.dark
+                      ? 'bg-[#1d1a1c] text-white border-[#1d1a1c] shadow-[0_18px_40px_rgba(29,26,28,0.18)]'
+                      : 'bg-[#fffcf9] text-[#1d1a1c] border-[#1d1a1c]/[0.1] shadow-[0_10px_28px_rgba(110,60,50,0.06)]'
+                  }`}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#f7d9c6]/70 text-[#8C431C] flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
+                  {/* Top Half of Coupon */}
+                  <div className="p-6 sm:p-7 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[10px] font-bold tracking-[0.16em] uppercase px-2.5 py-1 rounded-full ${
+                          coupon.dark ? 'bg-white/15 text-[#f7d9c6]' : 'bg-[#f7d9c6] text-[#8C431C]'
+                        }`}
+                      >
+                        {coupon.tag}
+                      </span>
+                      <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#f39419]">
+                        {lang === 'en' ? 'VERIFIED' : 'AKTIF'}
+                      </span>
+                    </div>
+                    <div className="text-[30px] sm:text-[34px] font-extrabold tracking-[-0.03em] leading-none pt-1">
+                      {coupon.discount}
+                    </div>
+                    <h3 className="text-[17px] font-bold tracking-tight">{coupon.title}</h3>
+                    <p className={`text-[13px] leading-relaxed ${coupon.dark ? 'text-white/75' : 'text-[#5c5156]'}`}>
+                      {coupon.desc}
+                    </p>
                   </div>
-                  <h3 className="font-serif-display text-[17.5px] text-[#1d1a1c] leading-snug">{item.title}</h3>
-                  <p className="text-[12.5px] leading-relaxed text-[#5c5156]">{item.desc}</p>
+
+                  {/* Perforated Tear Line with Side Notches */}
+                  <div className="relative flex items-center px-6">
+                    <span
+                      aria-hidden="true"
+                      className="w-5 h-5 rounded-full bg-[#faf9f6] border border-[#1d1a1c]/[0.1] -ml-8.5 shrink-0"
+                    />
+                    <div
+                      className={`w-full border-t-2 border-dashed ${
+                        coupon.dark ? 'border-white/20' : 'border-black/15'
+                      }`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="w-5 h-5 rounded-full bg-[#faf9f6] border border-[#1d1a1c]/[0.1] -mr-8.5 shrink-0"
+                    />
+                  </div>
+
+                  {/* Bottom Half: Copyable Code + Claim CTA */}
+                  <div className="p-6 sm:p-7 pt-5 flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`text-[11px] uppercase tracking-[0.14em] font-semibold ${coupon.dark ? 'text-white/60' : 'text-[#8a7f83]'}`}>
+                        {lang === 'en' ? 'Promo Code' : 'Kode Kupon'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                            navigator.clipboard.writeText(coupon.code);
+                          }
+                          setCopiedCode(coupon.code);
+                          setTimeout(() => setCopiedCode(null), 2000);
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-dashed text-[12.5px] font-extrabold tracking-[0.14em] transition cursor-pointer ${
+                          coupon.dark
+                            ? 'border-[#f39419]/60 bg-white/10 text-white hover:bg-white/20'
+                            : 'border-[#8C431C]/40 bg-[#f7d9c6]/45 text-[#1d1a1c] hover:bg-[#f7d9c6]'
+                        }`}
+                      >
+                        <span>{coupon.code}</span>
+                        {isCopied ? <Check className="w-3.5 h-3.5 text-[#25a25a]" /> : <Copy className="w-3.5 h-3.5 opacity-70" />}
+                      </button>
+                    </div>
+                    <a
+                      href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(coupon.waText)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-full h-10 rounded-full text-[12.5px] font-bold inline-flex items-center justify-center gap-2 transition ${
+                        coupon.dark
+                          ? 'bg-[#f39419] text-white hover:bg-white hover:text-[#1d1a1c]'
+                          : 'bg-[#1d1a1c] text-white hover:bg-[#25a25a]'
+                      }`}
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>{lang === 'en' ? 'Claim Coupon' : 'Klaim Kupon'}</span>
+                    </a>
+                  </div>
                 </div>
               );
             })}
           </div>
         </section>
 
-        {/* Paket Rute Populer (4 Cards + Link to Full Route Matrix) */}
-        <section id="layanan" className="px-[var(--side-pad)] py-10 sm:py-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        {/* How It Works — Spacious SIXT-style 3 Steps */}
+        <section className="px-[var(--side-pad)] py-14 sm:py-22 border-t border-black/[0.06]">
+          <div className="max-w-xl mb-10">
+            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+              {lang === 'en' ? 'HOW IT WORKS' : 'CARA SEWA'}
+            </div>
+            <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+              {lang === 'en' ? 'Three steps. Zero hassle.' : 'Tiga langkah. Siap berangkat.'}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
+            {[
+              {
+                step: '01',
+                title: lang === 'en' ? 'Pick your vehicle.' : 'Pilih unit.',
+                desc:
+                  lang === 'en'
+                    ? 'Compare 8 maintained units and inspect cabin photos.'
+                    : 'Bandingkan 8 armada terawat lengkap dengan foto kabin.',
+              },
+              {
+                step: '02',
+                title: lang === 'en' ? 'Set route & package.' : 'Atur rute & paket.',
+                desc:
+                  lang === 'en'
+                    ? 'Choose Unit + Driver or All-In (fuel & tolls included).'
+                    : 'Pilih paket Unit + Sopir atau All-In BBM & tol.',
+              },
+              {
+                step: '03',
+                title: lang === 'en' ? 'Confirm on WhatsApp.' : 'Konfirmasi instan.',
+                desc:
+                  lang === 'en'
+                    ? 'Get driver contact and plate number in minutes.'
+                    : 'Terima kontak sopir dan nomor polisi dalam hitungan menit.',
+              },
+            ].map((s) => (
+              <div key={s.step} className="space-y-3">
+                <div className="text-[36px] font-extrabold tracking-tight text-[#f39419] leading-none">{s.step}</div>
+                <h3 className="text-[20px] font-bold tracking-tight text-[#1d1a1c]">{s.title}</h3>
+                <p className="text-[14px] leading-relaxed text-[#5c5156]">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Why Haice Medan — Clean Spacious Trust Strip */}
+        <section className="px-[var(--side-pad)] py-14 sm:py-20 border-t border-black/[0.06]">
+          <div className="max-w-xl mb-10">
+            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+              {lang === 'en' ? 'WHY HAICE MEDAN' : 'KEUNGGULAN KAMI'}
+            </div>
+            <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+              {lang === 'en' ? 'Built for North Sumatra roads.' : 'Standar perjalanan Sumatra Utara.'}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {[
+              {
+                icon: Clock,
+                title: lang === 'en' ? '24/7 Flight Tracking' : 'Pantau Flight 24 Jam',
+                desc:
+                  lang === 'en'
+                    ? 'Free waiting time at Kualanamu (KNO) if your flight is delayed.'
+                    : 'Gratis biaya tunggu di Kualanamu jika penerbangan delay.',
+              },
+              {
+                icon: ShieldCheck,
+                title: lang === 'en' ? 'Mountain-Trained Drivers' : 'Sopir Hafal Rute Toba',
+                desc:
+                  lang === 'en'
+                    ? 'Licensed chauffeurs experienced in Berastagi & Lake Toba.'
+                    : 'Berpengalaman di rute Berastagi, Tele, dan Parapat.',
+              },
+              {
+                icon: Sparkles,
+                title: lang === 'en' ? 'Sanitized Cabins' : 'Kabin Bersih & Wangi',
+                desc:
+                  lang === 'en'
+                    ? 'Fresh interiors, cold dual-blower AC, and routine service.'
+                    : 'Interior bersih bebas asap rokok dengan AC dingin merata.',
+              },
+              {
+                icon: Award,
+                title: lang === 'en' ? 'No Hidden Fees' : 'Harga Jelas di Awal',
+                desc:
+                  lang === 'en'
+                    ? 'Transparent rates upfront with official corporate invoicing.'
+                    : 'Tarif transparan sejak awal lengkap dengan invoice resmi.',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#f7d9c6]/80 text-[#8C431C] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-[17px] font-bold tracking-tight text-[#1d1a1c]">{item.title}</h3>
+                  <p className="text-[13.5px] leading-relaxed text-[#5c5156]">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Paket Rute Populer */}
+        <section id="layanan" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.routesSection.heading}</h2>
-              <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+                {lang === 'en' ? 'POPULAR ROUTES' : 'RUTE POPULER'}
+              </div>
+              <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+                {t.routesSection.heading}
+              </h2>
+              <p className="text-[14.5px] text-[#5c5156] mt-1.5 max-w-xl">
                 {t.routesSection.subPrefix}<strong>{t.routesSection.subStrong1}</strong>{t.routesSection.subMid}<strong>{t.routesSection.subStrong2}</strong>.
               </p>
             </div>
@@ -1203,13 +1254,13 @@ export default function App({
                 e.preventDefault();
                 navigateTo('routes');
               }}
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8C431C] hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#8C431C] hover:underline shrink-0"
             >
               <span>{lang === 'en' ? 'Explore Route Matrix' : 'Lihat Matriks Rute'}</span>
               <span>&rarr;</span>
             </a>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {t.routesSection.items.map((r, idx) => {
               const targetUnit = FLEET[idx % FLEET.length];
               const routeHref = lang === 'en' ? `/fleet/${targetUnit.slug}` : `/id/fleet/${targetUnit.slug}`;
@@ -1244,9 +1295,16 @@ export default function App({
         </section>
 
         {/* Testimoni */}
-        <section id="testimoni" className="px-[var(--side-pad)] py-10 sm:py-16">
-          <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.reviewsSection.heading}</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-7">
+        <section id="testimoni" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+          <div className="mb-10">
+            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+              {lang === 'en' ? 'GUEST REVIEWS' : 'TESTIMONI'}
+            </div>
+            <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+              {t.reviewsSection.heading}
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             {t.reviewsSection.items.map((rev) => (
               <article key={rev.author} className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4">
                 <div className="space-y-3">
@@ -1262,12 +1320,17 @@ export default function App({
           </div>
         </section>
 
-        {/* Latest 2 Blog Guides & Stories on Home */}
-        <section id="blog" className="px-[var(--side-pad)] py-10 sm:py-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        {/* Latest Blog Guides & Stories on Home */}
+        <section id="blog" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)]">{t.blogSection.heading}</h2>
-              <p className="text-[14.5px] text-[#5c5156] mt-2 max-w-xl">{t.blogSection.sub}</p>
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+                {lang === 'en' ? 'TRAVEL GUIDES' : 'PANDUAN WISATA'}
+              </div>
+              <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+                {t.blogSection.heading}
+              </h2>
+              <p className="text-[14.5px] text-[#5c5156] mt-1.5 max-w-xl">{t.blogSection.sub}</p>
             </div>
             <a
               href={lang === 'en' ? '/blog' : '/id/blog'}
@@ -1275,14 +1338,14 @@ export default function App({
                 e.preventDefault();
                 navigateTo('blog');
               }}
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8C431C] hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#8C431C] hover:underline shrink-0"
             >
               <span>{lang === 'en' ? 'Read All Articles' : 'Baca Semua Artikel'}</span>
               <span>&rarr;</span>
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {BLOGS.slice(0, 4).map((post) => {
               const blogHref = lang === 'en' ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
               return (
@@ -1322,13 +1385,15 @@ export default function App({
         </section>
 
         {/* FAQ (2-Column Editorial Layout) */}
-        <section id="faq" className="px-[var(--side-pad)] py-10 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+        <section id="faq" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+          <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-10 lg:gap-14 items-start">
             <div className="lg:sticky lg:top-24 space-y-3">
-              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
-                {lang === 'en' ? 'Quick Answers' : 'Informasi Sewa'}
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+                {lang === 'en' ? 'FAQ' : 'TANYA JAWAB'}
               </div>
-              <h2 className="font-serif-display text-[clamp(26px,2.45vw,36px)] leading-tight">{t.faqSection.heading}</h2>
+              <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] leading-tight">
+                {t.faqSection.heading}
+              </h2>
               <p className="text-[14px] text-[#5c5156] leading-relaxed">
                 {lang === 'en'
                   ? 'Need a custom multi-day Lake Toba itinerary or corporate invoice? Chat with our Medan dispatch 24/7.'
