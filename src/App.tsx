@@ -851,7 +851,7 @@ export default function App({
         </div>
 
         {/* Complete Fleet Grid on Home — SIXT-inspired spacious layout */}
-        <section id="armada" className="relative z-[15] pt-14 sm:pt-20 px-[var(--side-pad)] pb-16 sm:pb-24">
+        <section id="armada" className="relative z-[15] bg-gradient-to-b from-[#f7d9c6] via-[#fbf0e8] to-[#faf9f6] pt-14 sm:pt-20 px-[var(--side-pad)] pb-16 sm:pb-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
@@ -967,7 +967,7 @@ export default function App({
         </section>
 
         {/* Coupon Promo Discounts (Ticket Style) */}
-        <section id="promo" className="px-[var(--side-pad)] py-14 sm:py-22">
+        <section id="promo" className="bg-[#faf9f6] px-[var(--side-pad)] py-14 sm:py-22">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
@@ -1127,13 +1127,13 @@ export default function App({
           </div>
         </section>
 
-        {/* How It Works — Spacious SIXT-style 3 Steps */}
-        <section className="px-[var(--side-pad)] py-14 sm:py-22 border-t border-black/[0.06]">
-          <div className="max-w-xl mb-10">
-            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
+        {/* How It Works — Bold Charcoal Contrast Band (SIXT style) */}
+        <section className="bg-[#1d1a1c] text-white px-[var(--side-pad)] py-16 sm:py-24">
+          <div className="max-w-xl mb-12">
+            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f39419]">
               {lang === 'en' ? 'HOW IT WORKS' : 'CARA SEWA'}
             </div>
-            <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
+            <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-white mt-1 leading-tight">
               {lang === 'en' ? 'Three steps. Zero hassle.' : 'Tiga langkah. Siap berangkat.'}
             </h2>
           </div>
@@ -1165,17 +1165,17 @@ export default function App({
                     : 'Terima kontak sopir dan nomor polisi dalam hitungan menit.',
               },
             ].map((s) => (
-              <div key={s.step} className="space-y-3">
+              <div key={s.step} className="space-y-3 border-t border-white/15 pt-6">
                 <div className="text-[36px] font-extrabold tracking-tight text-[#f39419] leading-none">{s.step}</div>
-                <h3 className="text-[20px] font-bold tracking-tight text-[#1d1a1c]">{s.title}</h3>
-                <p className="text-[14px] leading-relaxed text-[#5c5156]">{s.desc}</p>
+                <h3 className="text-[20px] font-bold tracking-tight text-white">{s.title}</h3>
+                <p className="text-[14px] leading-relaxed text-white/75">{s.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Why Haice Medan — Clean Spacious Trust Strip */}
-        <section className="px-[var(--side-pad)] py-14 sm:py-20 border-t border-black/[0.06]">
+        {/* Why Haice Medan — Warm Sand Surface */}
+        <section className="bg-[#f4ece6] px-[var(--side-pad)] py-16 sm:py-22">
           <div className="max-w-xl mb-10">
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
               {lang === 'en' ? 'WHY HAICE MEDAN' : 'KEUNGGULAN KAMI'}
@@ -1222,8 +1222,8 @@ export default function App({
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#f7d9c6]/80 text-[#8C431C] flex items-center justify-center">
+                <div key={item.title} className="bg-[#fffcf9] rounded-[20px] p-6 border border-[#1d1a1c]/[0.06] shadow-[0_6px_20px_rgba(110,60,50,0.04)] space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#f7d9c6] text-[#8C431C] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-[17px] font-bold tracking-tight text-[#1d1a1c]">{item.title}</h3>
@@ -1234,8 +1234,8 @@ export default function App({
           </div>
         </section>
 
-        {/* Paket Rute Populer */}
-        <section id="layanan" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+        {/* Paket Rute Populer — Clean Ivory */}
+        <section id="layanan" className="bg-[#faf9f6] px-[var(--side-pad)] py-16 sm:py-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
@@ -1294,8 +1294,8 @@ export default function App({
           </div>
         </section>
 
-        {/* Testimoni */}
-        <section id="testimoni" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+        {/* Testimoni — Soft Sunset Blush */}
+        <section id="testimoni" className="bg-[#f7e7dc]/65 px-[var(--side-pad)] py-16 sm:py-24">
           <div className="mb-10">
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
               {lang === 'en' ? 'GUEST REVIEWS' : 'TESTIMONI'}
@@ -1320,8 +1320,8 @@ export default function App({
           </div>
         </section>
 
-        {/* Latest Blog Guides & Stories on Home */}
-        <section id="blog" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+        {/* Latest Blog Guides & Stories on Home — Clean Ivory */}
+        <section id="blog" className="bg-[#faf9f6] px-[var(--side-pad)] py-16 sm:py-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
@@ -1384,8 +1384,8 @@ export default function App({
           </div>
         </section>
 
-        {/* FAQ (2-Column Editorial Layout) */}
-        <section id="faq" className="px-[var(--side-pad)] py-16 sm:py-24 border-t border-black/[0.06]">
+        {/* FAQ (2-Column Editorial Layout) — Warm Sand */}
+        <section id="faq" className="bg-[#f4ece6]/70 px-[var(--side-pad)] py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-10 lg:gap-14 items-start">
             <div className="lg:sticky lg:top-24 space-y-3">
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
