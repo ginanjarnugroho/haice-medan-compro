@@ -3,6 +3,8 @@ import { Clock, MapPin, MessageCircle, Phone, ShieldCheck, Mail } from 'lucide-r
 import { COPY, type Lang } from '../data/i18n';
 import type { FleetItem } from '../data/fleet';
 import type { BlogPost } from '../data/blogs';
+import { ROUTE_SLUGS } from '../data/routeLandingPages';
+import type { ActivePage } from './SiteNavbar';
 
 export function PageHeroHeader({
   eyebrow,
@@ -26,12 +28,10 @@ export function PageHeroHeader({
 
 export function RoutesPageContent({
   lang,
-  fleet,
-  onOpenFleetDetail,
+  onNavigate,
 }: {
   lang: Lang;
-  fleet: FleetItem[];
-  onOpenFleetDetail: (u: FleetItem) => void;
+  onNavigate: (page: ActivePage) => void;
 }) {
   const isEn = lang === 'en';
   const t = COPY[lang];
@@ -65,15 +65,15 @@ export function RoutesPageContent({
       <section className="px-[var(--side-pad)] py-10 sm:py-14 space-y-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {t.routesSection.items.map((r, idx) => {
-            const targetUnit = fleet[idx % fleet.length];
-            const href = isEn ? `/fleet/${targetUnit.slug}` : `/id/fleet/${targetUnit.slug}`;
+            const routeSlug = ROUTE_SLUGS[idx % ROUTE_SLUGS.length];
+            const href = isEn ? `/${routeSlug}` : `/id/${routeSlug}`;
             return (
               <a
                 key={r.title}
                 href={href}
                 onClick={(e) => {
                   e.preventDefault();
-                  onOpenFleetDetail(targetUnit);
+                  onNavigate(routeSlug);
                 }}
                 className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-all group"
               >
@@ -117,14 +117,35 @@ export function RoutesPageContent({
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/8">
-                {routeMatrix.map((row, i) => (
-                  <tr key={i} className="hover:bg-black/[0.015]">
-                    <td className="px-6 py-4 font-semibold text-[#1d1a1c]">{row[0]}</td>
-                    <td className="px-6 py-4 text-[#5c5156]">{row[1]}</td>
-                    <td className="px-6 py-4 text-[#5c5156]">{row[2]}</td>
-                    <td className="px-6 py-4 font-semibold text-[#8C431C]">{row[3]}</td>
-                  </tr>
-                ))}
+                {routeMatrix.map((row, i) => {
+                  const rowSlugs = [
+                    ROUTE_SLUGS[0],
+                    ROUTE_SLUGS[2],
+                    ROUTE_SLUGS[1],
+                    ROUTE_SLUGS[1],
+                  ];
+                  const slug = rowSlugs[i] || ROUTE_SLUGS[0];
+                  const rowHref = isEn ? `/${slug}` : `/id/${slug}`;
+                  return (
+                    <tr key={i} className="hover:bg-black/[0.015]">
+                      <td className="px-6 py-4 font-semibold text-[#1d1a1c]">
+                        <a
+                          href={rowHref}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(slug);
+                          }}
+                          className="hover:text-[#8C431C] hover:underline"
+                        >
+                          {row[0]}
+                        </a>
+                      </td>
+                      <td className="px-6 py-4 text-[#5c5156]">{row[1]}</td>
+                      <td className="px-6 py-4 text-[#5c5156]">{row[2]}</td>
+                      <td className="px-6 py-4 font-semibold text-[#8C431C]">{row[3]}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

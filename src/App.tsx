@@ -1568,7 +1568,7 @@ export default function App({
         )}
 
         {activePage === 'routes' && (
-          <RoutesPageContent lang={lang} fleet={FLEET} onOpenFleetDetail={openFleetDetail} />
+          <RoutesPageContent lang={lang} onNavigate={navigateTo} />
         )}
 
         {activePage === 'blog' && (
