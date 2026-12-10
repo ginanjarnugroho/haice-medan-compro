@@ -295,18 +295,47 @@ export function render({
         : `Sewa ${unit.name} (${unit.seats}) di Medan & Danau Toba mulai ${unit.price}/hari dengan sopir. ${unit.cabin}.`;
     const productJsonLd = {
       '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: `${unit.name} (${unit.seats})`,
-      description: unit.desc,
-      image: ogImage,
-      brand: { '@type': 'Brand', name: 'Haice Medan' },
-      offers: {
-        '@type': 'Offer',
-        price: String(unit.priceNum),
-        priceCurrency: 'IDR',
-        availability: 'https://schema.org/InStock',
-        url: canonical,
-      },
+      '@graph': [
+        {
+          '@type': 'Product',
+          name: `${unit.name} (${unit.seats})`,
+          description: unit.desc,
+          image: ogImage,
+          brand: { '@type': 'Brand', name: 'Haice Medan' },
+          offers: {
+            '@type': 'Offer',
+            price: String(unit.priceNum),
+            priceCurrency: 'IDR',
+            priceValidUntil: '2027-12-31',
+            availability: 'https://schema.org/InStock',
+            url: canonical,
+          },
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: '4.9',
+            reviewCount: '38',
+            bestRating: '5',
+            worstRating: '1',
+          },
+          review: COPY[lang].reviewsSection.items.map((rev) => ({
+            '@type': 'Review',
+            author: { '@type': 'Person', name: rev.author },
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: '5',
+              bestRating: '5',
+            },
+            reviewBody: rev.quote,
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Beranda', item: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id' },
+            { '@type': 'ListItem', position: 2, name: unit.name, item: canonical },
+          ],
+        },
+      ],
     };
     return {
       html,
