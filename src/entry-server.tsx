@@ -411,6 +411,17 @@ export function render({
           postalCode: '20147',
           addressCountry: 'ID',
         },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 3.5536,
+          longitude: 98.6933,
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
       });
     } else if (page === 'blog') {
       graph.push({
@@ -460,6 +471,18 @@ export function render({
             postalCode: '20147',
             addressCountry: 'ID',
           },
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: 3.5536,
+            longitude: 98.6933,
+          },
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '00:00',
+            closes: '23:59',
+          },
+          image: 'https://hiacemedan.com/assets/hero-hiace.webp',
           areaServed: ['Medan', 'Kualanamu Airport', 'Berastagi', 'Lake Toba', 'Samosir'],
           sameAs: ['https://www.instagram.com/haicemedan', 'https://wa.me/6282277508804'],
           speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hm-slide-title'] },
