@@ -26,12 +26,28 @@ const fitTitle = (raw: string, l: Lang): string => {
 
 const fitDesc = (raw: string, l: Lang): string => {
   let d = raw.trim();
-  if (d.length < 142) {
-    const extra =
+  if (d.length < 140) {
+    const base = d.endsWith('.') ? d : `${d}.`;
+    const extras =
       l === 'en'
-        ? ' Book 24/7 with licensed driver via WhatsApp +62 822-7750-8804.'
-        : ' Booking 24 jam dengan sopir resmi via WhatsApp +62 822-7750-8804.';
-    d = `${d}${d.endsWith('.') ? '' : '.'}${extra}`;
+        ? [
+            ' Reserve 24/7 at +62 822-7750-8804.',
+            ' Book 24/7: +62 822-7750-8804.',
+            ' Ready 24/7 in Medan.',
+            ' Haice Medan.',
+          ]
+        : [
+            ' Pesan resmi 24 jam via Haice Medan.',
+            ' Info & booking: +62 822-7750-8804.',
+            ' Siap 24 jam di Medan.',
+            ' Haice Medan.',
+          ];
+    for (const extra of extras) {
+      if (base.length + extra.length <= 156) {
+        d = base + extra;
+        break;
+      }
+    }
   }
   return trimAtWord(d, 156);
 };
@@ -46,12 +62,12 @@ const SUBPAGE_META: Record<
   routes: {
     en: {
       title: 'Medan, Kualanamu & Lake Toba Routes Rates | Haice Medan',
-      desc: 'Transparent charter rates from Kualanamu Airport (KNO) to Medan CBD, Berastagi, Parapat Lake Toba, and Samosir Island with travel time guide.',
+      desc: 'Transparent charter rates from Kualanamu Airport (KNO) to Medan CBD, Berastagi highlands, Parapat Lake Toba, and Samosir with travel time guide.',
       name: 'Routes & Rates',
     },
     id: {
       title: 'Rute & Tarif Wisata Medan, KNO, Danau Toba | Haice Medan',
-      desc: 'Tarif sewa Hiace transparan dari Bandara Kualanamu (KNO) ke Kota Medan, Berastagi, Danau Toba Parapat, hingga Samosir lengkap estimasi waktu.',
+      desc: 'Tarif sewa Hiace transparan dari Bandara Kualanamu (KNO) ke Kota Medan, Berastagi, Danau Toba Parapat, hingga Samosir dengan estimasi waktu.',
       name: 'Rute & Tarif',
     },
   },
@@ -70,48 +86,48 @@ const SUBPAGE_META: Record<
   faq: {
     en: {
       title: 'Hiace & Bus Rental FAQ & Terms Guide | Haice Medan',
-      desc: 'Answers on driver-included charter, fuel and toll options, airport pickup at Kualanamu (KNO), overtime rates, and 24/7 WhatsApp reservation.',
+      desc: 'Clear answers on driver-included charter, fuel and toll options, Kualanamu (KNO) airport pickup, overtime rates, and 24/7 WhatsApp booking support.',
       name: 'FAQ',
     },
     id: {
       title: 'FAQ & Ketentuan Sewa Hiace Bus Medan | Haice Medan',
-      desc: 'Pertanyaan umum sewa Hiace Medan: sistem sopir, paket BBM & tol, jemput Bandara Kualanamu (KNO), ketentuan durasi, dan cara booking 24 jam.',
+      desc: 'Pertanyaan umum sewa Hiace Medan: sistem sopir, paket BBM & tol, jemput Bandara Kualanamu (KNO), aturan overtime, dan cara booking WhatsApp 24 jam.',
       name: 'FAQ',
     },
   },
   contact: {
     en: {
       title: 'Contact Medan Dispatch & 24/7 WhatsApp | Haice Medan',
-      desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our garage at Jl. Sisingamangaraja No. 128, Medan.',
+      desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our official garage at Jl. Sisingamangaraja No. 128, Medan.',
       name: 'Contact',
     },
     id: {
       title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Haice Medan',
-      desc: 'Hubungi admin Haice Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi di Jl. Sisingamangaraja No. 128, Kota Medan.',
+      desc: 'Hubungi admin Haice Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
       name: 'Kontak',
     },
   },
   terms: {
     en: {
       title: 'Rental Terms & Conditions — Charter Policy | Haice Medan',
-      desc: 'Read Haice Medan rental terms: chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and clear overtime policy.',
+      desc: 'Read Haice Medan rental terms covering chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and overtime policy.',
       name: 'Terms & Conditions',
     },
     id: {
       title: 'Syarat & Ketentuan Sewa Armada Resmi | Haice Medan',
-      desc: 'Syarat & ketentuan sewa armada Haice Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan ketentuan reschedule.',
+      desc: 'Syarat & ketentuan sewa armada Haice Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan aturan reschedule jadwal.',
       name: 'Syarat & Ketentuan',
     },
   },
   privacy: {
     en: {
       title: 'Customer Privacy Policy & Data Safety | Haice Medan',
-      desc: 'How Haice Medan collects and protects your reservation details, WhatsApp inquiries, and personal data without storing payment card details.',
+      desc: 'How Haice Medan collects and protects your reservation details, WhatsApp inquiries, and personal data safely without storing payment card details.',
       name: 'Privacy Policy',
     },
     id: {
       title: 'Kebijakan Privasi & Keamanan Data Sewa | Haice Medan',
-      desc: 'Komitmen Haice Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan.',
+      desc: 'Komitmen Haice Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan Anda.',
       name: 'Kebijakan Privasi',
     },
   },

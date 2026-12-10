@@ -63,14 +63,83 @@ export default function App({
   const fmtShort = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]}`;
   const fmtFull = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]} ${d.getFullYear()}`;
 
-  const getPageTitle = (page: ActivePage, l: Lang) => {
-    if (page === 'routes') return l === 'en' ? 'Routes & Tour Rates | Haice Medan' : 'Rute & Tarif Paket Wisata | Haice Medan';
-    if (page === 'blog') return l === 'en' ? 'Medan & Lake Toba Travel Blog | Haice Medan' : 'Blog Wisata Medan & Danau Toba | Haice Medan';
-    if (page === 'faq') return l === 'en' ? 'Rental FAQ & Terms | Haice Medan' : 'FAQ & Ketentuan Sewa | Haice Medan';
-    if (page === 'contact') return l === 'en' ? 'Contact & 24/7 WhatsApp Dispatch | Haice Medan' : 'Kontak & Booking WhatsApp 24 Jam | Haice Medan';
-    if (page === 'terms') return l === 'en' ? 'Terms & Conditions | Haice Medan' : 'Syarat & Ketentuan Sewa | Haice Medan';
-    if (page === 'privacy') return l === 'en' ? 'Privacy Policy | Haice Medan' : 'Kebijakan Privasi | Haice Medan';
-    return COPY[l].metaTitle;
+  const getPageMeta = (page: ActivePage, l: Lang): { title: string; desc: string } => {
+    if (page === 'routes') {
+      return l === 'en'
+        ? {
+            title: 'Medan, Kualanamu & Lake Toba Routes Rates | Haice Medan',
+            desc: 'Transparent charter rates from Kualanamu Airport (KNO) to Medan CBD, Berastagi highlands, Parapat Lake Toba, and Samosir with travel time guide.',
+          }
+        : {
+            title: 'Rute & Tarif Wisata Medan, KNO, Danau Toba | Haice Medan',
+            desc: 'Tarif sewa Hiace transparan dari Bandara Kualanamu (KNO) ke Kota Medan, Berastagi, Danau Toba Parapat, hingga Samosir dengan estimasi waktu.',
+          };
+    }
+    if (page === 'blog') {
+      return l === 'en'
+        ? {
+            title: 'Medan & Lake Toba Travel Guides & Blog | Haice Medan',
+            desc: 'Local travel itineraries, Lake Toba 3D2N road trip guides, Berastagi highlands tips, and corporate transport insights by Haice Medan dispatch.',
+          }
+        : {
+            title: 'Blog & Panduan Wisata Medan Danau Toba | Haice Medan',
+            desc: 'Panduan itinerary Danau Toba 3H2M, tips wisata Berastagi, transfer Bandara Kualanamu 24 jam, dan cerita perjalanan grup bersama Haice Medan.',
+          };
+    }
+    if (page === 'faq') {
+      return l === 'en'
+        ? {
+            title: 'Hiace & Bus Rental FAQ & Terms Guide | Haice Medan',
+            desc: 'Clear answers on driver-included charter, fuel and toll options, Kualanamu (KNO) airport pickup, overtime rates, and 24/7 WhatsApp booking.',
+          }
+        : {
+            title: 'FAQ & Ketentuan Sewa Hiace Bus Medan | Haice Medan',
+            desc: 'Pertanyaan umum sewa Hiace Medan: sistem sopir, paket BBM & tol, jemput Bandara Kualanamu (KNO), aturan overtime, dan cara booking 24 jam.',
+          };
+    }
+    if (page === 'contact') {
+      return l === 'en'
+        ? {
+            title: 'Contact Medan Dispatch & 24/7 WhatsApp | Haice Medan',
+            desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our garage at Jl. Sisingamangaraja No. 128, Medan.',
+          }
+        : {
+            title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Haice Medan',
+            desc: 'Hubungi admin Haice Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
+          };
+    }
+    if (page === 'terms') {
+      return l === 'en'
+        ? {
+            title: 'Rental Terms & Conditions — Charter Policy | Haice Medan',
+            desc: 'Read Haice Medan rental terms covering chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and overtime policy.',
+          }
+        : {
+            title: 'Syarat & Ketentuan Sewa Armada Resmi | Haice Medan',
+            desc: 'Syarat & ketentuan sewa armada Haice Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan aturan reschedule jadwal.',
+          };
+    }
+    if (page === 'privacy') {
+      return l === 'en'
+        ? {
+            title: 'Customer Privacy Policy & Data Safety | Haice Medan',
+            desc: 'How Haice Medan collects and protects your reservation details, WhatsApp inquiries, and personal data without storing payment card details.',
+          }
+        : {
+            title: 'Kebijakan Privasi & Keamanan Data Sewa | Haice Medan',
+            desc: 'Komitmen Haice Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan Anda.',
+          };
+    }
+    return { title: COPY[l].metaTitle, desc: COPY[l].metaDesc };
+  };
+
+  const syncDomMeta = (title: string, desc: string, path: string) => {
+    if (typeof document === 'undefined') return;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://hiacemedan.com${path}`);
   };
 
   const navigateTo = (page: ActivePage) => {
@@ -81,7 +150,8 @@ export default function App({
       const prefix = lang === 'id' ? '/id' : '';
       const path = page === 'home' ? (lang === 'id' ? '/id' : '/') : `${prefix}/${page}`;
       window.history.pushState({ page, lang }, '', path);
-      document.title = getPageTitle(page, lang);
+      const m = getPageMeta(page, lang);
+      syncDomMeta(m.title, m.desc, path);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
   };
@@ -92,7 +162,7 @@ export default function App({
     if (typeof window !== 'undefined') {
       const path = lang === 'en' ? `/blog/${slug}` : `/id/blog/${slug}`;
       window.history.pushState({ blogSlug: slug, lang, page: activePage }, '', path);
-      if (targetBlog) document.title = targetBlog.metaTitle;
+      if (targetBlog) syncDomMeta(targetBlog.metaTitle, targetBlog.metaDesc, path);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -104,7 +174,8 @@ export default function App({
       const prefix = lang === 'id' ? '/id' : '';
       const path = backPage === 'home' ? (lang === 'id' ? '/id' : '/') : `${prefix}/${backPage}`;
       window.history.pushState({ blogSlug: null, lang, page: backPage }, '', path);
-      document.title = getPageTitle(backPage, lang);
+      const m = getPageMeta(backPage, lang);
+      syncDomMeta(m.title, m.desc, path);
     }
   };
 
@@ -113,7 +184,12 @@ export default function App({
     if (typeof window !== 'undefined') {
       const path = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
       window.history.pushState({ fleetSlug: u.slug, lang, page: activePage }, '', path);
-      document.title = `${u.name} (${u.seats}) — Haice Medan`;
+      const uTitle = lang === 'en' ? `${u.name} Rental Medan (${u.seats})` : `Sewa ${u.name} Medan (${u.seats})`;
+      const uDesc =
+        lang === 'en'
+          ? `Book ${u.name} (${u.seats}) in Medan & Lake Toba from ${u.price}/day with driver. ${u.cabin}.`
+          : `Sewa ${u.name} (${u.seats}) di Medan & Danau Toba mulai ${u.price}/hari dengan sopir. ${u.cabin}.`;
+      syncDomMeta(uTitle, uDesc, path);
     }
   };
 
@@ -127,7 +203,12 @@ export default function App({
           ? (lang === 'id' ? '/id' : '/')
           : `${prefix}/${activePage}`;
       window.history.pushState({ fleetSlug: null, blogSlug: activeBlog?.slug || null, lang, page: activePage }, '', path);
-      document.title = activeBlog ? activeBlog.metaTitle : getPageTitle(activePage, lang);
+      if (activeBlog) {
+        syncDomMeta(activeBlog.metaTitle, activeBlog.metaDesc, path);
+      } else {
+        const m = getPageMeta(activePage, lang);
+        syncDomMeta(m.title, m.desc, path);
+      }
     }
   };
 
@@ -141,13 +222,26 @@ export default function App({
       document.documentElement.lang = next;
       const prefix = next === 'id' ? '/id' : '';
       if (detailUnitSlug) {
-        window.history.pushState({}, '', `${prefix}/fleet/${detailUnitSlug}`);
+        const nextUnit = getFleet(next).find((u) => u.slug === detailUnitSlug);
+        const path = `${prefix}/fleet/${detailUnitSlug}`;
+        window.history.pushState({}, '', path);
+        if (nextUnit) {
+          const uTitle = next === 'en' ? `${nextUnit.name} Rental Medan (${nextUnit.seats})` : `Sewa ${nextUnit.name} Medan (${nextUnit.seats})`;
+          const uDesc =
+            next === 'en'
+              ? `Book ${nextUnit.name} (${nextUnit.seats}) in Medan & Lake Toba from ${nextUnit.price}/day with driver. ${nextUnit.cabin}.`
+              : `Sewa ${nextUnit.name} (${nextUnit.seats}) di Medan & Danau Toba mulai ${nextUnit.price}/hari dengan sopir. ${nextUnit.cabin}.`;
+          syncDomMeta(uTitle, uDesc, path);
+        }
       } else if (nextSlug && nextBlogs[currentIdx]) {
-        document.title = nextBlogs[currentIdx].metaTitle;
-        window.history.pushState({}, '', `${prefix}/blog/${nextSlug}`);
+        const path = `${prefix}/blog/${nextSlug}`;
+        window.history.pushState({}, '', path);
+        syncDomMeta(nextBlogs[currentIdx].metaTitle, nextBlogs[currentIdx].metaDesc, path);
       } else {
-        document.title = getPageTitle(activePage, next);
-        window.history.pushState({}, '', activePage === 'home' ? (next === 'id' ? '/id' : '/') : `${prefix}/${activePage}`);
+        const path = activePage === 'home' ? (next === 'id' ? '/id' : '/') : `${prefix}/${activePage}`;
+        window.history.pushState({}, '', path);
+        const m = getPageMeta(activePage, next);
+        syncDomMeta(m.title, m.desc, path);
       }
     }
   };

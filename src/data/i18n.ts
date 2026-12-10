@@ -4,7 +4,7 @@ export const COPY = {
   id: {
     metaTitle: 'Haice Medan — Sewa Hiace, Mini Bus & Bus Pariwisata',
     metaDesc:
-      'Sewa Hiace Premio, Commuter, Mini Bus Isuzu Elf, Big Bus SHD & Alphard di Medan dan Danau Toba. Harga transparan, sopir resmi siap 24 jam.',
+      'Sewa Hiace Premio, Commuter, Isuzu Elf, Big Bus SHD & Alphard di Medan dan Danau Toba. Harga transparan, kabin terawat, dan sopir resmi 24 jam.',
     nav: {
       home: 'Beranda',
       charter: 'Charter',
@@ -114,7 +114,7 @@ export const COPY = {
   en: {
     metaTitle: 'Haice Medan — Rent Hiace, Mini Bus, Tour Bus & Alphard',
     metaDesc:
-      'Rent Toyota Hiace Premio, Commuter, Isuzu Elf, Big Bus SHD & Alphard in Medan & Lake Toba with transparent rates and 24/7 licensed drivers.',
+      'Rent Toyota Hiace Premio, Commuter, Isuzu Elf, Big Bus SHD & Alphard in Medan & Lake Toba with transparent rates, clean cabins, and 24/7 drivers.',
     nav: {
       home: 'Home',
       charter: 'Charter',
