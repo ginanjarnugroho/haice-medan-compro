@@ -1,5 +1,13 @@
-# Haice Medan — cPanel Performance & Caching Rules
+# Haice Medan — cPanel Canonical Redirects, Performance & Caching Rules
 ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Force non-www and HTTPS (301 permanent redirect for Google SEO Check #2, #9, #26)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
+</IfModule>
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml

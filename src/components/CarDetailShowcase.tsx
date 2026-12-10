@@ -340,7 +340,7 @@ export default function CarDetailShowcase({
             aria-label={prevView.label}
             className="hidden md:block absolute left-[-4%] w-[26%] aspect-[4/3] rounded-[16px] overflow-hidden opacity-60 scale-[0.82] blur-[2.5px] hover:opacity-85 hover:blur-[1px] transition-all duration-500 cursor-pointer"
           >
-            <img src={prevView.img} alt={prevView.label} className={`w-full h-full object-cover ${prevView.imgClass}`} draggable={false} />
+            <img src={prevView.img} alt={prevView.label} width={800} height={550} loading="lazy" className={`w-full h-full object-cover ${prevView.imgClass}`} draggable={false} />
           </button>
 
           {/* Center Hero View of Clicked Car */}
@@ -352,6 +352,8 @@ export default function CarDetailShowcase({
               <img
                 src={view.img}
                 alt={`${unit.name} — ${view.label}`}
+                width={800}
+                height={550}
                 draggable={false}
                 className={`w-full h-full object-cover transition-all duration-700 ${view.imgClass}`}
               />
@@ -414,7 +416,7 @@ export default function CarDetailShowcase({
             aria-label={nextView.label}
             className="hidden md:block absolute right-[-4%] w-[26%] aspect-[4/3] rounded-[16px] overflow-hidden opacity-60 scale-[0.82] blur-[2.5px] hover:opacity-85 hover:blur-[1px] transition-all duration-500 cursor-pointer"
           >
-            <img src={nextView.img} alt={nextView.label} className={`w-full h-full object-cover ${nextView.imgClass}`} draggable={false} />
+            <img src={nextView.img} alt={nextView.label} width={800} height={550} loading="lazy" className={`w-full h-full object-cover ${nextView.imgClass}`} draggable={false} />
           </button>
         </div>
 
