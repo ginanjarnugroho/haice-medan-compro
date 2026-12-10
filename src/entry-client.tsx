@@ -17,7 +17,9 @@ const initialBlogSlug = blogMatch ? blogMatch[1] : null;
 
 const fleetMatch = pathname.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
 const initialFleetSlug = fleetMatch ? fleetMatch[1] : null;
-const pageMatch = pathname.match(/^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy)\/?$/);
+const pageMatch = pathname.match(
+  /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
+);
 const initialPage: ActivePage = pageMatch ? (pageMatch[1] as ActivePage) : 'home';
 const initialAdmin = pathname === '/admin' || pathname === '/admin/';
 

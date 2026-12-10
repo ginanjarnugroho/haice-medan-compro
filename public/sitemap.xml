@@ -119,6 +119,72 @@
     <priority>0.45</priority>
   </url>
 
+  <!-- High-Intent Route Landing Pages (EN & ID) -->
+  <url>
+    <loc>https://hiacemedan.com/kualanamu-airport-transfer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/kualanamu-airport-transfer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/kualanamu-airport-transfer" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/kualanamu-airport-transfer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/kualanamu-airport-transfer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/kualanamu-airport-transfer" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/medan-to-lake-toba-hiace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/medan-to-lake-toba-hiace" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/medan-to-lake-toba-hiace" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/medan-to-lake-toba-hiace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/medan-to-lake-toba-hiace" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/medan-to-lake-toba-hiace" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/medan-to-berastagi-hiace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/medan-to-berastagi-hiace" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/medan-to-berastagi-hiace" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/medan-to-berastagi-hiace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/medan-to-berastagi-hiace" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/medan-to-berastagi-hiace" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/charter-bus-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/charter-bus-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/charter-bus-medan" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/charter-bus-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/charter-bus-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/charter-bus-medan" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
   <!-- 10 English Blog Pages -->
   <url>
     <loc>https://hiacemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan</loc>

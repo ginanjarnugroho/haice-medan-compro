@@ -5,6 +5,7 @@ import type { ActivePage } from './components/SiteNavbar.tsx';
 import { COPY, type Lang } from './data/i18n.ts';
 import { getBlogs } from './data/blogs.ts';
 import { getFleet } from './data/fleet.ts';
+import { getRouteLanding, type RouteSlug } from './data/routeLandingPages.ts';
 
 const trimAtWord = (text: string, max: number) => {
   if (text.length <= max) return text;
@@ -53,7 +54,7 @@ const fitDesc = (raw: string, l: Lang): string => {
 };
 
 const SUBPAGE_META: Record<
-  Exclude<ActivePage, 'home'>,
+  Exclude<ActivePage, 'home' | RouteSlug>,
   {
     en: { title: string; desc: string; name: string };
     id: { title: string; desc: string; name: string };
@@ -320,8 +321,59 @@ export function render({
     };
   }
 
+  const routeLanding = getRouteLanding(page, lang);
+  if (routeLanding) {
+    const urlPath = lang === 'en' ? `/${routeLanding.slug}` : `/id/${routeLanding.slug}`;
+    const canonical = `https://hiacemedan.com${urlPath}`;
+    const routeJsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: routeLanding.title,
+          description: routeLanding.subtitle,
+          provider: {
+            '@type': 'AutoRental',
+            name: 'Haice Medan',
+            telephone: '+62-822-7750-8804',
+            url: 'https://hiacemedan.com/',
+          },
+          areaServed: ['Medan', 'Kualanamu Airport', 'Berastagi', 'Lake Toba', 'Samosir'],
+          url: canonical,
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: routeLanding.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Beranda', item: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id' },
+            { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Routes' : 'Rute', item: lang === 'en' ? 'https://hiacemedan.com/routes' : 'https://hiacemedan.com/id/routes' },
+            { '@type': 'ListItem', position: 3, name: routeLanding.title, item: canonical },
+          ],
+        },
+      ],
+    };
+    return {
+      html,
+      title: fitTitle(routeLanding.metaTitle, lang),
+      description: fitDesc(routeLanding.metaDesc, lang),
+      canonical,
+      ogImage: 'https://hiacemedan.com/assets/hero-hiace.webp',
+      hreflangEn: `https://hiacemedan.com/${routeLanding.slug}`,
+      hreflangId: `https://hiacemedan.com/id/${routeLanding.slug}`,
+      jsonLd: `<script type="application/ld+json">${JSON.stringify(routeJsonLd)}</script>`,
+      isBlogFound: !blogSlug && !fleetSlug,
+    };
+  }
+
   if (page !== 'home') {
-    const meta = SUBPAGE_META[page][lang];
+    const meta = SUBPAGE_META[page as Exclude<ActivePage, 'home' | RouteSlug>][lang];
     const urlPath = lang === 'en' ? `/${page}` : `/id/${page}`;
     const canonical = `https://hiacemedan.com${urlPath}`;
     const graph: Record<string, unknown>[] = [

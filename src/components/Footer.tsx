@@ -20,10 +20,10 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
     {
       title: t.col2,
       links: [
-        { label: lang === 'en' ? 'Kualanamu Airport' : 'Bandara Kualanamu', href: `${p}/routes`, page: 'routes' },
-        { label: 'Medan City Tour', href: `${p}/routes`, page: 'routes' },
-        { label: lang === 'en' ? 'Berastagi & Lake Toba' : 'Berastagi & Toba', href: `${p}/routes`, page: 'routes' },
-        { label: lang === 'en' ? 'All Fleet Units' : 'Semua Armada', href: `${p || '/'}#armada` },
+        { label: lang === 'en' ? 'Kualanamu Airport' : 'Bandara Kualanamu', href: `${p}/kualanamu-airport-transfer`, page: 'kualanamu-airport-transfer' },
+        { label: lang === 'en' ? 'Medan – Lake Toba' : 'Medan – Danau Toba', href: `${p}/medan-to-lake-toba-hiace`, page: 'medan-to-lake-toba-hiace' },
+        { label: lang === 'en' ? 'Medan – Berastagi' : 'Medan – Berastagi', href: `${p}/medan-to-berastagi-hiace`, page: 'medan-to-berastagi-hiace' },
+        { label: lang === 'en' ? 'Tour Bus Medan' : 'Bus Pariwisata Medan', href: `${p}/charter-bus-medan`, page: 'charter-bus-medan' },
       ],
     },
     {

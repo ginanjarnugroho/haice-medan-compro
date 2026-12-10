@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Globe, Menu, MessageCircle, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { COPY, type Lang } from '../data/i18n';
+import type { RouteSlug } from '../data/routeLandingPages';
 
-export type ActivePage = 'home' | 'routes' | 'blog' | 'faq' | 'contact' | 'terms' | 'privacy';
+export type ActivePage = 'home' | 'routes' | 'blog' | 'faq' | 'contact' | 'terms' | 'privacy' | RouteSlug;
 
 interface SiteNavbarProps {
   lang: Lang;

@@ -13,8 +13,10 @@ import {
 } from './components/SubPages';
 import CarDetailShowcase, { type BookingDetails } from './components/CarDetailShowcase';
 import BlogDetailPage from './components/BlogDetailPage';
+import RouteLandingPage from './components/RouteLandingPage';
 import { getFleet, type FleetItem } from './data/fleet';
 import { getBlogs } from './data/blogs';
+import { getRouteLanding, ROUTE_SLUGS } from './data/routeLandingPages';
 import { COPY, type Lang } from './data/i18n';
 
 const AdminCmsPage = lazy(() => import('./components/AdminCmsPage'));
@@ -64,6 +66,10 @@ export default function App({
   const fmtFull = (d: Date) => `${d.getDate()} ${t.search.monthsShort[d.getMonth()]} ${d.getFullYear()}`;
 
   const getPageMeta = (page: ActivePage, l: Lang): { title: string; desc: string } => {
+    const routeData = getRouteLanding(page, l);
+    if (routeData) {
+      return { title: routeData.metaTitle, desc: routeData.metaDesc };
+    }
     if (page === 'routes') {
       return l === 'en'
         ? {
@@ -293,7 +299,9 @@ export default function App({
       const nextLang: Lang = isId ? 'id' : 'en';
       const blogMatch = p.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
       const fleetMatch = p.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
-      const pageMatch = p.match(/^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy)\/?$/);
+      const pageMatch = p.match(
+        /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
+      );
       const nextPage: ActivePage = pageMatch ? (pageMatch[1] as ActivePage) : 'home';
       setLang(nextLang);
       setActivePage(nextPage);
@@ -1395,15 +1403,15 @@ export default function App({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {t.routesSection.items.map((r, idx) => {
-              const targetUnit = FLEET[idx % FLEET.length];
-              const routeHref = lang === 'en' ? `/fleet/${targetUnit.slug}` : `/id/fleet/${targetUnit.slug}`;
+              const routeSlug = ROUTE_SLUGS[idx % ROUTE_SLUGS.length];
+              const routeHref = lang === 'en' ? `/${routeSlug}` : `/id/${routeSlug}`;
               return (
                 <a
                   key={r.title}
                   href={routeHref}
                   onClick={(e) => {
                     e.preventDefault();
-                    openFleetDetail(targetUnit);
+                    navigateTo(routeSlug);
                   }}
                   className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-all duration-300 group"
                 >
@@ -1584,6 +1592,20 @@ export default function App({
         {activePage === 'terms' && <TermsPageContent lang={lang} waNumber={WA_NUMBER} />}
 
         {activePage === 'privacy' && <PrivacyPageContent lang={lang} waNumber={WA_NUMBER} />}
+
+        {(() => {
+          const activeRouteData = getRouteLanding(activePage, lang);
+          return activeRouteData ? (
+            <RouteLandingPage
+              data={activeRouteData}
+              lang={lang}
+              fleet={FLEET}
+              waNumber={WA_NUMBER}
+              onNavigate={navigateTo}
+              onOpenFleetDetail={openFleetDetail}
+            />
+          ) : null;
+        })()}
           </motion.div>
         </AnimatePresence>
       </main>

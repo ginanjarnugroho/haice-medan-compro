@@ -1,0 +1,314 @@
+import type { Lang } from './i18n';
+
+export type RouteSlug =
+  | 'kualanamu-airport-transfer'
+  | 'medan-to-lake-toba-hiace'
+  | 'medan-to-berastagi-hiace'
+  | 'charter-bus-medan';
+
+export const ROUTE_SLUGS: RouteSlug[] = [
+  'kualanamu-airport-transfer',
+  'medan-to-lake-toba-hiace',
+  'medan-to-berastagi-hiace',
+  'charter-bus-medan',
+];
+
+export interface RouteLandingData {
+  slug: RouteSlug;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  metaTitle: string;
+  metaDesc: string;
+  facts: { label: string; value: string }[];
+  unitIds: number[];
+  highlights: string[];
+  faqs: { q: string; a: string }[];
+  waPrefill: string;
+}
+
+const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
+  en: {
+    'kualanamu-airport-transfer': {
+      slug: 'kualanamu-airport-transfer',
+      eyebrow: 'KNO AIRPORT PICKUP · 24/7',
+      title: 'Kualanamu Airport (KNO) Hiace Transfer',
+      subtitle: 'Private door-to-door pickup from Kualanamu Airport to Medan CBD hotels, Berastagi, or Parapat with flight-delay standby.',
+      metaTitle: 'Kualanamu Airport (KNO) Hiace Transfer 24/7 | Haice Medan',
+      metaDesc: 'Book private Hiace or Alphard transfer from Kualanamu Airport (KNO) to Medan CBD from Rp 750,000. 24/7 flight tracking with zero delay fees.',
+      facts: [
+        { label: 'Travel Time to Medan', value: '45 – 60 min (Toll)' },
+        { label: 'Flat Promo Rate', value: 'Rp 750,000 / way' },
+        { label: 'Flight Delay Standby', value: 'Free 24/7 tracking' },
+      ],
+      unitIds: [0, 1, 6],
+      highlights: [
+        'Driver meets you directly at Kualanamu Arrival Gate with your name sign.',
+        'Real-time flight monitoring — zero extra waiting fee if your flight is delayed.',
+        'Direct expressway access to Medan CBD hotels or straight out-of-town to Berastagi & Lake Toba.',
+      ],
+      faqs: [
+        {
+          q: 'What if my flight to Kualanamu (KNO) arrives after midnight or is delayed?',
+          a: 'Our dispatch tracks your flight number live. Your chauffeur waits at KNO arrivals at no extra cost regardless of delays.',
+        },
+        {
+          q: 'Does the Rp 750,000 flat rate include highway tolls to Medan CBD?',
+          a: 'Yes. With promo code KNO750, the one-way Hiace transfer between KNO Airport and Medan CBD includes highway toll fees.',
+        },
+        {
+          q: 'Can we go straight from Kualanamu Airport to Lake Toba or Berastagi?',
+          a: 'Yes, we provide direct KNO pickups heading straight to Berastagi (3 hrs) or Parapat / Lake Toba (3.5–4 hrs via Sinaksak Toll).',
+        },
+      ],
+      waPrefill: 'Hello Haice Medan, I want to book a Kualanamu Airport (KNO) private transfer.',
+    },
+    'medan-to-lake-toba-hiace': {
+      slug: 'medan-to-lake-toba-hiace',
+      eyebrow: 'LAKE TOBA & SAMOSIR · SINAKSAK TOLL',
+      title: 'Medan to Lake Toba Hiace Charter',
+      subtitle: 'Comfortable 3D2N or multi-day Hiace & Elf charter from Medan or KNO to Parapat, Tigaras, Simarjarunjung, and Samosir Island.',
+      metaTitle: 'Medan to Lake Toba Hiace Charter & Tour 3D2N | Haice Medan',
+      metaDesc: 'Charter Toyota Hiace Premio Luxury or Commuter from Medan to Lake Toba & Samosir via Sinaksak Toll. Save 10% on 3D2N trips with local driver.',
+      facts: [
+        { label: 'Travel Time (Toll)', value: '3.5 – 4 hrs to Parapat' },
+        { label: 'Starting Daily Rate', value: 'From Rp 1,350,000/day' },
+        { label: '3D2N Promo Code', value: 'TOBA10 (10% OFF)' },
+      ],
+      unitIds: [0, 1, 3],
+      highlights: [
+        'Fast access via Kuala Tanjung – Tebing Tinggi – Sinaksak Toll Road.',
+        'Flexible stops at Simarjarunjung Hill, Tele Observation Tower, Sipiso-piso Waterfall, and Tomok/Tuk-Tuk.',
+        'High-torque vehicles and mountain-experienced drivers safe for Samosir ferry crossings.',
+      ],
+      faqs: [
+        {
+          q: 'How long does it take from Medan or KNO Airport to Lake Toba?',
+          a: 'Via the new Sinaksak Toll Road, Medan or KNO to Parapat takes 3.5 to 4 hours, cutting nearly 2 hours off the old route.',
+        },
+        {
+          q: 'Can the Hiace cross onto Samosir Island via ferry or Tele bridge?',
+          a: 'Yes. We can cross via Ajibata–Ambarita ferry or drive smoothly over the scenic Tele–Pangururan route.',
+        },
+        {
+          q: 'How does the TOBA10 10% discount work?',
+          a: 'Select any 3+ day Lake Toba itinerary and apply code TOBA10 in our booking panel or WhatsApp to get 10% off.',
+        },
+      ],
+      waPrefill: 'Hello Haice Medan, I want to book a Hiace charter from Medan to Lake Toba (Promo TOBA10).',
+    },
+    'medan-to-berastagi-hiace': {
+      slug: 'medan-to-berastagi-hiace',
+      eyebrow: 'KARO HIGHLANDS · DAY TRIP OR OVERNIGHT',
+      title: 'Medan to Berastagi Hiace & Elf Rental',
+      subtitle: 'Smooth highland charter from Medan to Gundaling Hill, Sipiso-piso Waterfall, Taman Simalem, and Mikie Holiday Resort.',
+      metaTitle: 'Medan to Berastagi Hiace & Mini Bus Charter | Haice Medan',
+      metaDesc: 'Private Toyota Hiace & Isuzu Elf charter from Medan to Berastagi highlands. Safe mountain drivers, cold AC, and clear daily rates from Rp 1.35M.',
+      facts: [
+        { label: 'Travel Time', value: '2.5 – 3 hrs' },
+        { label: 'Starting Rate', value: 'Rp 1,350,000 / day' },
+        { label: 'Capacity Options', value: '9 to 19 seats' },
+      ],
+      unitIds: [1, 0, 3],
+      highlights: [
+        'Ideal for 1-day family highland escapes or combined Berastagi–Lake Toba loops.',
+        'Drivers experienced on steep, winding Karo mountain passes and Sibolangit curves.',
+        'Ample luggage space for fruit market shopping and resort stays.',
+      ],
+      faqs: [
+        {
+          q: 'Is Berastagi doable as a 1-day round trip from Medan?',
+          a: 'Yes! Departing at 08:00 AM gives you plenty of time for Gundaling, Fruit Market, Lumbini Park, and Sipiso-piso before returning in the evening.',
+        },
+        {
+          q: 'Which vehicle is best for a family trip to Berastagi?',
+          a: 'Hiace Premio Luxury (9 captain seats) offers maximum suspension comfort, while Hiace Commuter (14 seats) is great for larger families.',
+        },
+        {
+          q: 'Can we combine Berastagi and Lake Toba in one trip?',
+          a: 'Yes, most 3D2N trips start via Berastagi on Day 1, continue to Samosir/Parapat on Day 2, and return via the Sinaksak Toll on Day 3.',
+        },
+      ],
+      waPrefill: 'Hello Haice Medan, I want to book a Hiace charter from Medan to Berastagi.',
+    },
+    'charter-bus-medan': {
+      slug: 'charter-bus-medan',
+      eyebrow: 'CORPORATE & GROUP · 19 TO 45 SEATS',
+      title: 'Tour Bus SHD & Group Charter Medan',
+      subtitle: 'Executive Medium Bus (31 seats) and Big Bus SHD (45 seats) for corporate gatherings, school tours, and weddings in North Sumatra.',
+      metaTitle: 'Tour Bus SHD & Group Bus Rental in Medan | Haice Medan',
+      metaDesc: 'Rent Medium Bus (31 seats) or Big Bus SHD (45 seats) in Medan with reclining seats, karaoke audio, and official tax invoice. Save up to 15% on groups.',
+      facts: [
+        { label: 'Bus Capacity', value: '19, 31 & 45 seats' },
+        { label: 'Starting Rate', value: 'From Rp 1,600,000/day' },
+        { label: 'Corporate Promo', value: 'CORP15 (Up to 15% OFF)' },
+      ],
+      unitIds: [5, 4, 3],
+      highlights: [
+        'Air-suspension Super High Deck (SHD) coaches with dual LED TVs & wireless karaoke.',
+        'Official company invoicing (Faktur / Invoice) for corporate & government outings.',
+        'Multi-unit convoy coordination available for 50–300+ participants.',
+      ],
+      faqs: [
+        {
+          q: 'Can Big Bus SHD enter Berastagi and Parapat routes?',
+          a: 'Yes, Big Bus SHD (45 seats) can access main highways to Berastagi and Parapat. For smaller Samosir village roads, we recommend Medium Bus or Hiace.',
+        },
+        {
+          q: 'Do you provide official corporate invoices for company outings?',
+          a: 'Yes, we issue formal company quotations and invoices for corporate gatherings, campus tours, and government delegations.',
+        },
+        {
+          q: 'How do I get the CORP15 15% group discount?',
+          a: 'Use code CORP15 when booking 2+ Hiace units or Big Bus SHD charters via our booking panel or WhatsApp.',
+        },
+      ],
+      waPrefill: 'Hello Haice Medan, I want to inquire about Big Bus / Group Charter in Medan (Promo CORP15).',
+    },
+  },
+  id: {
+    'kualanamu-airport-transfer': {
+      slug: 'kualanamu-airport-transfer',
+      eyebrow: 'JEMPUT BANDARA KNO · 24 JAM',
+      title: 'Sewa Hiace Bandara Kualanamu (KNO)',
+      subtitle: 'Antar-jemput privat dari Bandara Kualanamu langsung ke Hotel Kota Medan, Berastagi, atau Parapat tanpa biaya tunggu delay.',
+      metaTitle: 'Sewa Hiace Bandara Kualanamu (KNO) 24 Jam | Haice Medan',
+      metaDesc: 'Layanan antar-jemput privat Hiace & Alphard dari Bandara Kualanamu (KNO) ke Medan mulai Rp 750.000. Pantau jadwal pesawat 24 jam bebas biaya delay.',
+      facts: [
+        { label: 'Waktu Tempuh ke Medan', value: '45 – 60 menit (Tol)' },
+        { label: 'Tarif Promo Flat', value: 'Rp 750.000 / jalan' },
+        { label: 'Jaminan Delay Pesawat', value: 'Gratis pantau 24 jam' },
+      ],
+      unitIds: [0, 1, 6],
+      highlights: [
+        'Sopir menjemput langsung di pintu kedatangan Kualanamu dengan papan nama.',
+        'Pantau nomor penerbangan real-time — gratis biaya tunggu jika pesawat delay.',
+        'Akses tol langsung ke hotel pusat Kota Medan atau lanjut ke Berastagi & Danau Toba.',
+      ],
+      faqs: [
+        {
+          q: 'Bagaimana jika pesawat saya mendarat tengah malam atau delay di KNO?',
+          a: 'Tim kami memantau jadwal penerbangan Anda 24 jam. Sopir tetap menunggu di kedatangan KNO tanpa biaya tambahan.',
+        },
+        {
+          q: 'Apakah tarif flat Rp 750.000 sudah termasuk biaya tol ke Kota Medan?',
+          a: 'Ya. Dengan kode promo KNO750, transfer sekali jalan Bandara KNO – Kota Medan sudah termasuk biaya tol bandara.',
+        },
+        {
+          q: 'Bisakah langsung dari Bandara Kualanamu menuju Danau Toba atau Berastagi?',
+          a: 'Bisa. Anda bisa langsung dijemput di KNO menuju Berastagi (±3 jam) atau Parapat / Danau Toba (±3,5–4 jam via Tol Sinaksak).',
+        },
+      ],
+      waPrefill: 'Halo Haice Medan, saya ingin pesan antar-jemput Bandara Kualanamu (KNO).',
+    },
+    'medan-to-lake-toba-hiace': {
+      slug: 'medan-to-lake-toba-hiace',
+      eyebrow: 'DANAU TOBA & SAMOSIR · TOL SINAKSAK',
+      title: 'Sewa Hiace Medan ke Danau Toba',
+      subtitle: 'Paket charter Hiace & Elf Long 3H2M atau harian dari Medan / KNO menuju Parapat, Tigaras, Simarjarunjung, dan Pulau Samosir.',
+      metaTitle: 'Sewa Hiace Medan ke Danau Toba & Samosir | Haice Medan',
+      metaDesc: 'Charter Hiace Premio Luxury & Commuter dari Medan ke Danau Toba & Samosir via Tol Sinaksak. Hemat 10% paket 3H2M lengkap dengan sopir berpengalaman.',
+      facts: [
+        { label: 'Waktu Tempuh (Via Tol)', value: '3,5 – 4 jam ke Parapat' },
+        { label: 'Tarif Harian Mulai', value: 'Rp 1.350.000 / hari' },
+        { label: 'Kupon Paket 3H2M', value: 'TOBA10 (Diskon 10%)' },
+      ],
+      unitIds: [0, 1, 3],
+      highlights: [
+        'Perjalanan jauh lebih cepat melalui jalur Tol Kuala Tanjung – Tebing Tinggi – Sinaksak.',
+        'Rute fleksibel ke Bukit Indah Simarjarunjung, Menara Pandang Tele, Air Terjun Sipiso-piso, dan Samosir.',
+        'Armada bertenaga kuat & sopir hafal rute tanjakan pegunungan serta penyeberangan ferry Samosir.',
+      ],
+      faqs: [
+        {
+          q: 'Berapa lama perjalanan dari Medan atau Bandara KNO ke Danau Toba?',
+          a: 'Lewat Tol Sinaksak, perjalanan ke Parapat hanya memakan waktu sekitar 3,5 hingga 4 jam, jauh lebih cepat dibanding jalur lama.',
+        },
+        {
+          q: 'Apakah Hiace bisa menyeberang ke Pulau Samosir?',
+          a: 'Bisa. Unit kami siap menyeberang lewat Ferry Ajibata–Ambarita maupun melintasi jembatan/jalur darat via Tele–Pangururan.',
+        },
+        {
+          q: 'Bagaimana cara memakai diskon 10% kupon TOBA10?',
+          a: 'Pilih durasi minimal 3 hari untuk rute Danau Toba lalu masukkan kode TOBA10 di panel booking atau kirim via WhatsApp.',
+        },
+      ],
+      waPrefill: 'Halo Haice Medan, saya ingin sewa Hiace rute Medan – Danau Toba (Promo TOBA10).',
+    },
+    'medan-to-berastagi-hiace': {
+      slug: 'medan-to-berastagi-hiace',
+      eyebrow: 'DATARAN TINGGI KARO · PP / MENGINAP',
+      title: 'Sewa Hiace Medan ke Berastagi',
+      subtitle: 'Charter nyaman dari Medan menuju Bukit Gundaling, Pasar Buah Berastagi, Air Terjun Sipiso-piso, dan Taman Simalem Resort.',
+      metaTitle: 'Sewa Hiace & Elf Medan ke Berastagi Nyaman | Haice Medan',
+      metaDesc: 'Sewa Toyota Hiace & Isuzu Elf Medan ke Berastagi dengan sopir berpengalaman rute pegunungan, AC dingin, dan tarif transparan mulai Rp 1.350.000/hari.',
+      facts: [
+        { label: 'Waktu Tempuh', value: '2,5 – 3 jam' },
+        { label: 'Tarif Harian Mulai', value: 'Rp 1.350.000 / hari' },
+        { label: 'Pilihan Kapasitas', value: '9 s/d 19 kursi' },
+      ],
+      unitIds: [1, 0, 3],
+      highlights: [
+        'Cocok untuk wisata keluarga 1 hari (PP) maupun rute gabungan Berastagi – Danau Toba.',
+        'Sopir tenang dan menguasai tikungan serta tanjakan jalur Sibolangit – Tanah Karo.',
+        'Bagasi luas untuk membawa belanjaan buah, oleh-oleh, dan koper rombongan.',
+      ],
+      faqs: [
+        {
+          q: 'Apakah wisata ke Berastagi cukup 1 hari pulang-pergi dari Medan?',
+          a: 'Sangat cukup. Berangkat pukul 08.00 pagi, Anda bisa mengunjungi Gundaling, Pagoda Lumbini, Pasar Buah, hingga Sipiso-piso dan kembali malam hari.',
+        },
+        {
+          q: 'Unit apa yang paling nyaman untuk liburan keluarga ke Berastagi?',
+          a: 'Hiace Premio Luxury (9 captain seat) untuk kenyamanan suspensi maksimal, atau Hiace Commuter (14 seat) untuk rombongan lebih besar.',
+        },
+        {
+          q: 'Bisa lanjut dari Berastagi langsung menuju Danau Toba?',
+          a: 'Bisa sekali. Rute favorit 3H2M biasanya lewat Berastagi di hari pertama, lalu turun ke Samosir/Parapat, dan pulang via Tol Sinaksak.',
+        },
+      ],
+      waPrefill: 'Halo Haice Medan, saya ingin sewa Hiace rute Medan ke Berastagi.',
+    },
+    'charter-bus-medan': {
+      slug: 'charter-bus-medan',
+      eyebrow: 'GATHERING KANTOR & GRUP · 19–45 KURSI',
+      title: 'Sewa Bus Pariwisata SHD & Grup Medan',
+      subtitle: 'Medium Bus (31 seat) dan Big Bus SHD (45 seat) untuk outing perusahaan, study tour, dan rombongan acara di Sumatra Utara.',
+      metaTitle: 'Sewa Bus Pariwisata SHD & Medium Bus Medan | Haice Medan',
+      metaDesc: 'Sewa Medium Bus 31 seat & Big Bus SHD 45 seat di Medan dengan air suspension, karaoke audio, dan invoice resmi perusahaan. Diskon grup hingga 15%.',
+      facts: [
+        { label: 'Pilihan Kapasitas', value: '19, 31 & 45 kursi' },
+        { label: 'Tarif Harian Mulai', value: 'Rp 1.600.000 / hari' },
+        { label: 'Kupon Korporat', value: 'CORP15 (Diskon s/d 15%)' },
+      ],
+      unitIds: [5, 4, 3],
+      highlights: [
+        'Big Bus Super High Deck (SHD) dengan suspensi udara, TV LED ganda, dan karaoke audio.',
+        'Mendukung penawaran resmi & invoice perusahaan untuk instansi, kampus, dan korporasi.',
+        'Siap koordinasi konvoi multi-unit untuk rombongan 50 hingga 300+ peserta.',
+      ],
+      faqs: [
+        {
+          q: 'Apakah Big Bus SHD bisa masuk ke Berastagi dan Parapat?',
+          a: 'Bisa, jalur utama Medan–Berastagi dan Medan–Parapat dapat dilalui Big Bus SHD. Untuk jalan desa di Pulau Samosir disarankan Medium Bus atau Hiace.',
+        },
+        {
+          q: 'Apakah tersedia faktur/invoice resmi untuk acara perusahaan?',
+          a: 'Ya, kami menyediakan surat penawaran dan invoice resmi untuk kebutuhan gathering perusahaan, instansi, dan study tour.',
+        },
+        {
+          q: 'Bagaimana cara mendapat diskon grup CORP15 hingga 15%?',
+          a: 'Gunakan kode CORP15 saat pemesanan 2+ unit Hiace atau sewa Big Bus SHD melalui panel booking maupun WhatsApp admin.',
+        },
+      ],
+      waPrefill: 'Halo Haice Medan, saya ingin tanya sewa Bus Pariwisata / Rombongan di Medan (Promo CORP15).',
+    },
+  },
+};
+
+export function getRouteLanding(slug: string, lang: Lang): RouteLandingData | null {
+  if (slug in DATA[lang]) {
+    return DATA[lang][slug as RouteSlug];
+  }
+  return null;
+}

@@ -27,7 +27,9 @@ for (const routePath of allRoutes) {
   const lang = isId ? 'id' : 'en';
   const blogMatch = routePath.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
   const fleetMatch = routePath.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
-  const pageMatch = routePath.match(/^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy)\/?$/);
+  const pageMatch = routePath.match(
+    /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
+  );
 
   const {
     html: appHtml,
