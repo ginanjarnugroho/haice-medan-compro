@@ -4,13 +4,14 @@ Options -MultiViews
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteBase /
   # Force non-www and HTTPS (301 permanent redirect for Google SEO Check #2, #9, #26)
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
 
   # Serve extensionless URLs (/routes, /id, /id/routes, /blog/slug) directly from .html with HTTP 200
-  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
