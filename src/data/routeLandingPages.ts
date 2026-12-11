@@ -40,10 +40,10 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       metaDesc: 'Private Medan car rental with driver for Indonesia, Asia (Malaysia/Singapore), and European travelers. Clean MPV, Alphard & Hiace for Lake Toba tours.',
       facts: [
         { label: 'Driver Languages', value: 'English · Malay · ID' },
-        { label: 'Starting Daily Rate', value: 'From Rp 1,350,000/day' },
+        { label: 'Starting Daily Rate', value: 'From Rp 950,000/day' },
         { label: 'Coverage Area', value: 'Medan · Toba · Sumut' },
       ],
-      unitIds: [6, 7, 0],
+      unitIds: [8, 9, 6],
       highlights: [
         'Tailored for international visitors from Malaysia, Singapore, Europe, and domestic Indonesian families.',
         'All-Inclusive Fuel & Toll packages available so you never worry about local cash tolls or fuel stops.',
@@ -212,10 +212,10 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       metaDesc: 'Rental mobil Medan terpercaya dengan sopir resmi untuk wisata, bisnis & tamu Asia/Eropa. Tersedia Alphard, Mercy, dan Hiace ke Danau Toba & Kualanamu.',
       facts: [
         { label: 'Bahasa Pengemudi', value: 'Indonesia · Melayu · EN' },
-        { label: 'Tarif Harian Mulai', value: 'Rp 1.350.000 / hari' },
+        { label: 'Tarif Harian Mulai', value: 'Rp 950.000 / hari' },
         { label: 'Area Layanan', value: 'Medan · KNO · Danau Toba' },
       ],
-      unitIds: [6, 7, 0],
+      unitIds: [8, 9, 6],
       highlights: [
         'Melayani wisatawan domestik Indonesia, tamu Malaysia/Singapura, hingga turis Eropa dengan sopir komunikatif.',
         'Tersedia pilihan paket Unit + Sopir maupun All-In BBM & Tol tanpa biaya tersembunyi.',

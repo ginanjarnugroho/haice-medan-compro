@@ -429,6 +429,40 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/toyota-innova-zenix-hybrid</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/toyota-innova-zenix-hybrid" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/toyota-innova-zenix-hybrid" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/toyota-fortuner-gr-sport</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/fleet/toyota-fortuner-gr-sport" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/fleet/toyota-fortuner-gr-sport" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Pillar Rental Mobil Medan Blogs (2026-12-11) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/medan-car-rental-guide-malaysia-singapore-europe-2026</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/medan-car-rental-guide-malaysia-singapore-europe-2026" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/harga-rental-mobil-medan-2026-innova-hiace-alphard" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/harga-rental-mobil-medan-2026-innova-hiace-alphard</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/medan-car-rental-guide-malaysia-singapore-europe-2026" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/harga-rental-mobil-medan-2026-innova-hiace-alphard" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
 
   <!-- Auto-generated Daily Blog (2026-12-09) -->
   <url>

@@ -150,5 +150,43 @@
     "img": "/assets/card-luxury-sedan.webp",
     "descEn": "Flagship Mercedes-Benz S-Class sedan with private chauffeur protocol for VIP executives and state guests.",
     "descId": "Sedan flagship Mercedes-Benz S-Class dengan layanan chauffeur pribadi untuk tamu kehormatan dan acara kenegaraan."
+  },
+  {
+    "id": 8,
+    "slug": "toyota-innova-zenix-hybrid",
+    "group": "Mobil Premium",
+    "category": "MPV Executive",
+    "name": "Toyota Innova Zenix Hybrid",
+    "seatsEn": "6 Captain Seats",
+    "seatsId": "6 Kursi Captain Seat",
+    "maxPax": 6,
+    "areaEn": "MPV Executive · Medan & Toba",
+    "areaId": "MPV Eksekutif · Medan & Toba",
+    "price": "Rp 950.000",
+    "priceNum": 950000,
+    "cabinEn": "Hybrid Cabin + Captain Seat",
+    "cabinId": "Kabin Hybrid + Captain Seat",
+    "img": "/assets/card-innova-zenix.webp",
+    "descEn": "Quiet Toyota Innova Zenix Hybrid MPV with captain seats, panoramic sunroof, and licensed Medan driver for families & business trips.",
+    "descId": "Sewa mobil Toyota Innova Zenix Hybrid di Medan dengan captain seat senyap, panoramic sunroof, dan sopir resmi untuk keluarga & dinas."
+  },
+  {
+    "id": 9,
+    "slug": "toyota-fortuner-gr-sport",
+    "group": "Mobil Premium",
+    "category": "SUV VIP",
+    "name": "Toyota Fortuner GR Sport",
+    "seatsEn": "6 Passengers",
+    "seatsId": "6 Penumpang",
+    "maxPax": 6,
+    "areaEn": "SUV VIP · Highlands & Business",
+    "areaId": "SUV VIP · Dinas & Pegunungan",
+    "price": "Rp 1.250.000",
+    "priceNum": 1250000,
+    "cabinEn": "Diesel 2.8L + Leather Trim",
+    "cabinId": "Diesel 2.8L + Jok Kulit",
+    "img": "/assets/card-fortuner.webp",
+    "descEn": "Powerful Toyota Fortuner GR Sport 2.8L SUV with private chauffeur for Medan CBD executive visits, Berastagi & Lake Toba.",
+    "descId": "Sewa Toyota Fortuner GR Sport 2.8L di Medan bersama sopir profesional untuk kunjungan dinas, proyek, Berastagi, dan Danau Toba."
   }
 ]
