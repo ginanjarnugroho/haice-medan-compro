@@ -28,7 +28,7 @@ for (const routePath of allRoutes) {
   const blogMatch = routePath.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
   const fleetMatch = routePath.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
   const pageMatch = routePath.match(
-    /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
+    /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|medan-car-rental|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
   );
 
   const {

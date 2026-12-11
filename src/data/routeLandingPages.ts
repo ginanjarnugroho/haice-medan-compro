@@ -1,6 +1,7 @@
 import type { Lang } from './i18n';
 
 export type RouteSlug =
+  | 'medan-car-rental'
   | 'kualanamu-airport-transfer'
   | 'medan-to-lake-toba-hiace'
   | 'medan-to-berastagi-hiace'
@@ -11,6 +12,7 @@ export const ROUTE_SLUGS: RouteSlug[] = [
   'medan-to-lake-toba-hiace',
   'medan-to-berastagi-hiace',
   'charter-bus-medan',
+  'medan-car-rental',
 ];
 
 export interface RouteLandingData {
@@ -29,6 +31,40 @@ export interface RouteLandingData {
 
 const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
   en: {
+    'medan-car-rental': {
+      slug: 'medan-car-rental',
+      eyebrow: 'INDONESIA · ASIA · EUROPE TRAVELERS',
+      title: 'Medan Car Rental with Private Chauffeur',
+      subtitle: 'Private MPVs, Toyota Alphard VIP, Mercedes-Benz, and Hiace vans with English- & Malay-speaking drivers for Medan, Kualanamu, and Lake Toba.',
+      metaTitle: 'Medan Car Rental with English Driver 24/7 | Haice Medan',
+      metaDesc: 'Private Medan car rental with driver for Indonesia, Asia (Malaysia/Singapore), and European travelers. Clean MPV, Alphard & Hiace for Lake Toba tours.',
+      facts: [
+        { label: 'Driver Languages', value: 'English · Malay · ID' },
+        { label: 'Starting Daily Rate', value: 'From Rp 1,350,000/day' },
+        { label: 'Coverage Area', value: 'Medan · Toba · Sumut' },
+      ],
+      unitIds: [6, 7, 0],
+      highlights: [
+        'Tailored for international visitors from Malaysia, Singapore, Europe, and domestic Indonesian families.',
+        'All-Inclusive Fuel & Toll packages available so you never worry about local cash tolls or fuel stops.',
+        '24/7 Kualanamu (KNO) airport meet-and-greet with transparent flat pricing and corporate invoices.',
+      ],
+      faqs: [
+        {
+          q: 'Do your Medan car rental drivers speak English or Malay?',
+          a: 'Yes. We assign English-speaking drivers for European/international guests and Malay/Indonesian-fluent chauffeurs for Malaysian & Singaporean travelers.',
+        },
+        {
+          q: 'Can I book a private car for Medan CBD business meetings and Lake Toba?',
+          a: 'Yes. Choose Toyota Alphard VIP, Mercedes-Benz S-Class, or Hiace Premio Luxury for executive city meetings or multi-day Sumatra tours.',
+        },
+        {
+          q: 'Is self-drive (lepas kunci) available in Medan?',
+          a: 'All vehicles include a licensed company chauffeur for maximum safety on North Sumatra highways and mountain passes.',
+        },
+      ],
+      waPrefill: 'Hello Haice Medan, I would like to book a Medan Car Rental with private driver.',
+    },
     'kualanamu-airport-transfer': {
       slug: 'kualanamu-airport-transfer',
       eyebrow: 'KNO AIRPORT PICKUP · 24/7',
@@ -167,6 +203,40 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
     },
   },
   id: {
+    'medan-car-rental': {
+      slug: 'medan-car-rental',
+      eyebrow: 'RENTAL MOBIL MEDAN · TAMU LOKAL & MANCANEGARA',
+      title: 'Rental Mobil Medan Dengan Sopir Resmi',
+      subtitle: 'Sewa mobil Medan lengkap mulai Toyota Alphard, Mercedes-Benz, hingga Hiace Premio untuk tamu Indonesia, Malaysia/Singapura, dan Eropa.',
+      metaTitle: 'Rental Mobil Medan Dengan Sopir 24 Jam | Haice Medan',
+      metaDesc: 'Rental mobil Medan terpercaya dengan sopir resmi untuk wisata, bisnis & tamu Asia/Eropa. Tersedia Alphard, Mercy, dan Hiace ke Danau Toba & Kualanamu.',
+      facts: [
+        { label: 'Bahasa Pengemudi', value: 'Indonesia · Melayu · EN' },
+        { label: 'Tarif Harian Mulai', value: 'Rp 1.350.000 / hari' },
+        { label: 'Area Layanan', value: 'Medan · KNO · Danau Toba' },
+      ],
+      unitIds: [6, 7, 0],
+      highlights: [
+        'Melayani wisatawan domestik Indonesia, tamu Malaysia/Singapura, hingga turis Eropa dengan sopir komunikatif.',
+        'Tersedia pilihan paket Unit + Sopir maupun All-In BBM & Tol tanpa biaya tersembunyi.',
+        'Siaga 24 jam penjemputan Bandara Kualanamu (KNO), hotel pusat Kota Medan, dan kunjungan dinas.',
+      ],
+      faqs: [
+        {
+          q: 'Apakah rental mobil Medan di Haice Medan tersedia untuk tamu asing Asia & Eropa?',
+          a: 'Ya, kami menyediakan sopir berpengalaman yang fasih berbahasa Indonesia, Melayu, dan Inggris untuk tamu Malaysia, Singapura, maupun Eropa.',
+        },
+        {
+          q: 'Mobil apa saja yang tersedia selain Toyota Hiace?',
+          a: 'Tersedia Toyota Alphard Transformer, Mercedes-Benz S-Class, Isuzu Elf Long, hingga Medium & Big Bus SHD untuk rombongan.',
+        },
+        {
+          q: 'Apakah bisa sewa mobil Medan lepas kunci?',
+          a: 'Seluruh unit kami disewakan bersama sopir resmi perusahaan demi keamanan dan kenyamanan perjalanan di rute Sumatra Utara.',
+        },
+      ],
+      waPrefill: 'Halo Haice Medan, saya ingin pesan Rental Mobil Medan dengan sopir.',
+    },
     'kualanamu-airport-transfer': {
       slug: 'kualanamu-airport-transfer',
       eyebrow: 'JEMPUT BANDARA KNO · 24 JAM',

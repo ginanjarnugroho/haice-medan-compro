@@ -2,9 +2,9 @@ export type Lang = 'id' | 'en';
 
 export const COPY = {
   id: {
-    metaTitle: 'Haice Medan — Sewa Hiace, Mini Bus & Bus Pariwisata',
+    metaTitle: 'Rental Mobil Medan & Sewa Hiace Premio Resmi | Haice Medan',
     metaDesc:
-      'Sewa Hiace Premio, Commuter, Isuzu Elf, Big Bus SHD & Alphard di Medan dan Danau Toba. Harga transparan, kabin terawat, dan sopir resmi 24 jam.',
+      'Rental mobil Medan terpercaya dengan sopir: Toyota Hiace Premio, Alphard, Elf Long & Bus SHD untuk Kualanamu, Berastagi & Danau Toba. Layanan 24 jam.',
     nav: {
       home: 'Beranda',
       charter: 'Charter',
@@ -112,9 +112,9 @@ export const COPY = {
     waFloat: 'Chat WhatsApp',
   },
   en: {
-    metaTitle: 'Haice Medan — Rent Hiace, Mini Bus, Tour Bus & Alphard',
+    metaTitle: 'Medan Car Rental & Hiace Charter with Driver | Haice Medan',
     metaDesc:
-      'Rent Toyota Hiace Premio, Commuter, Isuzu Elf, Big Bus SHD & Alphard in Medan & Lake Toba with transparent rates, clean cabins, and 24/7 drivers.',
+      'Medan car rental with English-speaking driver: Toyota Hiace Premio, Alphard VIP, SUV & tour bus for Kualanamu, Berastagi & Lake Toba. 24/7 dispatch.',
     nav: {
       home: 'Home',
       charter: 'Charter',

@@ -121,6 +121,22 @@
 
   <!-- High-Intent Route Landing Pages (EN & ID) -->
   <url>
+    <loc>https://hiacemedan.com/medan-car-rental</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/medan-car-rental" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/medan-car-rental" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/medan-car-rental</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/medan-car-rental" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/medan-car-rental" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://hiacemedan.com/kualanamu-airport-transfer</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/kualanamu-airport-transfer" />
     <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/kualanamu-airport-transfer" />

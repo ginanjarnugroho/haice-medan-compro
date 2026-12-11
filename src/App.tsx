@@ -300,7 +300,7 @@ export default function App({
       const blogMatch = p.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
       const fleetMatch = p.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
       const pageMatch = p.match(
-        /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
+        /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|medan-car-rental|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
       );
       const nextPage: ActivePage = pageMatch ? (pageMatch[1] as ActivePage) : 'home';
       setLang(nextLang);
