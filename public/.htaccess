@@ -1,6 +1,7 @@
 # Haice Medan — cPanel Canonical Redirects, Performance & Caching Rules
 ErrorDocument 404 /404.html
 Options -MultiViews
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -11,7 +12,8 @@ Options -MultiViews
   RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
 
   # Serve extensionless URLs (/routes, /id, /id/routes, /blog/slug) directly from .html with HTTP 200
-  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.(html|xml|txt|json|js|css|png|jpg|jpeg|webp|svg|ico|woff2|map)$ [NC]
   RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
