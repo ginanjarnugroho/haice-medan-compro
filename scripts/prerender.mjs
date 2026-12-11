@@ -60,10 +60,11 @@ for (const routePath of allRoutes) {
     .replace('<!--app-jsonld-->', jsonLd || '')
     .replace('<!--app-html-->', appHtml);
 
+  const cleanRoute = routePath.replace(/^\/+|\/+$/g, '');
   const outFile =
     routePath === '/'
       ? path.join(staticDir, 'index.html')
-      : path.join(staticDir, routePath.replace(/^\/+/, ''), 'index.html');
+      : path.join(staticDir, `${cleanRoute}.html`);
 
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, rendered, 'utf-8');
