@@ -464,6 +464,7 @@ export function render({
         name: 'Haice Medan',
         description: meta.desc,
         url: canonical,
+        image: 'https://hiacemedan.com/assets/hero-hiace.webp',
         telephone: '+62-822-7750-8804',
         email: 'reservasi@hiacemedan.com',
         priceRange: 'Rp 1.350.000 - Rp 4.500.000',

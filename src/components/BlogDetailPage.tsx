@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, CheckCircle2, Clock, HelpCircle, Sparkles, Tag, UserCheck } from 'lucide-react';
-import type { BlogPost } from '../data/blogs';
+import { getBlogs, type BlogPost } from '../data/blogs';
 import type { Lang } from '../data/i18n';
 import Footer from './Footer';
 
@@ -23,6 +23,10 @@ export default function BlogDetailPage({
   onToggleLanguage,
 }: BlogDetailPageProps) {
   const isEn = lang === 'en';
+  const currentIdx = allPosts.findIndex((p) => p.slug === post.slug);
+  const altPosts = getBlogs(isEn ? 'id' : 'en');
+  const altSlug = currentIdx >= 0 && altPosts[currentIdx] ? altPosts[currentIdx].slug : post.slug;
+  const altHref = isEn ? `/id/blog/${altSlug}` : `/blog/${altSlug}`;
   const relatedPosts = post.relatedSlugs
     .map((slug) => allPosts.find((p) => p.slug === slug))
     .filter((p): p is BlogPost => Boolean(p));
@@ -43,7 +47,7 @@ export default function BlogDetailPage({
 
           <div className="flex items-center gap-3">
             <a
-              href={isEn ? `/id/blog/${post.slug}` : `/blog/${post.slug}`}
+              href={altHref}
               onClick={(e) => {
                 e.preventDefault();
                 onToggleLanguage(isEn ? 'id' : 'en');

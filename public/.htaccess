@@ -1,5 +1,6 @@
 # Haice Medan — cPanel Canonical Redirects, Performance & Caching Rules
 ErrorDocument 404 /404.html
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -7,6 +8,11 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
+
+  # Serve <dir>/index.html internally with HTTP 200 (prevents 301 trailing-slash redirects on Semrush/Google)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>
