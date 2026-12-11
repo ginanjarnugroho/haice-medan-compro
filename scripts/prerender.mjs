@@ -93,14 +93,14 @@ const notFoundHtml = `<!doctype html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>404 — Page Not Found | Haice Medan</title>
+  <title>404 — Page Not Found | Hiace Medan</title>
 </head>
 <body style="font-family:system-ui,-apple-system,sans-serif;background:#faf9f6;color:#1d1a1c;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;text-align:center;">
   <main style="max-width:460px;">
     <p style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#8C431C;font-weight:700;">404 Error</p>
     <h1 style="font-size:32px;margin:8px 0 12px;">Page Not Found</h1>
     <p style="color:#5c5156;line-height:1.6;margin-bottom:24px;">The page you are looking for has moved or does not exist.</p>
-    <a href="/" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#1d1a1c;color:#fff;text-decoration:none;font-weight:600;font-size:14px;">Back to Haice Medan</a>
+    <a href="/" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#1d1a1c;color:#fff;text-decoration:none;font-weight:600;font-size:14px;">Back to Hiace Medan</a>
   </main>
 </body>
 </html>

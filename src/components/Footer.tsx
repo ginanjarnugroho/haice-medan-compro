@@ -53,7 +53,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
             <div className="col-span-2 space-y-5 sm:space-y-7">
               <div className="flex items-center gap-3">
                 <BrandLogo size={34} />
-                <span className="text-[24px] sm:text-[26px] font-bold tracking-tight text-[#1d1a1c]">haice medan</span>
+                <span className="text-[24px] sm:text-[26px] font-bold tracking-tight text-[#1d1a1c]">hiace medan</span>
               </div>
 
               <p className="text-[#5c5156] leading-relaxed text-[14.5px] sm:text-[15.5px] font-normal max-w-[330px]">
@@ -65,7 +65,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
                   href="https://www.instagram.com/haicemedan"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram Haice Medan"
+                  aria-label="Instagram Hiace Medan"
                   className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
                 >
                   <Instagram className="w-4 h-4 text-[#1d1a1c]" />
@@ -74,7 +74,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
                   href="https://wa.me/6282277508804"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp Haice Medan"
+                  aria-label="WhatsApp Hiace Medan"
                   className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4 text-[#1d1a1c]" />
@@ -196,7 +196,7 @@ function GlassText() {
           className="text-[min(24vw,320px)] font-bold tracking-normal leading-none select-none text-[#fffaf6] px-4"
           style={{ filter: 'url(#glass-effect)' }}
         >
-          haice
+          hiace
         </motion.h2>
       </motion.div>
     </div>

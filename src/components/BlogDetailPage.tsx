@@ -42,7 +42,7 @@ export default function BlogDetailPage({
             className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[#1A1A1A] transition hover:border-black/25 hover:bg-black/5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{isEn ? 'Back to Haice Medan' : 'Kembali ke Haice Medan'}</span>
+            <span>{isEn ? 'Back to Hiace Medan' : 'Kembali ke Hiace Medan'}</span>
           </button>
 
           <div className="flex items-center gap-3">

@@ -36,7 +36,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       eyebrow: 'INDONESIA · ASIA · EUROPE TRAVELERS',
       title: 'Medan Car Rental with Private Chauffeur',
       subtitle: 'Private MPVs, Toyota Alphard VIP, Mercedes-Benz, and Hiace vans with English- & Malay-speaking drivers for Medan, Kualanamu, and Lake Toba.',
-      metaTitle: 'Medan Car Rental with English Driver 24/7 | Haice Medan',
+      metaTitle: 'Medan Car Rental with English Driver 24/7 | Hiace Medan',
       metaDesc: 'Private Medan car rental with driver for Indonesia, Asia (Malaysia/Singapore), and European travelers. Clean MPV, Alphard & Hiace for Lake Toba tours.',
       facts: [
         { label: 'Driver Languages', value: 'English · Malay · ID' },
@@ -63,14 +63,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'All vehicles include a licensed company chauffeur for maximum safety on North Sumatra highways and mountain passes.',
         },
       ],
-      waPrefill: 'Hello Haice Medan, I would like to book a Medan Car Rental with private driver.',
+      waPrefill: 'Hello Hiace Medan, I would like to book a Medan Car Rental with private driver.',
     },
     'kualanamu-airport-transfer': {
       slug: 'kualanamu-airport-transfer',
       eyebrow: 'KNO AIRPORT PICKUP · 24/7',
       title: 'Kualanamu Airport (KNO) Hiace Transfer',
       subtitle: 'Private door-to-door pickup from Kualanamu Airport to Medan CBD hotels, Berastagi, or Parapat with flight-delay standby.',
-      metaTitle: 'Kualanamu Airport (KNO) Hiace Transfer 24/7 | Haice Medan',
+      metaTitle: 'Kualanamu Airport (KNO) Hiace Transfer 24/7 | Hiace Medan',
       metaDesc: 'Book private Hiace or Alphard transfer from Kualanamu Airport (KNO) to Medan CBD from Rp 750,000. 24/7 flight tracking with zero delay fees.',
       facts: [
         { label: 'Travel Time to Medan', value: '45 – 60 min (Toll)' },
@@ -97,14 +97,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Yes, we provide direct KNO pickups heading straight to Berastagi (3 hrs) or Parapat / Lake Toba (3.5–4 hrs via Sinaksak Toll).',
         },
       ],
-      waPrefill: 'Hello Haice Medan, I want to book a Kualanamu Airport (KNO) private transfer.',
+      waPrefill: 'Hello Hiace Medan, I want to book a Kualanamu Airport (KNO) private transfer.',
     },
     'medan-to-lake-toba-hiace': {
       slug: 'medan-to-lake-toba-hiace',
       eyebrow: 'LAKE TOBA & SAMOSIR · SINAKSAK TOLL',
       title: 'Medan to Lake Toba Hiace Charter',
       subtitle: 'Comfortable 3D2N or multi-day Hiace & Elf charter from Medan or KNO to Parapat, Tigaras, Simarjarunjung, and Samosir Island.',
-      metaTitle: 'Medan to Lake Toba Hiace Charter & Tour 3D2N | Haice Medan',
+      metaTitle: 'Medan to Lake Toba Hiace Charter & Tour 3D2N | Hiace Medan',
       metaDesc: 'Charter Toyota Hiace Premio Luxury or Commuter from Medan to Lake Toba & Samosir via Sinaksak Toll. Save 10% on 3D2N trips with local driver.',
       facts: [
         { label: 'Travel Time (Toll)', value: '3.5 – 4 hrs to Parapat' },
@@ -131,14 +131,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Select any 3+ day Lake Toba itinerary and apply code TOBA10 in our booking panel or WhatsApp to get 10% off.',
         },
       ],
-      waPrefill: 'Hello Haice Medan, I want to book a Hiace charter from Medan to Lake Toba (Promo TOBA10).',
+      waPrefill: 'Hello Hiace Medan, I want to book a Hiace charter from Medan to Lake Toba (Promo TOBA10).',
     },
     'medan-to-berastagi-hiace': {
       slug: 'medan-to-berastagi-hiace',
       eyebrow: 'KARO HIGHLANDS · DAY TRIP OR OVERNIGHT',
       title: 'Medan to Berastagi Hiace & Elf Rental',
       subtitle: 'Smooth highland charter from Medan to Gundaling Hill, Sipiso-piso Waterfall, Taman Simalem, and Mikie Holiday Resort.',
-      metaTitle: 'Medan to Berastagi Hiace & Mini Bus Charter | Haice Medan',
+      metaTitle: 'Medan to Berastagi Hiace & Mini Bus Charter | Hiace Medan',
       metaDesc: 'Private Toyota Hiace & Isuzu Elf charter from Medan to Berastagi highlands. Safe mountain drivers, cold AC, and clear daily rates from Rp 1.35M.',
       facts: [
         { label: 'Travel Time', value: '2.5 – 3 hrs' },
@@ -165,14 +165,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Yes, most 3D2N trips start via Berastagi on Day 1, continue to Samosir/Parapat on Day 2, and return via the Sinaksak Toll on Day 3.',
         },
       ],
-      waPrefill: 'Hello Haice Medan, I want to book a Hiace charter from Medan to Berastagi.',
+      waPrefill: 'Hello Hiace Medan, I want to book a Hiace charter from Medan to Berastagi.',
     },
     'charter-bus-medan': {
       slug: 'charter-bus-medan',
       eyebrow: 'CORPORATE & GROUP · 19 TO 45 SEATS',
       title: 'Tour Bus SHD & Group Charter Medan',
       subtitle: 'Executive Medium Bus (31 seats) and Big Bus SHD (45 seats) for corporate gatherings, school tours, and weddings in North Sumatra.',
-      metaTitle: 'Tour Bus SHD & Group Bus Rental in Medan | Haice Medan',
+      metaTitle: 'Tour Bus SHD & Group Bus Rental in Medan | Hiace Medan',
       metaDesc: 'Rent Medium Bus (31 seats) or Big Bus SHD (45 seats) in Medan with reclining seats, karaoke audio, and official tax invoice. Save up to 15% on groups.',
       facts: [
         { label: 'Bus Capacity', value: '19, 31 & 45 seats' },
@@ -199,7 +199,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Use code CORP15 when booking 2+ Hiace units or Big Bus SHD charters via our booking panel or WhatsApp.',
         },
       ],
-      waPrefill: 'Hello Haice Medan, I want to inquire about Big Bus / Group Charter in Medan (Promo CORP15).',
+      waPrefill: 'Hello Hiace Medan, I want to inquire about Big Bus / Group Charter in Medan (Promo CORP15).',
     },
   },
   id: {
@@ -208,7 +208,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       eyebrow: 'RENTAL MOBIL MEDAN · TAMU LOKAL & MANCANEGARA',
       title: 'Rental Mobil Medan Dengan Sopir Resmi',
       subtitle: 'Sewa mobil Medan lengkap mulai Toyota Alphard, Mercedes-Benz, hingga Hiace Premio untuk tamu Indonesia, Malaysia/Singapura, dan Eropa.',
-      metaTitle: 'Rental Mobil Medan Dengan Sopir 24 Jam | Haice Medan',
+      metaTitle: 'Rental Mobil Medan Dengan Sopir 24 Jam | Hiace Medan',
       metaDesc: 'Rental mobil Medan terpercaya dengan sopir resmi untuk wisata, bisnis & tamu Asia/Eropa. Tersedia Alphard, Mercy, dan Hiace ke Danau Toba & Kualanamu.',
       facts: [
         { label: 'Bahasa Pengemudi', value: 'Indonesia · Melayu · EN' },
@@ -223,7 +223,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       ],
       faqs: [
         {
-          q: 'Apakah rental mobil Medan di Haice Medan tersedia untuk tamu asing Asia & Eropa?',
+          q: 'Apakah rental mobil Medan di Hiace Medan tersedia untuk tamu asing Asia & Eropa?',
           a: 'Ya, kami menyediakan sopir berpengalaman yang fasih berbahasa Indonesia, Melayu, dan Inggris untuk tamu Malaysia, Singapura, maupun Eropa.',
         },
         {
@@ -235,14 +235,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Seluruh unit kami disewakan bersama sopir resmi perusahaan demi keamanan dan kenyamanan perjalanan di rute Sumatra Utara.',
         },
       ],
-      waPrefill: 'Halo Haice Medan, saya ingin pesan Rental Mobil Medan dengan sopir.',
+      waPrefill: 'Halo Hiace Medan, saya ingin pesan Rental Mobil Medan dengan sopir.',
     },
     'kualanamu-airport-transfer': {
       slug: 'kualanamu-airport-transfer',
       eyebrow: 'JEMPUT BANDARA KNO · 24 JAM',
       title: 'Sewa Hiace Bandara Kualanamu (KNO)',
       subtitle: 'Antar-jemput privat dari Bandara Kualanamu langsung ke Hotel Kota Medan, Berastagi, atau Parapat tanpa biaya tunggu delay.',
-      metaTitle: 'Sewa Hiace Bandara Kualanamu (KNO) 24 Jam | Haice Medan',
+      metaTitle: 'Sewa Hiace Bandara Kualanamu (KNO) 24 Jam | Hiace Medan',
       metaDesc: 'Layanan antar-jemput privat Hiace & Alphard dari Bandara Kualanamu (KNO) ke Medan mulai Rp 750.000. Pantau jadwal pesawat 24 jam bebas biaya delay.',
       facts: [
         { label: 'Waktu Tempuh ke Medan', value: '45 – 60 menit (Tol)' },
@@ -269,14 +269,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Bisa. Anda bisa langsung dijemput di KNO menuju Berastagi (±3 jam) atau Parapat / Danau Toba (±3,5–4 jam via Tol Sinaksak).',
         },
       ],
-      waPrefill: 'Halo Haice Medan, saya ingin pesan antar-jemput Bandara Kualanamu (KNO).',
+      waPrefill: 'Halo Hiace Medan, saya ingin pesan antar-jemput Bandara Kualanamu (KNO).',
     },
     'medan-to-lake-toba-hiace': {
       slug: 'medan-to-lake-toba-hiace',
       eyebrow: 'DANAU TOBA & SAMOSIR · TOL SINAKSAK',
       title: 'Sewa Hiace Medan ke Danau Toba',
       subtitle: 'Paket charter Hiace & Elf Long 3H2M atau harian dari Medan / KNO menuju Parapat, Tigaras, Simarjarunjung, dan Pulau Samosir.',
-      metaTitle: 'Sewa Hiace Medan ke Danau Toba & Samosir | Haice Medan',
+      metaTitle: 'Sewa Hiace Medan ke Danau Toba & Samosir | Hiace Medan',
       metaDesc: 'Charter Hiace Premio Luxury & Commuter dari Medan ke Danau Toba & Samosir via Tol Sinaksak. Hemat 10% paket 3H2M lengkap dengan sopir berpengalaman.',
       facts: [
         { label: 'Waktu Tempuh (Via Tol)', value: '3,5 – 4 jam ke Parapat' },
@@ -303,14 +303,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Pilih durasi minimal 3 hari untuk rute Danau Toba lalu masukkan kode TOBA10 di panel booking atau kirim via WhatsApp.',
         },
       ],
-      waPrefill: 'Halo Haice Medan, saya ingin sewa Hiace rute Medan – Danau Toba (Promo TOBA10).',
+      waPrefill: 'Halo Hiace Medan, saya ingin sewa Hiace rute Medan – Danau Toba (Promo TOBA10).',
     },
     'medan-to-berastagi-hiace': {
       slug: 'medan-to-berastagi-hiace',
       eyebrow: 'DATARAN TINGGI KARO · PP / MENGINAP',
       title: 'Sewa Hiace Medan ke Berastagi',
       subtitle: 'Charter nyaman dari Medan menuju Bukit Gundaling, Pasar Buah Berastagi, Air Terjun Sipiso-piso, dan Taman Simalem Resort.',
-      metaTitle: 'Sewa Hiace & Elf Medan ke Berastagi Nyaman | Haice Medan',
+      metaTitle: 'Sewa Hiace & Elf Medan ke Berastagi Nyaman | Hiace Medan',
       metaDesc: 'Sewa Toyota Hiace & Isuzu Elf Medan ke Berastagi dengan sopir berpengalaman rute pegunungan, AC dingin, dan tarif transparan mulai Rp 1.350.000/hari.',
       facts: [
         { label: 'Waktu Tempuh', value: '2,5 – 3 jam' },
@@ -337,14 +337,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Bisa sekali. Rute favorit 3H2M biasanya lewat Berastagi di hari pertama, lalu turun ke Samosir/Parapat, dan pulang via Tol Sinaksak.',
         },
       ],
-      waPrefill: 'Halo Haice Medan, saya ingin sewa Hiace rute Medan ke Berastagi.',
+      waPrefill: 'Halo Hiace Medan, saya ingin sewa Hiace rute Medan ke Berastagi.',
     },
     'charter-bus-medan': {
       slug: 'charter-bus-medan',
       eyebrow: 'GATHERING KANTOR & GRUP · 19–45 KURSI',
       title: 'Sewa Bus Pariwisata SHD & Grup Medan',
       subtitle: 'Medium Bus (31 seat) dan Big Bus SHD (45 seat) untuk outing perusahaan, study tour, dan rombongan acara di Sumatra Utara.',
-      metaTitle: 'Sewa Bus Pariwisata SHD & Medium Bus Medan | Haice Medan',
+      metaTitle: 'Sewa Bus Pariwisata SHD & Medium Bus Medan | Hiace Medan',
       metaDesc: 'Sewa Medium Bus 31 seat & Big Bus SHD 45 seat di Medan dengan air suspension, karaoke audio, dan invoice resmi perusahaan. Diskon grup hingga 15%.',
       facts: [
         { label: 'Pilihan Kapasitas', value: '19, 31 & 45 kursi' },
@@ -371,7 +371,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
           a: 'Gunakan kode CORP15 saat pemesanan 2+ unit Hiace atau sewa Big Bus SHD melalui panel booking maupun WhatsApp admin.',
         },
       ],
-      waPrefill: 'Halo Haice Medan, saya ingin tanya sewa Bus Pariwisata / Rombongan di Medan (Promo CORP15).',
+      waPrefill: 'Halo Hiace Medan, saya ingin tanya sewa Bus Pariwisata / Rombongan di Medan (Promo CORP15).',
     },
   },
 };

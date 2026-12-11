@@ -73,67 +73,67 @@ export default function App({
     if (page === 'routes') {
       return l === 'en'
         ? {
-            title: 'Medan, Kualanamu & Lake Toba Routes Rates | Haice Medan',
+            title: 'Medan, Kualanamu & Lake Toba Routes Rates | Hiace Medan',
             desc: 'Transparent charter rates from Kualanamu Airport (KNO) to Medan CBD, Berastagi highlands, Parapat Lake Toba, and Samosir with travel time guide.',
           }
         : {
-            title: 'Rute & Tarif Wisata Medan, KNO, Danau Toba | Haice Medan',
+            title: 'Rute & Tarif Wisata Medan, KNO, Danau Toba | Hiace Medan',
             desc: 'Tarif sewa Hiace transparan dari Bandara Kualanamu (KNO) ke Kota Medan, Berastagi, Danau Toba Parapat, hingga Samosir dengan estimasi waktu.',
           };
     }
     if (page === 'blog') {
       return l === 'en'
         ? {
-            title: 'Medan & Lake Toba Travel Guides & Blog | Haice Medan',
-            desc: 'Local travel itineraries, Lake Toba 3D2N road trip guides, Berastagi highlands tips, and corporate transport insights by Haice Medan dispatch.',
+            title: 'Medan & Lake Toba Travel Guides & Blog | Hiace Medan',
+            desc: 'Local travel itineraries, Lake Toba 3D2N road trip guides, Berastagi highlands tips, and corporate transport insights by Hiace Medan dispatch.',
           }
         : {
-            title: 'Blog & Panduan Wisata Medan Danau Toba | Haice Medan',
-            desc: 'Panduan itinerary Danau Toba 3H2M, tips wisata Berastagi, transfer Bandara Kualanamu 24 jam, dan cerita perjalanan grup bersama Haice Medan.',
+            title: 'Blog & Panduan Wisata Medan Danau Toba | Hiace Medan',
+            desc: 'Panduan itinerary Danau Toba 3H2M, tips wisata Berastagi, transfer Bandara Kualanamu 24 jam, dan cerita perjalanan grup bersama Hiace Medan.',
           };
     }
     if (page === 'faq') {
       return l === 'en'
         ? {
-            title: 'Hiace & Bus Rental FAQ & Terms Guide | Haice Medan',
+            title: 'Hiace & Bus Rental FAQ & Terms Guide | Hiace Medan',
             desc: 'Clear answers on driver-included charter, fuel and toll options, Kualanamu (KNO) airport pickup, overtime rates, and 24/7 WhatsApp booking.',
           }
         : {
-            title: 'FAQ & Ketentuan Sewa Hiace Bus Medan | Haice Medan',
+            title: 'FAQ & Ketentuan Sewa Hiace Bus Medan | Hiace Medan',
             desc: 'Pertanyaan umum sewa Hiace Medan: sistem sopir, paket BBM & tol, jemput Bandara Kualanamu (KNO), aturan overtime, dan cara booking 24 jam.',
           };
     }
     if (page === 'contact') {
       return l === 'en'
         ? {
-            title: 'Contact Medan Dispatch & 24/7 WhatsApp | Haice Medan',
+            title: 'Contact Medan Dispatch & 24/7 WhatsApp | Hiace Medan',
             desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our garage at Jl. Sisingamangaraja No. 128, Medan.',
           }
         : {
-            title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Haice Medan',
-            desc: 'Hubungi admin Haice Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
+            title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Hiace Medan',
+            desc: 'Hubungi admin Hiace Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
           };
     }
     if (page === 'terms') {
       return l === 'en'
         ? {
-            title: 'Rental Terms & Conditions — Charter Policy | Haice Medan',
-            desc: 'Read Haice Medan rental terms covering chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and overtime policy.',
+            title: 'Rental Terms & Conditions — Charter Policy | Hiace Medan',
+            desc: 'Read Hiace Medan rental terms covering chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and overtime policy.',
           }
         : {
-            title: 'Syarat & Ketentuan Sewa Armada Resmi | Haice Medan',
-            desc: 'Syarat & ketentuan sewa armada Haice Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan aturan reschedule jadwal.',
+            title: 'Syarat & Ketentuan Sewa Armada Resmi | Hiace Medan',
+            desc: 'Syarat & ketentuan sewa armada Hiace Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan aturan reschedule jadwal.',
           };
     }
     if (page === 'privacy') {
       return l === 'en'
         ? {
-            title: 'Customer Privacy Policy & Data Safety | Haice Medan',
-            desc: 'How Haice Medan collects and protects your reservation details, WhatsApp inquiries, and personal data without storing payment card details.',
+            title: 'Customer Privacy Policy & Data Safety | Hiace Medan',
+            desc: 'How Hiace Medan collects and protects your reservation details, WhatsApp inquiries, and personal data without storing payment card details.',
           }
         : {
-            title: 'Kebijakan Privasi & Keamanan Data Sewa | Haice Medan',
-            desc: 'Komitmen Haice Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan Anda.',
+            title: 'Kebijakan Privasi & Keamanan Data Sewa | Hiace Medan',
+            desc: 'Komitmen Hiace Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan Anda.',
           };
     }
     return { title: COPY[l].metaTitle, desc: COPY[l].metaDesc };
@@ -457,16 +457,16 @@ export default function App({
       const promoLine = details.promoCode ? `\n• Promo: *${details.promoCode}*` : '';
       const notesLine = details.notes ? `\n• ${isEn ? 'Notes' : 'Catatan'}: ${details.notes}` : '';
       const msg = isEn
-        ? `Hello Haice Medan, I would like to book:\n• Unit: *${u.name}*\n• Route: *${details.route}*\n• Package: *${pkgLabel}*\n• Pickup Date: *${details.date}*\n• Duration: *${details.days} days*\n• Passengers: *${details.pax} pax*${promoLine}\n• Est. Total: *${details.totalStr}*${notesLine}\nPlease confirm availability.`
-        : `Halo Haice Medan, saya ingin booking:\n• Unit: *${u.name}*\n• Rute: *${details.route}*\n• Paket: *${pkgLabel}*\n• Tanggal Jemput: *${details.date}*\n• Durasi: *${details.days} hari*\n• Penumpang: *${details.pax} orang*${promoLine}\n• Estimasi Total: *${details.totalStr}*${notesLine}\nMohon info ketersediaannya.`;
+        ? `Hello Hiace Medan, I would like to book:\n• Unit: *${u.name}*\n• Route: *${details.route}*\n• Package: *${pkgLabel}*\n• Pickup Date: *${details.date}*\n• Duration: *${details.days} days*\n• Passengers: *${details.pax} pax*${promoLine}\n• Est. Total: *${details.totalStr}*${notesLine}\nPlease confirm availability.`
+        : `Halo Hiace Medan, saya ingin booking:\n• Unit: *${u.name}*\n• Rute: *${details.route}*\n• Paket: *${pkgLabel}*\n• Tanggal Jemput: *${details.date}*\n• Durasi: *${details.days} hari*\n• Penumpang: *${details.pax} orang*${promoLine}\n• Estimasi Total: *${details.totalStr}*${notesLine}\nMohon info ketersediaannya.`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       return;
     }
     const s = checkinDate ? fmtFull(checkinDate) : (isEn ? 'Dec 22, 2026' : '22 Des 2026');
     const e = checkoutDate ? fmtFull(checkoutDate) : (isEn ? 'Dec 27, 2026' : '27 Des 2026');
     const msg = isEn
-      ? `Hello Haice Medan, I would like to book *${u.name}* (${u.price}/day) for *${s}* to *${e}*, *${adults + children} passengers*. Please confirm availability.`
-      : `Halo Haice Medan, saya ingin booking *${u.name}* (${u.price}/hari) untuk tanggal *${s}* s/d *${e}*, jumlah penumpang *${adults + children} orang*.\nMohon info ketersediaannya.`;
+      ? `Hello Hiace Medan, I would like to book *${u.name}* (${u.price}/day) for *${s}* to *${e}*, *${adults + children} passengers*. Please confirm availability.`
+      : `Halo Hiace Medan, saya ingin booking *${u.name}* (${u.price}/hari) untuk tanggal *${s}* s/d *${e}*, jumlah penumpang *${adults + children} orang*.\nMohon info ketersediaannya.`;
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   };
 
@@ -1123,8 +1123,8 @@ export default function App({
                 dark: true,
                 waText:
                   lang === 'en'
-                    ? 'Hello Haice Medan, I want to apply coupon TOBA10 (10% OFF 3D2N Lake Toba charter).'
-                    : 'Halo Haice Medan, saya ingin pakai kupon TOBA10 (Diskon 10% Paket Danau Toba 3H2M).',
+                    ? 'Hello Hiace Medan, I want to apply coupon TOBA10 (10% OFF 3D2N Lake Toba charter).'
+                    : 'Halo Hiace Medan, saya ingin pakai kupon TOBA10 (Diskon 10% Paket Danau Toba 3H2M).',
               },
               {
                 code: 'KNO750',
@@ -1138,8 +1138,8 @@ export default function App({
                 dark: false,
                 waText:
                   lang === 'en'
-                    ? 'Hello Haice Medan, I want to apply coupon KNO750 (Flat Rp 750K Kualanamu transfer).'
-                    : 'Halo Haice Medan, saya ingin pakai kupon KNO750 (Flat Rp 750rb Jemput Kualanamu).',
+                    ? 'Hello Hiace Medan, I want to apply coupon KNO750 (Flat Rp 750K Kualanamu transfer).'
+                    : 'Halo Hiace Medan, saya ingin pakai kupon KNO750 (Flat Rp 750rb Jemput Kualanamu).',
               },
               {
                 code: 'CORP15',
@@ -1153,8 +1153,8 @@ export default function App({
                 dark: false,
                 waText:
                   lang === 'en'
-                    ? 'Hello Haice Medan, I want to apply coupon CORP15 (15% OFF Group / Corporate charter).'
-                    : 'Halo Haice Medan, saya ingin pakai kupon CORP15 (Diskon s/d 15% Charter Grup).',
+                    ? 'Hello Hiace Medan, I want to apply coupon CORP15 (15% OFF Group / Corporate charter).'
+                    : 'Halo Hiace Medan, saya ingin pakai kupon CORP15 (Diskon s/d 15% Charter Grup).',
               },
             ].map((coupon) => {
               const isCopied = copiedCode === coupon.code;
@@ -1315,11 +1315,11 @@ export default function App({
           </div>
         </section>
 
-        {/* Why Haice Medan — Warm Sand Surface */}
+        {/* Why Hiace Medan — Warm Sand Surface */}
         <section className="bg-[#f4ece6] px-[var(--side-pad)] py-16 sm:py-22">
           <div className="max-w-xl mb-10">
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
-              {lang === 'en' ? 'WHY HAICE MEDAN' : 'KEUNGGULAN KAMI'}
+              {lang === 'en' ? 'WHY HIACE MEDAN' : 'KEUNGGULAN KAMI'}
             </div>
             <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
               {lang === 'en' ? 'Built for North Sumatra roads.' : 'Standar perjalanan Sumatra Utara.'}
@@ -1702,10 +1702,10 @@ export default function App({
       {/* Floating WhatsApp */}
       {!detailUnit && (
         <a
-          href={`https://wa.me/${WA_NUMBER}?text=Halo%20Haice%20Medan%2C%20saya%20ingin%20tanya%20ketersediaan%20armada%20sewa.`}
+          href={`https://wa.me/${WA_NUMBER}?text=Halo%20Hiace%20Medan%2C%20saya%20ingin%20tanya%20ketersediaan%20armada%20sewa.`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat WhatsApp Haice Medan"
+          aria-label="Chat WhatsApp Hiace Medan"
           className="fixed right-5 bottom-5 z-[950] inline-flex items-center gap-2.5 p-3.5 sm:px-5 sm:py-3 rounded-full bg-[#1d1a1c] hover:bg-[#25a25a] text-white text-[13.5px] font-semibold shadow-2xl transition hover:-translate-y-0.5"
         >
           <MessageCircle className="w-5 h-5" />

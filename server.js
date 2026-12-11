@@ -65,7 +65,7 @@ async function startServer() {
         const { lang, page, blogSlug, fleetSlug, isAdmin, isUnknownRoute } = detectRoute(url);
         if (isUnknownRoute) {
           res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Page Not Found | Haice Medan</title></head><body style="font-family:sans-serif;padding:48px;text-align:center;background:#faf9f6;color:#1d1a1c"><h1>404 — Page Not Found</h1><p>The page you requested could not be found.</p><p><a href="/" style="color:#8C431C">Return to Haice Medan Home</a></p></body></html>');
+          res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Page Not Found | Hiace Medan</title></head><body style="font-family:sans-serif;padding:48px;text-align:center;background:#faf9f6;color:#1d1a1c"><h1>404 — Page Not Found</h1><p>The page you requested could not be found.</p><p><a href="/" style="color:#8C431C">Return to Hiace Medan Home</a></p></body></html>');
           return;
         }
         let template;
@@ -94,7 +94,7 @@ async function startServer() {
         } = render({ lang, page, blogSlug, fleetSlug, isAdmin });
         if (!isBlogFound) {
           res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Page Not Found | Haice Medan</title></head><body style="font-family:sans-serif;padding:48px;text-align:center;background:#faf9f6;color:#1d1a1c"><h1>404 — Page Not Found</h1><p>The page you requested could not be found.</p><p><a href="/" style="color:#8C431C">Return to Haice Medan Home</a></p></body></html>');
+          res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Page Not Found | Hiace Medan</title></head><body style="font-family:sans-serif;padding:48px;text-align:center;background:#faf9f6;color:#1d1a1c"><h1>404 — Page Not Found</h1><p>The page you requested could not be found.</p><p><a href="/" style="color:#8C431C">Return to Hiace Medan Home</a></p></body></html>');
           return;
         }
         const ogLocale = lang === 'en' ? 'en_US' : 'id_ID';
@@ -140,7 +140,7 @@ async function startServer() {
   });
 
   server.listen(port, () => {
-    console.log(`Haice Medan SSR server running at http://localhost:${port}`);
+    console.log(`Hiace Medan SSR server running at http://localhost:${port}`);
   });
 }
 

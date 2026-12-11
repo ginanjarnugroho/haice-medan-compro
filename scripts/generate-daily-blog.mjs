@@ -15,7 +15,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 async function fetchRssHeadlines(url) {
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'HaiceMedanEditorialBot/1.0' } });
+    const res = await fetch(url, { headers: { 'User-Agent': 'HiaceMedanEditorialBot/1.0' } });
     if (!res.ok) return [];
     const xml = await res.text();
     const titles = [...xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>/g)]
@@ -67,7 +67,7 @@ const fleetUnits = [
 
 const customTopic = (process.env.CUSTOM_TOPIC || '').trim();
 
-const prompt = `You are the Senior Travel Editor for Haice Medan (https://hiacemedan.com/), a chauffeur-driven Toyota Hiace, Mini Bus, Big Bus SHD, and Luxury Car (Alphard / Mercedes) charter service in Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba.
+const prompt = `You are the Senior Travel Editor for Hiace Medan (https://hiacemedan.com/), a chauffeur-driven Toyota Hiace, Mini Bus, Big Bus SHD, and Luxury Car (Alphard / Mercedes) charter service in Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba.
 
 Today's date: ${today}.
 ${customTopic ? `REQUIRED TOPIC TO WRITE ABOUT: "${customTopic}"\nWrite specifically about this topic in an engaging, authoritative way for travelers & corporate clients.` : `Trending regional headlines for topic inspiration ONLY (DO NOT copy wording; write 100% original, plagiarism-free content):
@@ -95,7 +95,7 @@ Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 - "readTime": "6 min read" / "6 mnt baca"
 - "date": "${today}"
 - "authorName": "Rizal Nasution" or "Dian Siregar"
-- "authorRole": "Senior Route Coordinator, Haice Medan (9+ yrs)" (or Indonesian equivalent)
+- "authorRole": "Senior Route Coordinator, Hiace Medan (9+ yrs)" (or Indonesian equivalent)
 - "img": one of the exact validImages paths
 - "excerpt": 1-2 sentence summary (120-180 chars)
 - "tldr": 45-60 word direct-answer summary optimized for Google Featured Snippets & AI Overviews
@@ -106,7 +106,7 @@ Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 - "recommendedUnitId": number (0-7)
 - "recommendedUnitName": matching unit name
 
-Ensure rates match Haice Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day).`;
+Ensure rates match Hiace Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day).`;
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const geminiRes = await fetch(

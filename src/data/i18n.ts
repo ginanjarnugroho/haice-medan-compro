@@ -2,7 +2,7 @@ export type Lang = 'id' | 'en';
 
 export const COPY = {
   id: {
-    metaTitle: 'Rental Mobil Medan & Sewa Hiace Premio Resmi | Haice Medan',
+    metaTitle: 'Rental Mobil Medan & Sewa Hiace Premio Resmi | Hiace Medan',
     metaDesc:
       'Rental mobil Medan terpercaya dengan sopir: Toyota Hiace Premio, Alphard, Elf Long & Bus SHD untuk Kualanamu, Berastagi & Danau Toba. Layanan 24 jam.',
     nav: {
@@ -107,12 +107,12 @@ export const COPY = {
       faq: 'FAQ Sewa',
       terms: 'Syarat Sewa',
       garage: 'Garasi Medan 24 Jam',
-      rights: '© 2026 Haice Medan. Seluruh hak cipta dilindungi.',
+      rights: '© 2026 Hiace Medan. Seluruh hak cipta dilindungi.',
     },
     waFloat: 'Chat WhatsApp',
   },
   en: {
-    metaTitle: 'Medan Car Rental & Hiace Charter with Driver | Haice Medan',
+    metaTitle: 'Medan Car Rental & Hiace Charter with Driver | Hiace Medan',
     metaDesc:
       'Medan car rental with English-speaking driver: Toyota Hiace Premio, Alphard VIP, SUV & tour bus for Kualanamu, Berastagi & Lake Toba. 24/7 dispatch.',
     nav: {
@@ -217,7 +217,7 @@ export const COPY = {
       faq: 'Rental FAQ',
       terms: 'Rental Terms',
       garage: 'Medan 24/7 Garage',
-      rights: '© 2026 Haice Medan. All rights reserved.',
+      rights: '© 2026 Hiace Medan. All rights reserved.',
     },
     waFloat: 'Chat WhatsApp',
   },

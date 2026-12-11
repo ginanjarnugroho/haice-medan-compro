@@ -366,8 +366,8 @@ export function ContactPageContent({
   const sendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
     const msg = isEn
-      ? `Hello Haice Medan, my name is *${name || 'Guest'}*. I want to inquire about *${unitName}* for *${route}* on *${date}*.${notes ? `\nNotes: ${notes}` : ''}`
-      : `Halo Haice Medan, saya *${name || 'Tamu'}*. Ingin tanya ketersediaan *${unitName}* untuk rute *${route}* tanggal *${date}*.${notes ? `\nCatatan: ${notes}` : ''}`;
+      ? `Hello Hiace Medan, my name is *${name || 'Guest'}*. I want to inquire about *${unitName}* for *${route}* on *${date}*.${notes ? `\nNotes: ${notes}` : ''}`
+      : `Halo Hiace Medan, saya *${name || 'Tamu'}*. Ingin tanya ketersediaan *${unitName}* untuk rute *${route}* tanggal *${date}*.${notes ? `\nCatatan: ${notes}` : ''}`;
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   };
 
@@ -375,7 +375,7 @@ export function ContactPageContent({
     <>
       <PageHeroHeader
         eyebrow={isEn ? '24/7 Medan Dispatch & Garage' : 'Kontak & Garasi Medan 24 Jam'}
-        title={isEn ? 'Contact Haice Medan' : 'Hubungi Haice Medan'}
+        title={isEn ? 'Contact Hiace Medan' : 'Hubungi Hiace Medan'}
         subtitle={
           isEn
             ? 'Direct reservations, custom corporate quotes, and 24-hour Kualanamu Airport (KNO) dispatch support.'
@@ -465,7 +465,7 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
     ? [
         {
           title: '1. Chauffeur-Driven Service & Operating Hours',
-          body: 'All Haice Medan vehicles (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, and VIP Luxury Cars) are rented exclusively with a licensed company driver (no self-drive / lepas kunci). Standard daily charter covers up to 12–16 operational hours per calendar day depending on the agreed route.',
+          body: 'All Hiace Medan vehicles (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, and VIP Luxury Cars) are rented exclusively with a licensed company driver (no self-drive / lepas kunci). Standard daily charter covers up to 12–16 operational hours per calendar day depending on the agreed route.',
         },
         {
           title: '2. Unit + Driver vs. All-In Package',
@@ -473,7 +473,7 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
         },
         {
           title: '3. Reservation, Deposit & Kualanamu (KNO) Flight Delays',
-          body: 'Bookings are confirmed upon receipt of a 30% booking deposit via official Haice Medan bank transfer, with the balance settled upon pickup or trip completion. For Kualanamu International Airport (KNO) pickups, our dispatch tracks your flight number 24/7 and holds your vehicle free of charge if your flight is delayed.',
+          body: 'Bookings are confirmed upon receipt of a 30% booking deposit via official Hiace Medan bank transfer, with the balance settled upon pickup or trip completion. For Kualanamu International Airport (KNO) pickups, our dispatch tracks your flight number 24/7 and holds your vehicle free of charge if your flight is delayed.',
         },
         {
           title: '4. Rescheduling, Cancellation & Overtime',
@@ -487,7 +487,7 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
     : [
         {
           title: '1. Sistem Layanan Dengan Sopir & Jam Operasional',
-          body: 'Seluruh armada Haice Medan (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, dan Mobil Mewah VIP) disewakan eksklusif dengan sopir resmi perusahaan (tidak melayani lepas kunci). Durasi sewa harian standar berlaku hingga 12–16 jam operasional per hari kalender sesuai rute yang disepakati.',
+          body: 'Seluruh armada Hiace Medan (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, dan Mobil Mewah VIP) disewakan eksklusif dengan sopir resmi perusahaan (tidak melayani lepas kunci). Durasi sewa harian standar berlaku hingga 12–16 jam operasional per hari kalender sesuai rute yang disepakati.',
         },
         {
           title: '2. Paket Unit + Sopir vs. Paket All-In',
@@ -495,7 +495,7 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
         },
         {
           title: '3. Reservasi, DP & Jaminan Delay Bandara Kualanamu (KNO)',
-          body: 'Pemesanan dianggap sah setelah pembayaran uang muka (DP) sebesar 30% melalui rekening resmi Haice Medan, dan pelunasan dilakukan saat penjemputan atau akhir perjalanan. Untuk penjemputan Bandara Kualanamu (KNO), tim kami memantau jadwal penerbangan Anda 24 jam tanpa biaya tunggu tambahan jika pesawat mengalami delay.',
+          body: 'Pemesanan dianggap sah setelah pembayaran uang muka (DP) sebesar 30% melalui rekening resmi Hiace Medan, dan pelunasan dilakukan saat penjemputan atau akhir perjalanan. Untuk penjemputan Bandara Kualanamu (KNO), tim kami memantau jadwal penerbangan Anda 24 jam tanpa biaya tunggu tambahan jika pesawat mengalami delay.',
         },
         {
           title: '4. Perubahan Jadwal, Pembatalan & Overtime',
@@ -514,8 +514,8 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
         title={isEn ? 'Terms & Conditions' : 'Syarat & Ketentuan Sewa'}
         subtitle={
           isEn
-            ? 'Clear, transparent rental terms for Haice Medan chauffeur-driven charters across Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba.'
-            : 'Ketentuan sewa yang jelas dan transparan untuk seluruh layanan charter Haice Medan di Medan, Bandara Kualanamu (KNO), Berastagi, dan Danau Toba.'
+            ? 'Clear, transparent rental terms for Hiace Medan chauffeur-driven charters across Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba.'
+            : 'Ketentuan sewa yang jelas dan transparan untuk seluruh layanan charter Hiace Medan di Medan, Bandara Kualanamu (KNO), Berastagi, dan Danau Toba.'
         }
       />
       <section className="px-[var(--side-pad)] py-10 sm:py-14 max-w-4xl">
@@ -530,7 +530,7 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
         <div className="mt-8 p-6 rounded-[20px] bg-[#f7d9c6]/45 border border-[#e6c7b4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="text-[13.5px] text-[#1d1a1c]">
             <strong>{isEn ? 'Questions about corporate contracts or custom terms?' : 'Ada pertanyaan soal kontrak korporat atau ketentuan khusus?'}</strong>
-            <div className="text-[#5c5156] mt-0.5">{isEn ? 'Last updated: December 2026 · Haice Medan Dispatch' : 'Pembaruan terakhir: Desember 2026 · Admin Haice Medan'}</div>
+            <div className="text-[#5c5156] mt-0.5">{isEn ? 'Last updated: December 2026 · Hiace Medan Dispatch' : 'Pembaruan terakhir: Desember 2026 · Admin Hiace Medan'}</div>
           </div>
           <a
             href={`https://wa.me/${waNumber}`}
@@ -561,7 +561,7 @@ export function PrivacyPageContent({ lang, waNumber }: { lang: Lang; waNumber: s
         },
         {
           title: '3. Zero Credit Card Storage & Local Browser Preferences',
-          body: 'Haice Medan does not collect or store credit card numbers on this website. Our site may use lightweight browser storage (localStorage) solely for interface preferences and internal CMS administration.',
+          body: 'Hiace Medan does not collect or store credit card numbers on this website. Our site may use lightweight browser storage (localStorage) solely for interface preferences and internal CMS administration.',
         },
         {
           title: '4. Data Retention & Contact Rights',
@@ -579,7 +579,7 @@ export function PrivacyPageContent({ lang, waNumber }: { lang: Lang; waNumber: s
         },
         {
           title: '3. Keamanan Pembayaran & Penyimpanan Browser',
-          body: 'Website Haice Medan tidak memproses atau menyimpan data kartu kredit secara langsung. Situs ini hanya menggunakan penyimpanan browser standar (localStorage) untuk preferensi antarmuka dan pengelolaan konten internal.',
+          body: 'Website Hiace Medan tidak memproses atau menyimpan data kartu kredit secara langsung. Situs ini hanya menggunakan penyimpanan browser standar (localStorage) untuk preferensi antarmuka dan pengelolaan konten internal.',
         },
         {
           title: '4. Penyimpanan Data & Hak Penghapusan',
@@ -594,8 +594,8 @@ export function PrivacyPageContent({ lang, waNumber }: { lang: Lang; waNumber: s
         title={isEn ? 'Privacy Policy' : 'Kebijakan Privasi'}
         subtitle={
           isEn
-            ? 'How Haice Medan handles your reservation details, WhatsApp inquiries, and personal privacy responsibly.'
-            : 'Bagaimana Haice Medan menjaga kerahasiaan data reservasi, komunikasi WhatsApp, dan privasi pelanggan secara bertanggung jawab.'
+            ? 'How Hiace Medan handles your reservation details, WhatsApp inquiries, and personal privacy responsibly.'
+            : 'Bagaimana Hiace Medan menjaga kerahasiaan data reservasi, komunikasi WhatsApp, dan privasi pelanggan secara bertanggung jawab.'
         }
       />
       <section className="px-[var(--side-pad)] py-10 sm:py-14 max-w-4xl">
@@ -609,7 +609,7 @@ export function PrivacyPageContent({ lang, waNumber }: { lang: Lang; waNumber: s
         </div>
         <div className="mt-8 p-6 rounded-[20px] bg-[#fffcf9] border border-[#1d1a1c]/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="text-[13.5px] text-[#5c5156]">
-            <div className="font-semibold text-[#1d1a1c]">Haice Medan — Jl. Sisingamangaraja No. 128, Harjosari, Medan 20147</div>
+            <div className="font-semibold text-[#1d1a1c]">Hiace Medan — Jl. Sisingamangaraja No. 128, Harjosari, Medan 20147</div>
             <div className="mt-0.5">Email: reservasi@hiacemedan.com · WhatsApp: +62 822-7750-8804</div>
           </div>
           <a

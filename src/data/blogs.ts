@@ -54,7 +54,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '6 min read',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Senior Route Coordinator, Haice Medan (9+ yrs)',
+    authorRole: 'Senior Route Coordinator, Hiace Medan (9+ yrs)',
     img: '/assets/card-hiace-lux.webp',
     excerpt:
       'Discover the smoothest 3D2N Lake Toba & Samosir Island itinerary from Medan or Kualanamu Airport without highway fatigue.',
@@ -114,7 +114,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
       },
       {
         q: 'Can the Hiace cross the ferry to Samosir Island?',
-        a: 'Yes. All Haice Medan vans can board the Ajibata–Ambarita or Tigaras–Simanindo ferries, or drive directly via the new Pangururan/Tele bridge route without waiting for ferry queues.',
+        a: 'Yes. All Hiace Medan vans can board the Ajibata–Ambarita or Tigaras–Simanindo ferries, or drive directly via the new Pangururan/Tele bridge route without waiting for ferry queues.',
       },
     ],
     relatedSlugs: [
@@ -135,7 +135,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '6 min read',
     date: '2026-12-07',
     authorName: 'Rizal Nasution',
-    authorRole: 'Senior Route Coordinator, Haice Medan (9+ yrs)',
+    authorRole: 'Senior Route Coordinator, Hiace Medan (9+ yrs)',
     img: '/assets/card-hiace-commuter.webp',
     excerpt:
       'Choosing between 9, 12, 14, and 19 seats in Medan? Here is an honest cabin, suspension, and budget breakdown.',
@@ -187,7 +187,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
       },
       {
         q: 'Are USB chargers and reclining seats included in all units?',
-        a: 'Yes, all Haice Medan Hiace Commuter, Hiace Premio, and Elf Long Giga units include reclining seats, dual-blower AC, and USB charging ports.',
+        a: 'Yes, all Hiace Medan Hiace Commuter, Hiace Premio, and Elf Long Giga units include reclining seats, dual-blower AC, and USB charging ports.',
       },
     ],
     relatedSlugs: [
@@ -208,12 +208,12 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '5 min read',
     date: '2026-12-06',
     authorName: 'Dian Siregar',
-    authorRole: 'Airport Operations Lead, Haice Medan',
+    authorRole: 'Airport Operations Lead, Hiace Medan',
     img: '/assets/hero-hiace.webp',
     excerpt:
       'Skip late-night taxi queues at Kualanamu International Airport with flight-tracked private vans direct to your hotel.',
     tldr:
-      'Kualanamu International Airport (KNO) sits 39 km east of Medan city (45–60 minutes via toll road) and 85 km from Berastagi (2.5–3 hours). Haice Medan provides 24/7 flight-tracked pickups with name-board greeting at Arrival Hall and zero extra waiting fees for delayed flights.',
+      'Kualanamu International Airport (KNO) sits 39 km east of Medan city (45–60 minutes via toll road) and 85 km from Berastagi (2.5–3 hours). Hiace Medan provides 24/7 flight-tracked pickups with name-board greeting at Arrival Hall and zero extra waiting fees for delayed flights.',
     keyTakeaways: [
       'Real-time flight tracking ensures your driver adjusts automatically if your flight is delayed.',
       'Direct toll access reaches Medan CBD hotels (JW Marriott, Santika, Cambridge) in ~45 minutes.',
@@ -231,13 +231,13 @@ export const BLOG_POSTS_EN: BlogPost[] = [
       },
       {
         heading: 'Why Flight-Tracked 24/7 Pickup Matters for Midnight Arrivals',
-        body: 'Many flights from Jakarta, Kuala Lumpur, and Singapore land at KNO after 22:00 or experience weather delays past midnight. App-based ride-hailing drivers often cancel large-group bookings late at night. With Haice Medan, your assigned driver monitors FlightRadar24 and waits at the arrival gate—even at 03:00 AM.',
+        body: 'Many flights from Jakarta, Kuala Lumpur, and Singapore land at KNO after 22:00 or experience weather delays past midnight. App-based ride-hailing drivers often cancel large-group bookings late at night. With Hiace Medan, your assigned driver monitors FlightRadar24 and waits at the arrival gate—even at 03:00 AM.',
         linkToSlug: '3am-kualanamu-never-leave-family-waiting',
         linkLabel: 'Read our real story: 3:00 AM at Kualanamu Airport Pickup',
       },
       {
         heading: 'Step-by-Step Arrival Procedure at KNO',
-        body: 'After collecting your baggage and clearing customs, walk out through the main Arrival Hall doors. Your Haice Medan chauffeur will stand clearly at the greeting barrier holding a digital signboard with your name, help load every suitcase into the cabin, and depart immediately via the toll gate.',
+        body: 'After collecting your baggage and clearing customs, walk out through the main Arrival Hall doors. Your Hiace Medan chauffeur will stand clearly at the greeting barrier holding a digital signboard with your name, help load every suitcase into the cabin, and depart immediately via the toll gate.',
         linkToSlug: 'lake-toba-samosir-3d2n-itinerary-hiace-rental-medan',
         linkLabel: 'Heading straight to Lake Toba? See our 3D2N Lake Toba Itinerary',
       },
@@ -270,7 +270,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '6 min read',
     date: '2026-12-05',
     authorName: 'Rizal Nasution',
-    authorRole: 'Senior Route Coordinator, Haice Medan (9+ yrs)',
+    authorRole: 'Senior Route Coordinator, Hiace Medan (9+ yrs)',
     img: '/assets/card-bigbus.webp',
     excerpt:
       'Organizing a 30–45 person corporate outing or faculty retreat in North Sumatra? Check coach specs, road access, and safety rules first.',
@@ -288,7 +288,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
       },
       {
         heading: 'Mountain Safety & Dual-Driver Protocol',
-        body: 'North Sumatra’s highland routes include steep descents around Sibolangit and Tigapanah. Every Haice Medan tour bus undergoes pre-trip brake-lining, exhaust brake, and tire tread inspection. For multi-day out-of-town charters, we assign a dedicated driver + co-driver crew so fatigue never compromises safety.',
+        body: 'North Sumatra’s highland routes include steep descents around Sibolangit and Tigapanah. Every Hiace Medan tour bus undergoes pre-trip brake-lining, exhaust brake, and tire tread inspection. For multi-day out-of-town charters, we assign a dedicated driver + co-driver crew so fatigue never compromises safety.',
         linkToSlug: '45-teachers-big-bus-berastagi-mountain-story',
         linkLabel: 'Read how 45 teachers traveled smoothly to Berastagi in our Big Bus SHD',
       },
@@ -319,7 +319,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
   {
     slug: 'luxury-car-wedding-alphard-mercedes-medan',
     title: 'Renting Toyota Alphard & Mercedes-Benz S-Class in Medan for Weddings & VIPs',
-    metaTitle: 'Rent Alphard & Mercedes S-Class in Medan | Haice',
+    metaTitle: 'Rent Alphard & Mercedes S-Class in Medan | Hiace',
     metaDesc:
       'Compare Toyota Alphard Transformer and Mercedes-Benz S-Class for Medan weddings, diplomatic guests, and executive roadshows.',
     keyword: 'rent alphard and luxury wedding car medan',
@@ -327,7 +327,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '5 min read',
     date: '2026-12-04',
     authorName: 'Dian Siregar',
-    authorRole: 'VIP Protocol & Wedding Specialist, Haice Medan',
+    authorRole: 'VIP Protocol & Wedding Specialist, Hiace Medan',
     img: '/assets/hero-premium.webp',
     excerpt:
       'When your wedding morning or VIP executive visit demands whisper-quiet prestige, choosing between an Alphard and an S-Class matters.',
@@ -384,12 +384,12 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '6 min read',
     date: '2026-12-08',
     authorName: 'Dian Siregar',
-    authorRole: 'Airport Operations Lead, Haice Medan',
+    authorRole: 'Airport Operations Lead, Hiace Medan',
     img: '/assets/hero-hiace.webp',
     excerpt:
       'When a Jakarta-Medan flight is delayed three hours past midnight, the real service begins long after everyone else goes to sleep.',
     tldr:
-      'When a family of nine with two elderly grandparents and a toddler landed at Kualanamu Airport three hours late at 02:55 AM, Haice Medan’s flight-tracked dispatch kept their Hiace Premio Luxury driver waiting at the gate with warm blankets and chilled water—turning exhaustion into relief.',
+      'When a family of nine with two elderly grandparents and a toddler landed at Kualanamu Airport three hours late at 02:55 AM, Hiace Medan’s flight-tracked dispatch kept their Hiace Premio Luxury driver waiting at the gate with warm blankets and chilled water—turning exhaustion into relief.',
     keyTakeaways: [
       'Flight delays never trigger cancellation or surprise late-night waiting fees.',
       'Reclining captain seats with legrests let grandparents sleep immediately on the toll road.',
@@ -419,7 +419,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     ],
     faqs: [
       {
-        q: 'Does Haice Medan really operate 24 hours at Kualanamu Airport?',
+        q: 'Does Hiace Medan really operate 24 hours at Kualanamu Airport?',
         a: 'Yes, our airport dispatch and WhatsApp hotline (+62 822-7750-8804) operate 24/7, including 02:00–05:00 AM red-eye arrivals and early-morning departures.',
       },
       {
@@ -445,7 +445,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '6 min read',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Senior Route Coordinator, Haice Medan (9+ yrs)',
+    authorRole: 'Senior Route Coordinator, Hiace Medan (9+ yrs)',
     img: '/assets/card-hiace-commuter.webp',
     excerpt:
       'Ten years after graduation, fourteen friends refused to split into three cars—turning a 5-hour drive into the best part of the reunion.',
@@ -498,7 +498,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
   {
     slug: 'medan-wedding-morning-calm-black-alphard',
     title: 'Before the Ballroom Doors Open: Five Quiet Minutes in a Black Alphard',
-    metaTitle: 'Medan Wedding Morning in a Black Alphard | Haice',
+    metaTitle: 'Medan Wedding Morning in a Black Alphard | Hiace',
     metaDesc:
       'Before 800 wedding guests arrive, a bride and her father share five quiet minutes inside a black Toyota Alphard in Medan.',
     keyword: 'wedding car alphard medan story',
@@ -506,12 +506,12 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '5 min read',
     date: '2026-12-08',
     authorName: 'Dian Siregar',
-    authorRole: 'VIP Protocol & Wedding Specialist, Haice Medan',
+    authorRole: 'VIP Protocol & Wedding Specialist, Hiace Medan',
     img: '/assets/hero-premium.webp',
     excerpt:
       'Weddings are a whirlwind of schedules and cameras—sometimes the most precious moment happens in the quiet backseat on the way to the venue.',
     tldr:
-      'On a bustling Medan wedding morning, a bride and her father found five priceless minutes of calm inside a whisper-quiet black Toyota Alphard Transformer—protected by acoustic glass, cool air, and a uniformed Haice Medan chauffeur who knew exactly when to stay silent.',
+      'On a bustling Medan wedding morning, a bride and her father found five priceless minutes of calm inside a whisper-quiet black Toyota Alphard Transformer—protected by acoustic glass, cool air, and a uniformed Hiace Medan chauffeur who knew exactly when to stay silent.',
     keyTakeaways: [
       'Dual electric sliding doors protect delicate bridal gowns and traditional headpieces.',
       'Acoustic cabin insulation gives families a peaceful sanctuary between venues.',
@@ -561,7 +561,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '6 min read',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Senior Route Coordinator, Haice Medan (9+ yrs)',
+    authorRole: 'Senior Route Coordinator, Hiace Medan (9+ yrs)',
     img: '/assets/card-bigbus.webp',
     excerpt:
       'For the first time all semester, nobody was grading papers—45 teachers sang, laughed, and watched the Sibolangit mist roll past panoramic glass.',
@@ -618,7 +618,7 @@ export const BLOG_POSTS_EN: BlogPost[] = [
     readTime: '5 min read',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Senior Route Coordinator, Haice Medan (9+ yrs)',
+    authorRole: 'Senior Route Coordinator, Hiace Medan (9+ yrs)',
     img: '/assets/card-hiace-lux.webp',
     excerpt:
       'A great trip isn’t just about arriving at the hotel—it’s about watching pine ridges and caldera cliffs glide past a wide, quiet window.',
@@ -678,7 +678,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '6 mnt baca',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Koordinator Rute Senior, Haice Medan (9+ thn)',
+    authorRole: 'Koordinator Rute Senior, Hiace Medan (9+ thn)',
     img: '/assets/card-hiace-lux.webp',
     excerpt:
       'Rute paling nyaman untuk liburan keluarga atau rombongan kantor ke Parapat, Samosir, Menara Tele, dan Berastagi.',
@@ -703,7 +703,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
       },
       {
         heading: 'Hari 1: Jemput Bandara KNO, Kopitiam Siantar & Kapal ke Samosir',
-        body: 'Sopir Haice Medan menyambut rombongan langsung di pintu kedatangan Kualanamu dengan air mineral dingin dan bantuan bagasi. Di Pematang Siantar, Anda bisa singgah 30 menit mencicipi roti selai srikaya legendaris sebelum naik kapal ferry di Ajibata menuju resort di Semenanjung Tuk-Tuk.',
+        body: 'Sopir Hiace Medan menyambut rombongan langsung di pintu kedatangan Kualanamu dengan air mineral dingin dan bantuan bagasi. Di Pematang Siantar, Anda bisa singgah 30 menit mencicipi roti selai srikaya legendaris sebelum naik kapal ferry di Ajibata menuju resort di Semenanjung Tuk-Tuk.',
       },
       {
         heading: 'Hari 2: Eksplorasi Pulau Samosir — Huta Siallagan, Tomok & Bukit Holbung',
@@ -759,7 +759,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '6 mnt baca',
     date: '2026-12-07',
     authorName: 'Rizal Nasution',
-    authorRole: 'Koordinator Rute Senior, Haice Medan (9+ thn)',
+    authorRole: 'Koordinator Rute Senior, Hiace Medan (9+ thn)',
     img: '/assets/card-hiace-commuter.webp',
     excerpt:
       'Bingung memilih kapasitas 9, 12, 14, atau 19 kursi? Simak perbedaan suspensi, kebisingan kabin, dan efisiensi biayanya.',
@@ -811,7 +811,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
       },
       {
         q: 'Apakah tarif sudah termasuk sopir profesional?',
-        a: 'Ya, seluruh armada Haice Medan disewakan dengan sopir berpengalaman rute Medan, Berastagi, dan Danau Toba.',
+        a: 'Ya, seluruh armada Hiace Medan disewakan dengan sopir berpengalaman rute Medan, Berastagi, dan Danau Toba.',
       },
     ],
     relatedSlugs: [
@@ -832,12 +832,12 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '5 mnt baca',
     date: '2026-12-06',
     authorName: 'Dian Siregar',
-    authorRole: 'Koordinator Operasional Bandara, Haice Medan',
+    authorRole: 'Koordinator Operasional Bandara, Hiace Medan',
     img: '/assets/hero-hiace.webp',
     excerpt:
       'Bebas antre taksi bandara di tengah malam dengan layanan jemput privat berjadwal yang memantau status penerbangan Anda.',
     tldr:
-      'Bandara Kualanamu (KNO) berjarak 39 km dari pusat Kota Medan (45–60 menit via tol) dan 85 km dari Berastagi (2,5–3 jam). Haice Medan melayani penjemputan privat 24 jam dengan papan nama di pintu kedatangan serta bebas biaya tunggu jika pesawat delay.',
+      'Bandara Kualanamu (KNO) berjarak 39 km dari pusat Kota Medan (45–60 menit via tol) dan 85 km dari Berastagi (2,5–3 jam). Hiace Medan melayani penjemputan privat 24 jam dengan papan nama di pintu kedatangan serta bebas biaya tunggu jika pesawat delay.',
     keyTakeaways: [
       'Pemantauan FlightRadar24 memastikan sopir menyesuaikan jadwal otomatis saat pesawat delay.',
       'Akses Tol Kualanamu–Medan mengantar Anda ke hotel pusat kota dalam 45 menit.',
@@ -855,13 +855,13 @@ export const BLOG_POSTS_ID: BlogPost[] = [
       },
       {
         heading: 'Mengapa Penjemputan 24 Jam Anti-Cancel Penting untuk Flight Malam?',
-        body: 'Banyak penerbangan dari Jakarta, Kuala Lumpur, dan Singapura tiba di KNO lewat pukul 22.00 WIB atau mengalami delay hingga dini hari. Aplikasi transportasi online sering membatalkan pesanan rombongan di jam rawan. Di Haice Medan, sopir kami tetap siaga di gate kedatangan bahkan pada pukul 03.00 pagi.',
+        body: 'Banyak penerbangan dari Jakarta, Kuala Lumpur, dan Singapura tiba di KNO lewat pukul 22.00 WIB atau mengalami delay hingga dini hari. Aplikasi transportasi online sering membatalkan pesanan rombongan di jam rawan. Di Hiace Medan, sopir kami tetap siaga di gate kedatangan bahkan pada pukul 03.00 pagi.',
         linkToSlug: 'jemput-jam-3-pagi-kualanamu-keluarga',
         linkLabel: 'Baca kisah nyata: Pukul 03.00 Pagi di Kualanamu Bersama Keluarga',
       },
       {
         heading: 'Alur Penjemputan di Pintu Kedatangan KNO',
-        body: 'Setelah mengambil bagasi, cukup keluar melalui pintu Arrival Hall utama. Sopir Haice Medan menunggu tepat di barisan penjemput sambil memegang papan nama Anda, membantu menata seluruh koper ke kabin, dan langsung berangkat via gerbang tol.',
+        body: 'Setelah mengambil bagasi, cukup keluar melalui pintu Arrival Hall utama. Sopir Hiace Medan menunggu tepat di barisan penjemput sambil memegang papan nama Anda, membantu menata seluruh koper ke kabin, dan langsung berangkat via gerbang tol.',
         linkToSlug: 'itinerary-wisata-danau-toba-dari-medan-sewa-hiace',
         linkLabel: 'Langsung lanjut ke Danau Toba? Cek Itinerary 3H2M di sini',
       },
@@ -894,7 +894,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '6 mnt baca',
     date: '2026-12-05',
     authorName: 'Rizal Nasution',
-    authorRole: 'Koordinator Rute Senior, Haice Medan (9+ thn)',
+    authorRole: 'Koordinator Rute Senior, Hiace Medan (9+ thn)',
     img: '/assets/card-bigbus.webp',
     excerpt:
       'Mengatur outing perusahaan atau study tour 30–45 orang di Sumatera Utara? Pastikan spesifikasi bus, akses jalan hotel, dan kru cadangan.',
@@ -912,7 +912,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
       },
       {
         heading: 'Standar Keselamatan Tanjakan & Kru Sopir Ganda',
-        body: 'Jalur pegunungan Sibolangit dan Tigapanah menuntut kondisi rem dan exhaust brake sempurna. Setiap bus Haice Medan melewati inspeksi kampas rem dan tekanan ban sebelum jalan, serta dilengkapi sopir utama dan kenek/co-driver berpengalaman untuk rute luar kota.',
+        body: 'Jalur pegunungan Sibolangit dan Tigapanah menuntut kondisi rem dan exhaust brake sempurna. Setiap bus Hiace Medan melewati inspeksi kampas rem dan tekanan ban sebelum jalan, serta dilengkapi sopir utama dan kenek/co-driver berpengalaman untuk rute luar kota.',
         linkToSlug: '45-guru-satu-big-bus-jalan-berastagi',
         linkLabel: 'Simak kisah 45 guru menikmati perjalanan Big Bus SHD ke Berastagi',
       },
@@ -929,7 +929,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
         a: 'Bisa. Armada Big Bus SHD kami rutin melayani rute Medan–Berastagi dan Medan–Parapat dengan pengemudi khusus jalur pegunungan.',
       },
       {
-        q: 'Berapa DP untuk mengunci jadwal Big Bus di Haice Medan?',
+        q: 'Berapa DP untuk mengunci jadwal Big Bus di Hiace Medan?',
         a: 'Cukup DP 30% untuk mengunci jadwal unit dan kru, sedangkan pelunasan dilakukan di hari keberangkatan.',
       },
     ],
@@ -943,7 +943,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
   {
     slug: 'rekomendasi-sewa-alphard-dan-wedding-car-medan',
     title: 'Rekomendasi Sewa Alphard & Mercedes-Benz Wedding Car di Medan',
-    metaTitle: 'Sewa Alphard & Mercedes Wedding Car Medan | Haice',
+    metaTitle: 'Sewa Alphard & Mercedes Wedding Car Medan | Hiace',
     metaDesc:
       'Perbandingan Toyota Alphard Transformer dan Mercedes-Benz S-Class untuk mobil pengantin, tamu VVIP, dan acara resmi di Medan.',
     keyword: 'sewa alphard medan wedding car',
@@ -951,7 +951,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '5 mnt baca',
     date: '2026-12-04',
     authorName: 'Dian Siregar',
-    authorRole: 'Spesialis Protokol VIP & Wedding, Haice Medan',
+    authorRole: 'Spesialis Protokol VIP & Wedding, Hiace Medan',
     img: '/assets/hero-premium.webp',
     excerpt:
       'Dari pesta pernikahan adat hingga kunjungan direksi di Medan, pilih mobil mewah yang paling sesuai untuk momen spesial Anda.',
@@ -1008,12 +1008,12 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '6 mnt baca',
     date: '2026-12-08',
     authorName: 'Dian Siregar',
-    authorRole: 'Koordinator Operasional Bandara, Haice Medan',
+    authorRole: 'Koordinator Operasional Bandara, Hiace Medan',
     img: '/assets/hero-hiace.webp',
     excerpt:
       'Ketika pesawat delay hingga dini hari, pelayanan sesungguhnya baru dimulai saat seluruh kota sedang tertidur lelap.',
     tldr:
-      'Ketika pesawat keluarga beranggotakan 9 orang (termasuk dua lansia dan balita) mendarat terlambat 3 jam pada pukul 02.55 WIB di Kualanamu, tim Haice Medan tetap menunggu di pintu kedatangan dengan Hiace Premio Luxury yang sudah sejuk—mengubah kelelahan menjadi kelegaan.',
+      'Ketika pesawat keluarga beranggotakan 9 orang (termasuk dua lansia dan balita) mendarat terlambat 3 jam pada pukul 02.55 WIB di Kualanamu, tim Hiace Medan tetap menunggu di pintu kedatangan dengan Hiace Premio Luxury yang sudah sejuk—mengubah kelelahan menjadi kelegaan.',
     keyTakeaways: [
       'Pesawat delay tengah malam tidak pernah dibatalkan sepihak atau dikenai denda tunggu.',
       'Captain seat dengan legrest membuat lansia langsung bisa meluruskan kaki di tol.',
@@ -1026,13 +1026,13 @@ export const BLOG_POSTS_ID: BlogPost[] = [
       },
       {
         heading: 'Kami Pantau Radar Pesawat Agar Anda Tak Perlu Panik',
-        body: 'Di ruang kontrol Haice Medan, penumpang tidak perlu repot mengirim pesan berkali-kali saat gelisah di ruang tunggu. Tim kami memantau nomor penerbangan secara langsung dan mengirim satu pesan singkat sebelum pesawat lepas landas: "Tenang saja di jalan, Bang Hendra dan Hiace Premio tetap menunggu di Gate 2 jam berapa pun mendarat."',
+        body: 'Di ruang kontrol Hiace Medan, penumpang tidak perlu repot mengirim pesan berkali-kali saat gelisah di ruang tunggu. Tim kami memantau nomor penerbangan secara langsung dan mengirim satu pesan singkat sebelum pesawat lepas landas: "Tenang saja di jalan, Bang Hendra dan Hiace Premio tetap menunggu di Gate 2 jam berapa pun mendarat."',
         linkToSlug: 'transportasi-bandara-kualanamu-ke-medan-dan-berastagi',
         linkLabel: 'Pelajari sistem penjemputan 24 jam Bandara Kualanamu kami',
       },
       {
         heading: 'Tiga Menit dari Pintu Kedatangan ke Kabin Hangat',
-        body: 'Pukul 02.55 WIB, terminal kedatangan nyaris kosong. Begitu pintu kaca geser terbuka dan sang nenek keluar dengan kursi roda sambil menggendong cucu yang tertidur, papan nama Haice Medan langsung terlihat jelas. Dalam tiga menit, delapan koper besar masuk rapi ke bagasi.',
+        body: 'Pukul 02.55 WIB, terminal kedatangan nyaris kosong. Begitu pintu kaca geser terbuka dan sang nenek keluar dengan kursi roda sambil menggendong cucu yang tertidur, papan nama Hiace Medan langsung terlihat jelas. Dalam tiga menit, delapan koper besar masuk rapi ke bagasi.',
       },
       {
         heading: 'Hening yang Menenangkan di Tol Kualanamu',
@@ -1043,7 +1043,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     ],
     faqs: [
       {
-        q: 'Apakah Haice Medan benar-benar siap menjemput jam 2–4 pagi di Kualanamu?',
+        q: 'Apakah Hiace Medan benar-benar siap menjemput jam 2–4 pagi di Kualanamu?',
         a: 'Ya, layanan operasional bandara dan WhatsApp kami (+62 822-7750-8804) aktif 24 jam penuh untuk penerbangan dini hari.',
       },
       {
@@ -1069,7 +1069,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '6 mnt baca',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Koordinator Rute Senior, Haice Medan (9+ thn)',
+    authorRole: 'Koordinator Rute Senior, Hiace Medan (9+ thn)',
     img: '/assets/card-hiace-commuter.webp',
     excerpt:
       'Daripada terpisah di tiga mobil kecil, 14 alumni sepakat naik satu Hiace—menjadikan 5 jam perjalanan sebagai momen paling seru.',
@@ -1130,12 +1130,12 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '5 mnt baca',
     date: '2026-12-08',
     authorName: 'Dian Siregar',
-    authorRole: 'Spesialis Protokol VIP & Wedding, Haice Medan',
+    authorRole: 'Spesialis Protokol VIP & Wedding, Hiace Medan',
     img: '/assets/hero-premium.webp',
     excerpt:
       'Hari pernikahan penuh dengan kamera dan jadwal padat—terkadang momen paling berharga justru hadir di kursi belakang mobil pengantin.',
     tldr:
-      'Di pagi pernikahan yang sibuk di Medan, seorang mempelai wanita dan ayahnya menemukan lima menit ketenangan berharga di dalam Toyota Alphard Transformer hitam—terlindung kaca akustik, pintu geser elektrik ramah gaun pengantin, serta chauffeur Haice Medan yang memahami momen pribadi keluarga.',
+      'Di pagi pernikahan yang sibuk di Medan, seorang mempelai wanita dan ayahnya menemukan lima menit ketenangan berharga di dalam Toyota Alphard Transformer hitam—terlindung kaca akustik, pintu geser elektrik ramah gaun pengantin, serta chauffeur Hiace Medan yang memahami momen pribadi keluarga.',
     keyTakeaways: [
       'Pintu geser elektrik dan plafon tinggi menjaga gaun pengantin & suntiang tetap rapi.',
       'Kabin senyap memberi ruang tenang bagi keluarga sebelum memasuki ballroom.',
@@ -1177,7 +1177,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
   {
     slug: '45-guru-satu-big-bus-jalan-berastagi',
     title: '45 Guru, Satu Big Bus SHD & Tawa Sepanjang Tanjakan Berastagi',
-    metaTitle: 'Kisah 45 Guru & 1 Big Bus SHD ke Berastagi | Haice',
+    metaTitle: 'Kisah 45 Guru & 1 Big Bus SHD ke Berastagi | Hiace',
     metaDesc:
       'Bagaimana satu Big Bus SHD mengubah perjalanan gathering 45 guru dari Medan ke Berastagi menjadi perayaan penuh tawa.',
     keyword: 'cerita sewa big bus shd berastagi',
@@ -1185,7 +1185,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '6 mnt baca',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Koordinator Rute Senior, Haice Medan (9+ thn)',
+    authorRole: 'Koordinator Rute Senior, Hiace Medan (9+ thn)',
     img: '/assets/card-bigbus.webp',
     excerpt:
       'Untuk pertama kalinya dalam satu semester, tak ada yang mengoreksi ujian—45 guru bernyanyi bersama menatap kabut Sibolangit.',
@@ -1242,7 +1242,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     readTime: '5 mnt baca',
     date: '2026-12-08',
     authorName: 'Rizal Nasution',
-    authorRole: 'Koordinator Rute Senior, Haice Medan (9+ thn)',
+    authorRole: 'Koordinator Rute Senior, Hiace Medan (9+ thn)',
     img: '/assets/card-hiace-lux.webp',
     excerpt:
       'Perjalanan hebat bukan sekadar tiba di hotel—melainkan menikmati punggung bukit pinus dan tebing kaldera dari jendela kabin yang senyap.',

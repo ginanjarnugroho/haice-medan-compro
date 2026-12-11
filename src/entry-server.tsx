@@ -17,9 +17,9 @@ const trimAtWord = (text: string, max: number) => {
 const fitTitle = (raw: string, l: Lang): string => {
   let t = raw.trim();
   if (t.length < 50) {
-    const suffix = t.includes('Haice Medan')
+    const suffix = t.includes('Hiace Medan')
       ? (l === 'en' ? ' — Medan & Toba' : ' — Medan & Toba')
-      : ' | Haice Medan';
+      : ' | Hiace Medan';
     t = `${t}${suffix}`;
   }
   return trimAtWord(t, 60);
@@ -35,13 +35,13 @@ const fitDesc = (raw: string, l: Lang): string => {
             ' Reserve 24/7 at +62 822-7750-8804.',
             ' Book 24/7: +62 822-7750-8804.',
             ' Ready 24/7 in Medan.',
-            ' Haice Medan.',
+            ' Hiace Medan.',
           ]
         : [
-            ' Pesan resmi 24 jam via Haice Medan.',
+            ' Pesan resmi 24 jam via Hiace Medan.',
             ' Info & booking: +62 822-7750-8804.',
             ' Siap 24 jam di Medan.',
-            ' Haice Medan.',
+            ' Hiace Medan.',
           ];
     for (const extra of extras) {
       if (base.length + extra.length <= 156) {
@@ -62,73 +62,73 @@ const SUBPAGE_META: Record<
 > = {
   routes: {
     en: {
-      title: 'Medan, Kualanamu & Lake Toba Routes Rates | Haice Medan',
+      title: 'Medan, Kualanamu & Lake Toba Routes Rates | Hiace Medan',
       desc: 'Transparent charter rates from Kualanamu Airport (KNO) to Medan CBD, Berastagi highlands, Parapat Lake Toba, and Samosir with travel time guide.',
       name: 'Routes & Rates',
     },
     id: {
-      title: 'Rute & Tarif Wisata Medan, KNO, Danau Toba | Haice Medan',
+      title: 'Rute & Tarif Wisata Medan, KNO, Danau Toba | Hiace Medan',
       desc: 'Tarif sewa Hiace transparan dari Bandara Kualanamu (KNO) ke Kota Medan, Berastagi, Danau Toba Parapat, hingga Samosir dengan estimasi waktu.',
       name: 'Rute & Tarif',
     },
   },
   blog: {
     en: {
-      title: 'Medan & Lake Toba Travel Guides & Blog | Haice Medan',
-      desc: 'Local travel itineraries, Lake Toba 3D2N road trip guides, Berastagi highlands tips, and corporate transport insights by Haice Medan dispatch.',
+      title: 'Medan & Lake Toba Travel Guides & Blog | Hiace Medan',
+      desc: 'Local travel itineraries, Lake Toba 3D2N road trip guides, Berastagi highlands tips, and corporate transport insights by Hiace Medan dispatch.',
       name: 'Blog',
     },
     id: {
-      title: 'Blog & Panduan Wisata Medan Danau Toba | Haice Medan',
-      desc: 'Panduan itinerary Danau Toba 3H2M, tips wisata Berastagi, transfer Bandara Kualanamu 24 jam, dan cerita perjalanan grup bersama Haice Medan.',
+      title: 'Blog & Panduan Wisata Medan Danau Toba | Hiace Medan',
+      desc: 'Panduan itinerary Danau Toba 3H2M, tips wisata Berastagi, transfer Bandara Kualanamu 24 jam, dan cerita perjalanan grup bersama Hiace Medan.',
       name: 'Blog',
     },
   },
   faq: {
     en: {
-      title: 'Hiace & Bus Rental FAQ & Terms Guide | Haice Medan',
+      title: 'Hiace & Bus Rental FAQ & Terms Guide | Hiace Medan',
       desc: 'Clear answers on driver-included charter, fuel and toll options, Kualanamu (KNO) airport pickup, overtime rates, and 24/7 WhatsApp booking support.',
       name: 'FAQ',
     },
     id: {
-      title: 'FAQ & Ketentuan Sewa Hiace Bus Medan | Haice Medan',
+      title: 'FAQ & Ketentuan Sewa Hiace Bus Medan | Hiace Medan',
       desc: 'Pertanyaan umum sewa Hiace Medan: sistem sopir, paket BBM & tol, jemput Bandara Kualanamu (KNO), aturan overtime, dan cara booking WhatsApp 24 jam.',
       name: 'FAQ',
     },
   },
   contact: {
     en: {
-      title: 'Contact Medan Dispatch & 24/7 WhatsApp | Haice Medan',
+      title: 'Contact Medan Dispatch & 24/7 WhatsApp | Hiace Medan',
       desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our official garage at Jl. Sisingamangaraja No. 128, Medan.',
       name: 'Contact',
     },
     id: {
-      title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Haice Medan',
-      desc: 'Hubungi admin Haice Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
+      title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Hiace Medan',
+      desc: 'Hubungi admin Hiace Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
       name: 'Kontak',
     },
   },
   terms: {
     en: {
-      title: 'Rental Terms & Conditions — Charter Policy | Haice Medan',
-      desc: 'Read Haice Medan rental terms covering chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and overtime policy.',
+      title: 'Rental Terms & Conditions — Charter Policy | Hiace Medan',
+      desc: 'Read Hiace Medan rental terms covering chauffeur-included service, daily operating hours, Kualanamu flight delay guarantee, and overtime policy.',
       name: 'Terms & Conditions',
     },
     id: {
-      title: 'Syarat & Ketentuan Sewa Armada Resmi | Haice Medan',
-      desc: 'Syarat & ketentuan sewa armada Haice Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan aturan reschedule jadwal.',
+      title: 'Syarat & Ketentuan Sewa Armada Resmi | Hiace Medan',
+      desc: 'Syarat & ketentuan sewa armada Hiace Medan: sistem dengan sopir, durasi harian, jaminan delay Bandara Kualanamu, dan aturan reschedule jadwal.',
       name: 'Syarat & Ketentuan',
     },
   },
   privacy: {
     en: {
-      title: 'Customer Privacy Policy & Data Safety | Haice Medan',
-      desc: 'How Haice Medan collects and protects your reservation details, WhatsApp inquiries, and personal data safely without storing payment card details.',
+      title: 'Customer Privacy Policy & Data Safety | Hiace Medan',
+      desc: 'How Hiace Medan collects and protects your reservation details, WhatsApp inquiries, and personal data safely without storing payment card details.',
       name: 'Privacy Policy',
     },
     id: {
-      title: 'Kebijakan Privasi & Keamanan Data Sewa | Haice Medan',
-      desc: 'Komitmen Haice Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan Anda.',
+      title: 'Kebijakan Privasi & Keamanan Data Sewa | Hiace Medan',
+      desc: 'Komitmen Hiace Medan dalam menjaga kerahasiaan data pemesanan, informasi penerbangan Kualanamu, dan privasi pelanggan selama perjalanan Anda.',
       name: 'Kebijakan Privasi',
     },
   },
@@ -167,7 +167,7 @@ export function render({
   if (isAdmin) {
     return {
       html,
-      title: 'Haice Medan Studio CMS',
+      title: 'Hiace Medan Studio CMS',
       description: 'Internal fleet catalog and manual blog manager.',
       canonical: 'https://hiacemedan.com/admin/',
       ogImage: 'https://hiacemedan.com/assets/hero-hiace.webp',
@@ -205,7 +205,7 @@ export function render({
             jobTitle: post.authorRole,
             worksFor: {
               '@type': 'Organization',
-              name: 'Haice Medan',
+              name: 'Hiace Medan',
               url: 'https://hiacemedan.com/',
             },
           },
@@ -215,7 +215,7 @@ export function render({
           },
           publisher: {
             '@type': 'Organization',
-            name: 'Haice Medan',
+            name: 'Hiace Medan',
             logo: {
               '@type': 'ImageObject',
               url: 'https://hiacemedan.com/assets/hero-hiace.webp',
@@ -288,7 +288,7 @@ export function render({
       lang === 'en'
         ? `${unit.name} Rental Medan (${unit.seats})`
         : `Sewa ${unit.name} Medan (${unit.seats})`;
-    const unitTitle = baseUnitTitle.length <= 52 ? `${baseUnitTitle} | Haice` : baseUnitTitle;
+    const unitTitle = baseUnitTitle.length <= 52 ? `${baseUnitTitle} | Hiace` : baseUnitTitle;
     const unitDesc =
       lang === 'en'
         ? `Book ${unit.name} (${unit.seats}) in Medan & Lake Toba from ${unit.price}/day with driver. ${unit.cabin}.`
@@ -301,7 +301,7 @@ export function render({
           name: `${unit.name} (${unit.seats})`,
           description: unit.desc,
           image: ogImage,
-          brand: { '@type': 'Brand', name: 'Haice Medan' },
+          brand: { '@type': 'Brand', name: 'Hiace Medan' },
           offers: {
             '@type': 'Offer',
             price: String(unit.priceNum),
@@ -399,7 +399,7 @@ export function render({
           description: routeLanding.subtitle,
           provider: {
             '@type': 'AutoRental',
-            name: 'Haice Medan',
+            name: 'Hiace Medan',
             telephone: '+62-822-7750-8804',
             url: 'https://hiacemedan.com/',
           },
@@ -462,7 +462,7 @@ export function render({
     } else if (page === 'contact' || page === 'routes') {
       graph.push({
         '@type': 'AutoRental',
-        name: 'Haice Medan',
+        name: 'Hiace Medan',
         description: meta.desc,
         url: canonical,
         image: 'https://hiacemedan.com/assets/hero-hiace.webp',
@@ -523,7 +523,7 @@ export function render({
       '@graph': [
         {
           '@type': 'AutoRental',
-          name: 'Haice Medan',
+          name: 'Hiace Medan',
           description: COPY[lang].metaDesc,
           url: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id',
           telephone: '+62-822-7750-8804',

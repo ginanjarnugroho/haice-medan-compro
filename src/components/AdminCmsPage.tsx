@@ -208,7 +208,7 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
           <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
             <div className="flex items-center gap-2.5">
               <BrandLogo size={28} />
-              <span className="text-sm font-bold">Haice Medan Studio</span>
+              <span className="text-sm font-bold">Hiace Medan Studio</span>
             </div>
             <a
               href="/"
@@ -435,7 +435,7 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
         readTime: blogLang === 'en' ? '5 min read' : '5 mnt baca',
         date: today,
         authorName: 'Rizal Nasution',
-        authorRole: blogLang === 'en' ? 'Senior Route Coordinator, Haice Medan' : 'Koordinator Rute Senior, Haice Medan',
+        authorRole: blogLang === 'en' ? 'Senior Route Coordinator, Hiace Medan' : 'Koordinator Rute Senior, Hiace Medan',
         img: blogImg,
         excerpt: blogExcerpt.trim() || autoSummary,
         tldr: blogTldr.trim() || autoSummary,
@@ -506,7 +506,7 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
           <div className="flex items-center gap-3">
             <BrandLogo size={30} />
             <div>
-              <div className="text-sm font-bold tracking-tight">Haice Medan Studio</div>
+              <div className="text-sm font-bold tracking-tight">Hiace Medan Studio</div>
               <div className="text-[11px] text-[#5c5156]">Verified Owner Session</div>
             </div>
           </div>

@@ -51,7 +51,7 @@ export default function SiteNavbar({
         className="inline-flex items-center gap-2.5 font-light text-[22px] sm:text-[25px] tracking-tight whitespace-nowrap cursor-pointer"
       >
         <BrandLogo size={30} />
-        <span>Haice Medan</span>
+        <span>Hiace Medan</span>
       </a>
 
       <nav className="hidden lg:flex items-center gap-9" aria-label="Primary">
