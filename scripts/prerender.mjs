@@ -108,17 +108,4 @@ const notFoundHtml = `<!doctype html>
 `;
 fs.writeFileSync(path.join(staticDir, '404.html'), notFoundHtml, 'utf-8');
 
-// Apache cPanel .htaccess: 301 force HTTPS + non-www & real 404 for missing pages
-const htaccess = `RewriteEngine On
-RewriteBase /
-
-# Force HTTPS and non-www (301 permanent redirect)
-RewriteCond %{HTTPS} !=on [OR]
-RewriteCond %{HTTP_HOST} ^www\\.hiacemedan\\.com$ [NC]
-RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
-
-ErrorDocument 404 /404.html
-`;
-fs.writeFileSync(path.join(staticDir, '.htaccess'), htaccess, 'utf-8');
-
 console.log(`Pre-rendered ${allRoutes.length} static SEO pages into dist/static`);
