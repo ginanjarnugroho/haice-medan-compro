@@ -306,6 +306,7 @@ export function render({
             '@type': 'Offer',
             price: String(unit.priceNum),
             priceCurrency: 'IDR',
+            validFrom: '2026-01-01',
             priceValidUntil: '2027-12-31',
             availability: 'https://schema.org/InStock',
             url: canonical,
