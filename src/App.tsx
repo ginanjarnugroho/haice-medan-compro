@@ -254,7 +254,7 @@ export default function App({
 
   const toggleLanguage = () => switchLanguage(lang === 'id' ? 'en' : 'id');
   const [navSolid, setNavSolid] = useState(false);
-  const [heroReady, setHeroReady] = useState(false);
+  const [heroReady, setHeroReady] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [captionVisible, setCaptionVisible] = useState(false);
   const [vw, setVw] = useState(typeof window !== 'undefined' ? window.innerWidth : 1280);
@@ -571,7 +571,7 @@ export default function App({
       />
 
       <main className="flex-1 overflow-x-clip">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activePage}
             initial={{ opacity: 0, y: 12 }}
