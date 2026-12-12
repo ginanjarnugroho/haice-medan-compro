@@ -11,7 +11,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
     {
       title: t.col1,
       links: [
-        { label: 'Hiace Premio Luxury', href: `${p}/fleet/hiace-premio-luxury` },
+        { label: 'Hiace Premio Luxury (VIP)', href: `${p}/fleet/hiace-premio-luxury` },
         { label: 'Hiace Commuter', href: `${p}/fleet/hiace-commuter-executive` },
         { label: 'Mini Bus Elf Long', href: `${p}/fleet/isuzu-elf-long-giga` },
         { label: 'Big Bus SHD', href: `${p}/fleet/big-bus-shd-luxury` },
@@ -31,7 +31,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
       title: t.col3,
       links: [
         { label: t.about, href: p || '/', page: 'home' },
-        { label: lang === 'en' ? 'Travel Blog' : 'Blog Wisata', href: `${p}/blog`, page: 'blog' },
+        { label: lang === 'en' ? 'Travel Guides & Blog' : 'Artikel & Panduan', href: `${p}/blog`, page: 'blog' },
         { label: t.faq, href: `${p}/faq`, page: 'faq' },
         { label: lang === 'en' ? 'Contact Us' : 'Kontak Kami', href: `${p}/contact`, page: 'contact' },
       ],
