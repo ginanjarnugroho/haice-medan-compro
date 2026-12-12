@@ -22,6 +22,14 @@ const locMatches = [...sitemap.matchAll(/<loc>https:\/\/hiacemedan\.com([^<]+)<\
 const fleetMatches = [...sitemap.matchAll(/href="https:\/\/hiacemedan\.com(\/id\/fleet\/[^"]+)"/g)].map((m) => m[1]);
 const allRoutes = Array.from(new Set([...locMatches, ...fleetMatches]));
 
+function minifyHtml(html) {
+  return html
+    .replace(/\s*\r?\n\s*/g, ' ')
+    .replace(/ {2,}/g, ' ')
+    .replace(/> </g, '> <')
+    .trim();
+}
+
 for (const routePath of allRoutes) {
   const isId = routePath === '/id' || routePath.startsWith('/id/');
   const lang = isId ? 'id' : 'en';
@@ -67,7 +75,7 @@ for (const routePath of allRoutes) {
       : path.join(staticDir, `${cleanRoute}.html`);
 
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, rendered, 'utf-8');
+  fs.writeFileSync(outFile, minifyHtml(rendered), 'utf-8');
 }
 
 // Pre-render /admin CMS page with noindex, nofollow (excluded from sitemap)
