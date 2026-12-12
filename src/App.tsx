@@ -613,24 +613,28 @@ export default function App({
                     {t.heroSlides[0].words.map((w, wi) => (
                       <span key={w} className="hm-word-mask mr-[0.22em]">
                         <span className="hm-word" style={{ transitionDelay: `${wi * 90}ms` }}>{w}</span>
+                        {wi < t.heroSlides[0].words.length - 1 ? ' ' : ''}
                       </span>
                     ))}
+                    <span className="sr-only">
+                      {lang === 'en' ? ' — Luxury Van & Car Rental' : ' — Rental Mobil & Bus Wisata'}
+                    </span>
                   </h1>
                 )}
                 {idx === 1 && (
-                  <h2 className="hm-slide-title">
+                  <p className="hm-slide-title" aria-hidden={currentSlide !== 1}>
                     {t.heroSlides[1].words.map((w, wi) => (
                       <span key={w} className="hm-word-mask mr-[0.22em]">
                         <span className="hm-word" style={{ transitionDelay: `${wi * 70}ms` }}>{w}</span>
                       </span>
                     ))}
-                  </h2>
+                  </p>
                 )}
                 {idx === 2 && (
-                  <h2 className="hm-slide-title">
+                  <p className="hm-slide-title" aria-hidden={currentSlide !== 2}>
                     <span className="hm-word-mask"><span className="hm-word">{t.heroSlides[2].words[0]}</span></span><br />
                     <span className="hm-word-mask"><span className="hm-word">{t.heroSlides[2].words[1]}</span></span>
-                  </h2>
+                  </p>
                 )}
               </article>
             ))}
@@ -725,9 +729,9 @@ export default function App({
                 className="text-white transition-all duration-700"
                 style={{ clipPath: captionVisible ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)' }}
               >
-                <h3 className="font-light text-[clamp(26px,2.75vw,40px)] leading-[1.08] drop-shadow mb-2 whitespace-nowrap">
+                <p className="font-light text-[clamp(26px,2.75vw,40px)] leading-[1.08] drop-shadow mb-2 whitespace-nowrap">
                   {t.captions[currentSlide].title}
-                </h3>
+                </p>
                 <p className="text-[clamp(12px,1vw,14.5px)] opacity-90 max-w-[260px] ml-auto leading-snug">
                   {t.captions[currentSlide].desc}
                 </p>
@@ -1049,9 +1053,9 @@ export default function App({
                       <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8a7f83]">
                         {u.category} &middot; {u.seats}
                       </div>
-                      <h3 className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1 group-hover:underline">
+                      <p className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1 group-hover:underline">
                         {u.name}
-                      </h3>
+                      </p>
                       <p className="text-[12.5px] text-[#5c5156] mt-1 line-clamp-1">
                         {u.cabin}
                       </p>
@@ -1184,7 +1188,7 @@ export default function App({
                     <div className="text-[30px] sm:text-[34px] font-extrabold tracking-[-0.03em] leading-none pt-1">
                       {coupon.discount}
                     </div>
-                    <h3 className="text-[17px] font-bold tracking-tight">{coupon.title}</h3>
+                    <p className="text-[17px] font-bold tracking-tight">{coupon.title}</p>
                     <p className={`text-[13px] leading-relaxed ${coupon.dark ? 'text-white/75' : 'text-[#5c5156]'}`}>
                       {coupon.desc}
                     </p>
@@ -1308,7 +1312,7 @@ export default function App({
             ].map((s) => (
               <div key={s.step} className="space-y-3 border-t border-white/15 pt-6">
                 <div className="text-[36px] font-extrabold tracking-tight text-[#f39419] leading-none">{s.step}</div>
-                <h3 className="text-[20px] font-bold tracking-tight text-white">{s.title}</h3>
+                <p className="text-[20px] font-bold tracking-tight text-white">{s.title}</p>
                 <p className="text-[14px] leading-relaxed text-white/75">{s.desc}</p>
               </div>
             ))}
@@ -1367,7 +1371,7 @@ export default function App({
                   <div className="w-10 h-10 rounded-xl bg-[#f7d9c6] text-[#8C431C] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-[17px] font-bold tracking-tight text-[#1d1a1c]">{item.title}</h3>
+                  <p className="text-[17px] font-bold tracking-tight text-[#1d1a1c]">{item.title}</p>
                   <p className="text-[13.5px] leading-relaxed text-[#5c5156]">{item.desc}</p>
                 </div>
               );
@@ -1419,7 +1423,7 @@ export default function App({
                     <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#8C431C]">
                       {r.badge}
                     </span>
-                    <h3 className="font-serif-display text-[20px] text-[#1d1a1c] mt-2 leading-snug">{r.title}</h3>
+                    <p className="font-serif-display text-[20px] text-[#1d1a1c] mt-2 leading-snug">{r.title}</p>
                     <p className="text-[13px] text-[#5c5156] mt-2 leading-relaxed">{r.desc}</p>
                   </div>
                   <div className="pt-3.5 border-t border-black/[0.07] flex items-baseline justify-between">
@@ -1509,9 +1513,9 @@ export default function App({
                         <span className="text-black/25">&middot;</span>
                         <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
                       </div>
-                      <h3 className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
+                      <p className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
                         {post.title}
-                      </h3>
+                      </p>
                       <p className="text-[13px] leading-relaxed text-[#5c5156] line-clamp-2">{post.excerpt}</p>
                     </div>
                     <div className="pt-3 border-t border-black/[0.07] flex items-center justify-between text-[12px] font-semibold text-[#1d1a1c]">
@@ -1644,7 +1648,7 @@ export default function App({
         >
           <div onClick={(e) => e.stopPropagation()} className="bg-white rounded-[22px] w-full max-w-[760px] p-4 sm:p-6 shadow-2xl">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="font-serif-display text-[24px]">{t.fleetSection.compareTitle}</h3>
+              <p className="font-serif-display text-[24px]">{t.fleetSection.compareTitle}</p>
               <button type="button" onClick={() => setCompareModalOpen(false)} className="w-8 h-8 rounded-full bg-[#f4ece7] inline-flex items-center justify-center cursor-pointer">
                 <X className="w-4 h-4" />
               </button>

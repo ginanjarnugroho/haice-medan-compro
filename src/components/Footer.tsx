@@ -85,7 +85,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
             {/* Directory Columns */}
             {cols.map((col) => (
               <div key={col.title} className="space-y-4 sm:space-y-5">
-                <h4 className="text-[13px] font-semibold uppercase tracking-wider text-[#8a7f83]">{col.title}</h4>
+                <p className="text-[13px] font-semibold uppercase tracking-wider text-[#8a7f83]">{col.title}</p>
                 <ul className="space-y-3">
                   {col.links.map((item) => (
                     <li key={item.label}>
@@ -190,14 +190,15 @@ function GlassText() {
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         className="relative"
       >
-        <motion.h2
+        <motion.p
+          aria-hidden="true"
           animate={{ y: [0, -7, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           className="text-[min(24vw,320px)] font-bold tracking-normal leading-none select-none text-[#fffaf6] px-4"
           style={{ filter: 'url(#glass-effect)' }}
         >
           hiace
-        </motion.h2>
+        </motion.p>
       </motion.div>
     </div>
   );
