@@ -59,7 +59,7 @@ export const COPY = {
       bookUnit: 'Booking Unit Ini',
     },
     routesSection: {
-      heading: 'Paket Rute Populer Sumatera Utara',
+      heading: 'Rute Populer Medan & Danau Toba',
       subPrefix: 'Tersedia pilihan ',
       subStrong1: 'Unit + Sopir',
       subMid: ' maupun ',
@@ -89,7 +89,7 @@ export const COPY = {
       cta: 'Lihat Detail & Booking →',
     },
     faqSection: {
-      heading: 'Pertanyaan Umum (FAQ)',
+      heading: 'FAQ Sewa Hiace & Rental Mobil Medan',
       items: [
         { q: 'Apakah harga sewa Hiace, Mini Bus, dan Bus sudah termasuk sopir?', a: 'Ya, seluruh armada Hiace, Mini Bus, Big Bus SHD (Bus Gedek), dan Mobil Premium sudah termasuk jasa sopir berpengalaman yang menguasai rute Medan, Kualanamu, Berastagi, hingga Danau Toba.', open: true },
         { q: 'Bagaimana sistem pembayaran dan DP booking armada?', a: 'Cukup DP 30% untuk mengunci jadwal unit pilihan Anda, dan pelunasan dilakukan pada hari keberangkatan sebelum perjalanan dimulai.' },
@@ -169,7 +169,7 @@ export const COPY = {
       bookUnit: 'Book This Unit',
     },
     routesSection: {
-      heading: 'Popular North Sumatra Routes',
+      heading: 'Popular Medan & Lake Toba Routes',
       subPrefix: 'Choose between ',
       subStrong1: 'Vehicle + Driver',
       subMid: ' or ',
@@ -199,7 +199,7 @@ export const COPY = {
       cta: 'View Details & Book →',
     },
     faqSection: {
-      heading: 'Frequently Asked Questions',
+      heading: 'Medan Car Rental & Hiace FAQ',
       items: [
         { q: 'Do Hiace, Mini Bus, and Bus rentals include a driver?', a: 'Yes, all Hiace, Mini Bus, Big Bus SHD, and Luxury Car rentals include an experienced English/Indonesian-speaking driver familiar with Medan, Kualanamu, Berastagi, and Lake Toba.', open: true },
         { q: 'How do booking deposits and payments work?', a: 'A 30% deposit secures your vehicle schedule, with the remaining balance settled on the departure day.' },

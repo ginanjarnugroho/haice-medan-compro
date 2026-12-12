@@ -968,7 +968,7 @@ export default function App({
                 {lang === 'en' ? 'OUR FLEET' : 'PILIHAN ARMADA'}
               </div>
               <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
-                {lang === 'en' ? 'Find the right ride.' : 'Pilih unit terbaik Anda.'}
+                {lang === 'en' ? 'Medan Car Rental & Hiace Fleet' : 'Armada Rental Mobil & Sewa Hiace Medan'}
               </h2>
               <p className="text-[14.5px] text-[#5c5156] mt-1.5 max-w-lg">
                 {lang === 'en'
