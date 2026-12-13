@@ -67,3 +67,43 @@ Hiace Medan operates 24/7 with transparent daily rates, professional local drive
 - [Jalur Baru Samosir-Tigaras Danau Toba Lebih Nyaman dengan Sewa Hiace Medan](https://hiacemedan.com/id/blog/jalur-baru-simarjarunjung-danau-toba-sewa-hiace-2026-12-12): Nikmati rute penyeberangan baru Samosir-Tigaras Danau Toba dengan layanan sewa Toyota Hiace Medan. Perjalanan liburan keluarga jadi lebih aman dan nyaman.
 - [Hiace Premio vs Isuzu Elf Long: Choosing the Ultimate North Sumatra Group Transport](https://hiacemedan.com/blog/hiace-and-elf-long-fleet-choices-north-sumatra): Compare Toyota Hiace Premio and Isuzu Elf Long for group trips from Medan to Lake Toba and Berastagi. Choose the right comfort for your journey.
 - [Hiace Premio vs Isuzu Elf Long: Pilihan Terbaik Transportasi Wisata Sumut](https://hiacemedan.com/id/blog/pilihan-hiace-dan-elf-long-wisata-sumatera-utara): Bandingkan Toyota Hiace Premio dan Isuzu Elf Long untuk liburan rombongan dari Medan ke Danau Toba dan Berastagi. Temukan kendaraan paling nyaman.
+
+[product]
+name = "Medan Car Rental & Hiace Charter with Driver | Hiace Medan"
+locale = "en"
+headline = "RENT HIACE MEDAN â Luxury Van & Car Rental"
+summary = "Medan car rental with English-speaking driver: Toyota Hiace Premio, Alphard VIP, SUV & tour bus for Kualanamu, Berastagi & Lake Toba. 24/7 dispatch."
+features = [
+  "Medan Car Rental & Hiace Fleet",
+  "Save more on every trip.",
+  "Three steps. Zero hassle.",
+  "Built for North Sumatra roads.",
+  "Popular Medan & Lake Toba Routes",
+]
+links.home = "https://hiacemedan.com/"
+links.feedback = "/feedback"
+
+# Medan Car Rental & Hiace Charter with Driver | Hiace Medan
+
+> Medan car rental with English-speaking driver: Toyota Hiace Premio, Alphard VIP, SUV & tour bus for Kualanamu, Berastagi & Lake Toba. 24/7 dispatch.
+
+## Main Content
+- [Home](https://hiacemedan.com/)
+- [Travel Blog](https://hiacemedan.com/blog)
+- [Contact](https://hiacemedan.com/contact)
+- [Hiace Premio vs Isuzu Elf Long Medan](https://hiacemedan.com/blog/hiace-and-elf-long-fleet-choices-north-sumatra)
+
+## Other Resources
+- [Routes & Rates](https://hiacemedan.com/routes)
+- [FAQ](https://hiacemedan.com/faq)
+- [EN](https://hiacemedan.com/id)
+- [Hiace Premio Luxury](https://hiacemedan.com/fleet/hiace-premio-luxury)
+- [Hiace Commuter Executive](https://hiacemedan.com/fleet/hiace-commuter-executive)
+- [Hiace Premio Standard](https://hiacemedan.com/fleet/hiace-premio-standard)
+- [Isuzu Elf Long Giga](https://hiacemedan.com/fleet/isuzu-elf-long-giga)
+- [Medium Bus Pariwisata](https://hiacemedan.com/fleet/medium-bus-pariwisata)
+- [Big Bus SHD Luxury](https://hiacemedan.com/fleet/big-bus-shd-luxury)
+- [Toyota Alphard Transformer](https://hiacemedan.com/fleet/toyota-alphard-transformer)
+
+## Optional
+- [Feedback](/feedback)
