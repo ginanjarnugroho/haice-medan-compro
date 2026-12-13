@@ -535,4 +535,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Auto-generated Daily Blog (2026-12-13) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/complete-lake-toba-private-transport-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/complete-lake-toba-private-transport-guide" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-lengkap-transportasi-pribadi-danau-toba" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/panduan-lengkap-transportasi-pribadi-danau-toba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/complete-lake-toba-private-transport-guide" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-lengkap-transportasi-pribadi-danau-toba" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
