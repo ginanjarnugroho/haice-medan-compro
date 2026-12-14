@@ -589,4 +589,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Auto-generated Daily Blog (2026-12-14) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/manasik-hajji-charter-bus-medan-groups</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/manasik-hajji-charter-bus-medan-groups" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-sewa-bus-besar-acara-besar-medan" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/panduan-sewa-bus-besar-acara-besar-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/manasik-hajji-charter-bus-medan-groups" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-sewa-bus-besar-acara-besar-medan" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
