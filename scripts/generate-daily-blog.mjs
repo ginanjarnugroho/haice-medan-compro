@@ -43,41 +43,79 @@ const generated = JSON.parse(fs.readFileSync(generatedPath, 'utf-8'));
 
 const baseEnSlugs = [...blogsTs.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]).slice(0, 10);
 const baseIdSlugs = [...blogsTs.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]).slice(10, 20);
+const baseTitles = [...blogsTs.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
 const allExistingEnSlugs = [...generated.en.map((p) => p.slug), ...baseEnSlugs];
 const allExistingIdSlugs = [...generated.id.map((p) => p.slug), ...baseIdSlugs];
+const allExistingTitles = [
+  ...generated.en.map((p) => p.title),
+  ...generated.id.map((p) => p.title),
+  ...baseTitles,
+];
 
 const validImages = [
   '/assets/card-hiace-lux.webp',
   '/assets/card-hiace-commuter.webp',
   '/assets/hero-hiace.webp',
+  '/assets/card-minibus.webp',
   '/assets/card-bigbus.webp',
   '/assets/hero-premium.webp',
+  '/assets/card-innova-zenix.webp',
+  '/assets/card-fortuner.webp',
 ];
 
 const fleetUnits = [
-  { id: 0, name: 'Hiace Premio Luxury' },
-  { id: 1, name: 'Hiace Commuter Executive' },
-  { id: 2, name: 'Hiace Premio Standard' },
-  { id: 3, name: 'Isuzu Elf Long Giga' },
-  { id: 4, name: 'Medium Bus Pariwisata' },
-  { id: 5, name: 'Big Bus SHD Luxury' },
-  { id: 6, name: 'Toyota Alphard Transformer' },
-  { id: 7, name: 'Mercedes-Benz S-Class' },
+  { id: 0, name: 'Hiace Premio Luxury', slug: 'hiace-premio-luxury' },
+  { id: 1, name: 'Hiace Commuter Executive', slug: 'hiace-commuter-executive' },
+  { id: 2, name: 'Hiace Premio Standard', slug: 'hiace-premio-standard' },
+  { id: 3, name: 'Isuzu Elf Long Giga', slug: 'isuzu-elf-long-giga' },
+  { id: 4, name: 'Medium Bus Pariwisata', slug: 'medium-bus-pariwisata' },
+  { id: 5, name: 'Big Bus SHD Luxury', slug: 'big-bus-shd-luxury' },
+  { id: 6, name: 'Toyota Alphard Transformer', slug: 'toyota-alphard-transformer' },
+  { id: 7, name: 'Mercedes-Benz S-Class', slug: 'mercedes-benz-s-class' },
+  { id: 8, name: 'Toyota Innova Zenix Hybrid', slug: 'toyota-innova-zenix-hybrid' },
+  { id: 9, name: 'Toyota Fortuner GR Sport', slug: 'toyota-fortuner-gr-sport' },
+];
+
+const targetLinksEn = [
+  '/medan-car-rental (Medan Car Rental with Driver)',
+  '/kualanamu-airport-transfer (Kualanamu Airport Transfer)',
+  '/medan-to-lake-toba-hiace (Medan to Lake Toba Hiace Charter)',
+  '/medan-to-berastagi-hiace (Medan to Berastagi Hiace)',
+  '/charter-bus-medan (Charter Bus Medan)',
+  '/routes (North Sumatra Routes & Rates)',
+  '/fleet/hiace-premio-luxury (Hiace Premio Luxury)',
+  '/fleet/toyota-innova-zenix-hybrid (Toyota Innova Zenix Hybrid)',
+];
+
+const targetLinksId = [
+  '/id/medan-car-rental (Rental Mobil Medan Resmi)',
+  '/id/kualanamu-airport-transfer (Antar Jemput Bandara Kualanamu)',
+  '/id/medan-to-lake-toba-hiace (Sewa Hiace Medan ke Danau Toba)',
+  '/id/medan-to-berastagi-hiace (Sewa Hiace Medan ke Berastagi)',
+  '/id/charter-bus-medan (Sewa Bus Pariwisata Medan)',
+  '/id/routes (Rute & Tarif Sumatera Utara)',
+  '/id/fleet/hiace-premio-luxury (Hiace Premio Luxury)',
+  '/id/fleet/toyota-innova-zenix-hybrid (Toyota Innova Zenix Hybrid)',
 ];
 
 const customTopic = (process.env.CUSTOM_TOPIC || '').trim();
 
-const prompt = `You are the Senior Travel Editor for Hiace Medan (https://hiacemedan.com/), a chauffeur-driven Toyota Hiace, Mini Bus, Big Bus SHD, and Luxury Car (Alphard / Mercedes) charter service in Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba.
+const prompt = `You are the Senior Travel & SEO Editor for Hiace Medan (https://hiacemedan.com/), a chauffeur-driven Toyota Hiace, Innova Zenix, Fortuner, Mini Bus, Big Bus SHD, and Luxury Car (Alphard / Mercedes) charter service in Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba — serving Indonesia, Malaysia, Singapore, and European travelers.
 
 Today's date: ${today}.
 ${customTopic ? `REQUIRED TOPIC TO WRITE ABOUT: "${customTopic}"\nWrite specifically about this topic in an engaging, authoritative way for travelers & corporate clients.` : `Trending regional headlines for topic inspiration ONLY (DO NOT copy wording; write 100% original, plagiarism-free content):
 ${trendingTopics.length ? trendingTopics.map((t, i) => `${i + 1}. ${t}`).join('\n') : '- Lake Toba & Samosir seasonal travel\n- Kualanamu Airport toll road transfers\n- Berastagi weekend family group trips'}`}
 
-Existing English slugs (avoid repeating these topics; pick 2 for relatedSlugs and 1-2 for section linkToSlug):
-${allExistingEnSlugs.join(', ')}
+Existing slugs (NEVER reuse these slugs; pick 2 for relatedSlugs and 1-2 for section linkToSlug):
+EN: ${allExistingEnSlugs.join(', ')}
+ID: ${allExistingIdSlugs.join(', ')}
 
-Existing Indonesian slugs (avoid repeating these topics; pick 2 for relatedSlugs and 1-2 for section linkToSlug):
-${allExistingIdSlugs.join(', ')}
+Existing article titles (NEVER duplicate or closely paraphrase any of these titles/angles):
+${allExistingTitles.slice(0, 30).map((t) => `- ${t}`).join('\n')}
+
+Target money pages for contextual HTML backlinks inside section.body:
+EN: ${targetLinksEn.join(' | ')}
+ID: ${targetLinksId.join(' | ')}
 
 Available images (choose ONE from this exact list):
 ${validImages.join(', ')}
@@ -86,12 +124,12 @@ Available fleet units (choose ONE matching id + name):
 ${fleetUnits.map((u) => `${u.id}: ${u.name}`).join(', ')}
 
 Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
-- "slug": lowercase hyphenated URL slug (unique, 4-8 words)
-- "title": engaging H1 headline
-- "metaTitle": SEO title STRICTLY between 42 and 58 characters
-- "metaDesc": SEO meta description STRICTLY between 120 and 152 characters
-- "keyword": target long-tail keyword
-- "category": e.g. "Travel Guide" / "Panduan Wisata" or "Storytelling"
+- "slug": lowercase hyphenated URL slug (unique, 4-8 words, contains primary keyword)
+- "title": unique, compelling H1 headline (50-70 chars, distinct from all existing titles)
+- "metaTitle": SEO title STRICTLY between 45 and 58 characters
+- "metaDesc": SEO meta description STRICTLY between 125 and 152 characters
+- "keyword": target long-tail keyword (e.g. "medan car rental ...", "sewa hiace medan ...")
+- "category": "Travel Guide" / "Panduan Wisata" or "Storytelling"
 - "readTime": "6 min read" / "6 mnt baca"
 - "date": "${today}"
 - "authorName": "Rizal Nasution" or "Dian Siregar"
@@ -100,13 +138,17 @@ Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 - "excerpt": 1-2 sentence summary (120-180 chars)
 - "tldr": 45-60 word direct-answer summary optimized for Google Featured Snippets & AI Overviews
 - "keyTakeaways": array of 3 concise bullet strings
-- "sections": array of 4 rich sections, each with { "heading" (question-phrased H2 where natural), "body" (100-150 words of original, factual North Sumatra road/travel advice or vivid storytelling), optional "linkToSlug" (must be an existing slug from the list above), optional "linkLabel" }
-- "faqs": array of 2 objects { "q", "a" }
+- "sections": array of 4 rich sections, each with:
+  - "heading": question-phrased or keyword-rich H2
+  - "body": clean HTML string (120-170 words per section using <p>...</p>, optional <ul><li>...</li></ul>, and <strong>...</strong>). MUST include at least 2 contextual internal <a href="..."> links across the sections pointing to relevant Target money pages above (e.g. <a href="/medan-car-rental">Medan car rental with driver</a> or <a href="/id/medan-to-lake-toba-hiace">sewa Hiace Medan ke Danau Toba</a>). The 4th section MUST end with a natural booking CTA paragraph linking to WhatsApp (<a href="https://wa.me/6282277508804" target="_blank" rel="noopener noreferrer">+62 822-7750-8804</a>) and the recommended fleet or <a href="/routes">routes &amp; rates</a> page.
+  - optional "linkToSlug": existing blog slug from the list above
+  - optional "linkLabel": anchor label for the related guide card
+- "faqs": array of 3 objects { "q", "a" }
 - "relatedSlugs": array of 2 existing slugs from the list above
-- "recommendedUnitId": number (0-7)
+- "recommendedUnitId": number (0-9)
 - "recommendedUnitName": matching unit name
 
-Ensure rates match Hiace Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day).`;
+Ensure rates match Hiace Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day, Innova Zenix Hybrid Rp 1.150.000/day).`;
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const geminiRes = await fetch(
@@ -142,12 +184,43 @@ if (!parsed?.en?.slug || !parsed?.id?.slug) {
   process.exit(1);
 }
 
-// Enforce strict SEOquake bounds & safe defaults
+function normalizeWords(str) {
+  return new Set(
+    String(str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 2),
+  );
+}
+
+function isNearDuplicateTitle(newTitle) {
+  const newSet = normalizeWords(newTitle);
+  if (newSet.size === 0) return false;
+  return allExistingTitles.some((oldTitle) => {
+    const oldSet = normalizeWords(oldTitle);
+    const inter = [...newSet].filter((w) => oldSet.has(w)).length;
+    const union = new Set([...newSet, ...oldSet]).size;
+    return union > 0 && inter / union >= 0.7;
+  });
+}
+
+if (isNearDuplicateTitle(parsed.en.title) || isNearDuplicateTitle(parsed.id.title)) {
+  console.error('Generated title too similar to an existing article. Aborting to prevent duplicate content.');
+  process.exit(1);
+}
+
+// Enforce strict SEOquake bounds, target money-page backlinks, WhatsApp CTA & safe defaults
 for (const [lang, post] of [['en', parsed.en], ['id', parsed.id]]) {
   post.date = today;
   if (!validImages.includes(post.img)) post.img = validImages[0];
   if (post.metaTitle.length > 60) post.metaTitle = post.metaTitle.slice(0, 57).trim();
   if (post.metaDesc.length > 155) post.metaDesc = post.metaDesc.slice(0, 152).trim() + '...';
+
+  const matchedUnit = fleetUnits.find((u) => u.id === Number(post.recommendedUnitId)) || fleetUnits[0];
+  post.recommendedUnitId = matchedUnit.id;
+  post.recommendedUnitName = matchedUnit.name;
+
   const validPool = lang === 'en' ? allExistingEnSlugs : allExistingIdSlugs;
   post.relatedSlugs = (post.relatedSlugs || []).filter((s) => validPool.includes(s)).slice(0, 2);
   if (post.relatedSlugs.length === 0) post.relatedSlugs = validPool.slice(0, 2);
@@ -155,6 +228,29 @@ for (const [lang, post] of [['en', parsed.en], ['id', parsed.id]]) {
     if (sec.linkToSlug && !validPool.includes(sec.linkToSlug)) {
       delete sec.linkToSlug;
       delete sec.linkLabel;
+    }
+  }
+
+  // Guarantee contextual backlinks to target money pages + WhatsApp CTA
+  if (Array.isArray(post.sections) && post.sections.length > 0) {
+    const allBody = post.sections.map((s) => s.body || '').join(' ');
+    const hasMoneyLink = /href="\/(id\/)?(medan-car-rental|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan|routes|fleet\/)/.test(allBody);
+    const hasWaCta = /wa\.me\/6282277508804/.test(allBody);
+    const lastSec = post.sections[post.sections.length - 1];
+    const p = lang === 'en' ? '' : '/id';
+    if (!hasMoneyLink) {
+      const linkHtml =
+        lang === 'en'
+          ? `<p>Explore our <a href="/medan-car-rental">Medan car rental with driver</a> options, compare <a href="/routes">North Sumatra routes &amp; rates</a>, or inspect the <a href="/fleet/${matchedUnit.slug}">${matchedUnit.name}</a> before your trip.</p>`
+          : `<p>Lihat layanan <a href="/id/medan-car-rental">rental mobil Medan resmi</a>, cek <a href="/id/routes">daftar rute &amp; tarif Sumatera Utara</a>, atau lihat detail armada <a href="/id/fleet/${matchedUnit.slug}">${matchedUnit.name}</a> sebelum berangkat.</p>`;
+      lastSec.body = `${lastSec.body}\n${linkHtml}`;
+    }
+    if (!hasWaCta) {
+      const ctaHtml =
+        lang === 'en'
+          ? `<p><strong>Ready to lock in your vehicle?</strong> Message our 24/7 dispatch team on <a href="https://wa.me/6282277508804" target="_blank" rel="noopener noreferrer">WhatsApp (+62 822-7750-8804)</a> or view <a href="${p || ''}/medan-to-lake-toba-hiace">Lake Toba Hiace charter packages</a> for instant confirmation.</p>`
+          : `<p><strong>Siap kunci jadwal armada?</strong> Hubungi tim kami 24/7 melalui <a href="https://wa.me/6282277508804" target="_blank" rel="noopener noreferrer">WhatsApp (+62 822-7750-8804)</a> atau cek <a href="/id/medan-to-lake-toba-hiace">paket sewa Hiace Medan ke Danau Toba</a> untuk konfirmasi instan.</p>`;
+      lastSec.body = `${lastSec.body}\n${ctaHtml}`;
     }
   }
 }
