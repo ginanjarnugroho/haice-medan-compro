@@ -58,6 +58,9 @@ DirectorySlash Off
     Header set Cache-Control "public, max-age=300, must-revalidate"
     Header append Vary "Accept"
   </FilesMatch>
+  <FilesMatch "^(robots\.txt|sitemap\.xml|llms\.txt)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
   <FilesMatch "\.md$">
     Header set Content-Type "text/markdown; charset=utf-8"
     Header set Cache-Control "public, max-age=300, must-revalidate"
