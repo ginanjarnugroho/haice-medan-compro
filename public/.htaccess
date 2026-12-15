@@ -15,6 +15,9 @@ DirectorySlash Off
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
 
+  # Serve /admin and /admin/ from admin/index.html
+  RewriteRule ^admin/?$ admin/index.html [L]
+
   # Serve extensionless URLs (/routes, /id, /id/routes, /blog/slug) directly from .html with HTTP 200
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !\.(html|xml|txt|json|js|css|png|jpg|jpeg|webp|svg|ico|woff2|map)$ [NC]
