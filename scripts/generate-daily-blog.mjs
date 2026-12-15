@@ -185,28 +185,55 @@ Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 
 Ensure rates match Hiace Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day, Innova Zenix Hybrid Rp 1.150.000/day).`;
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-const geminiRes = await fetch(
-  `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
-  {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.75,
-      },
-    }),
-  },
+const candidateModels = Array.from(
+  new Set([
+    process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    'gemini-2.5-flash-lite',
+    'gemini-2.5-flash',
+  ]),
 );
 
-if (!geminiRes.ok) {
-  console.error('Gemini API error:', geminiRes.status, await geminiRes.text());
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function callGeminiWithRetry() {
+  let lastError = '';
+  for (const model of candidateModels) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.75,
+              },
+            }),
+          },
+        );
+        if (res.ok) {
+          console.log(`Gemini succeeded with model=${model} (attempt ${attempt})`);
+          return await res.json();
+        }
+        const errBody = await res.text();
+        lastError = `model=${model} status=${res.status}: ${errBody}`;
+        console.warn(`Gemini attempt ${attempt} failed (${lastError.slice(0, 180)})`);
+        if (res.status === 404 || res.status === 400) break; // try next model immediately
+      } catch (err) {
+        lastError = `model=${model} network error: ${err.message}`;
+        console.warn(`Gemini attempt ${attempt} threw: ${err.message}`);
+      }
+      if (attempt < 3) await sleep(attempt * 5000);
+    }
+  }
+  console.error('All Gemini attempts failed:', lastError);
   process.exit(1);
 }
 
-const geminiData = await geminiRes.json();
+const geminiData = await callGeminiWithRetry();
 const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
 if (!rawText) {
   console.error('Empty Gemini response:', JSON.stringify(geminiData));
