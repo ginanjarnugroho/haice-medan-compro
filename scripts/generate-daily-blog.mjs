@@ -5,9 +5,13 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-if (!GEMINI_API_KEY) {
-  console.error('Missing GEMINI_API_KEY environment variable.');
+const AZURE_OPENAI_API_KEY = (process.env.AZURE_OPENAI_API_KEY || '').trim();
+const AZURE_OPENAI_ENDPOINT = (process.env.AZURE_OPENAI_ENDPOINT || '').trim().replace(/\/+$/, '');
+const AZURE_OPENAI_DEPLOYMENT = (process.env.AZURE_OPENAI_DEPLOYMENT || 'gpt-4.1').trim();
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
+
+if (!((AZURE_OPENAI_API_KEY && AZURE_OPENAI_ENDPOINT) || GEMINI_API_KEY)) {
+  console.error('Missing AZURE_OPENAI_API_KEY/AZURE_OPENAI_ENDPOINT or GEMINI_API_KEY environment variable.');
   process.exit(1);
 }
 
@@ -252,10 +256,73 @@ async function callGeminiWithRetry() {
   process.exit(1);
 }
 
-const geminiData = await callGeminiWithRetry();
-const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
+async function callAzureOpenAI() {
+  const deployments = Array.from(new Set([AZURE_OPENAI_DEPLOYMENT, 'gpt-4.1', 'gpt-5']));
+  let lastError = '';
+  for (const dep of deployments) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const isGpt5 = dep.startsWith('gpt-5');
+        const payload = {
+          messages: [
+            { role: 'system', content: 'You are a Senior Travel & SEO Editor. Always respond with valid JSON matching the user schema.' },
+            { role: 'user', content: prompt },
+          ],
+          response_format: { type: 'json_object' },
+          ...(isGpt5 ? { max_completion_tokens: 4500 } : { temperature: 0.75, max_tokens: 4500 }),
+        };
+        const res = await fetch(
+          `${AZURE_OPENAI_ENDPOINT}/openai/deployments/${dep}/chat/completions?api-version=2024-10-21`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'api-key': AZURE_OPENAI_API_KEY,
+            },
+            body: JSON.stringify(payload),
+          },
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const content = data?.choices?.[0]?.message?.content;
+          if (content) {
+            console.log(`Azure OpenAI succeeded with deployment=${dep} (attempt ${attempt})`);
+            return content;
+          }
+          lastError = `deployment=${dep} empty content`;
+        } else {
+          const errBody = await res.text();
+          lastError = `deployment=${dep} status=${res.status}: ${errBody}`;
+          console.warn(`Azure OpenAI attempt ${attempt} failed (${lastError.slice(0, 180)})`);
+          if (res.status === 404 || res.status === 400) break;
+        }
+      } catch (err) {
+        lastError = `deployment=${dep} network error: ${err.message}`;
+        console.warn(`Azure OpenAI attempt ${attempt} threw: ${err.message}`);
+      }
+      if (attempt < 3) await sleep(attempt * 5000);
+    }
+  }
+  throw new Error(`All Azure OpenAI attempts failed: ${lastError}`);
+}
+
+let rawText = '';
+if (AZURE_OPENAI_API_KEY && AZURE_OPENAI_ENDPOINT) {
+  try {
+    rawText = await callAzureOpenAI();
+  } catch (err) {
+    console.warn(err.message);
+    if (!GEMINI_API_KEY) process.exit(1);
+  }
+}
+
+if (!rawText && GEMINI_API_KEY) {
+  const geminiData = await callGeminiWithRetry();
+  rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+}
+
 if (!rawText) {
-  console.error('Empty Gemini response:', JSON.stringify(geminiData));
+  console.error('Empty AI response.');
   process.exit(1);
 }
 
