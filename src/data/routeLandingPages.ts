@@ -27,6 +27,19 @@ export interface RouteLandingData {
   highlights: string[];
   faqs: { q: string; a: string }[];
   waPrefill: string;
+  fleetHeading?: string;
+  highlightsHeading?: string;
+  faqHeading?: string;
+  rateTable?: {
+    heading: string;
+    sub: string;
+    rows: { unit: string; capacity: string; bestFor: string; price: string; slug: string }[];
+  };
+  coverage?: {
+    heading: string;
+    sub: string;
+    areas: { title: string; desc: string }[];
+  };
 }
 
 const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
@@ -44,11 +57,36 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         { label: 'Coverage Area', value: 'Medan · Toba · Sumut' },
       ],
       unitIds: [8, 9, 6],
+      fleetHeading: 'Medan Car Rental Fleet & Executive Units',
+      highlightsHeading: 'Why Book Medan Car Rental with Hiace Medan',
+      faqHeading: 'Medan Car Rental FAQ',
       highlights: [
         'Tailored for international visitors from Malaysia, Singapore, Europe, and domestic Indonesian families.',
         'All-Inclusive Fuel & Toll packages available so you never worry about local cash tolls or fuel stops.',
         '24/7 Kualanamu (KNO) airport meet-and-greet with transparent flat pricing and corporate invoices.',
+        'Flexible 12-hour Medan city charter, multi-day Lake Toba tours, or monthly corporate car rental.',
       ],
+      rateTable: {
+        heading: 'Medan Car Rental Daily Rates (With Driver)',
+        sub: 'Transparent daily rates including a licensed Medan chauffeur. Upgrade any vehicle to All-In (Fuel + Highway Tolls) on request.',
+        rows: [
+          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seats', bestFor: 'Medan CBD business & family comfort', price: 'Rp 1,150,000 / day', slug: 'toyota-innova-zenix-hybrid' },
+          { unit: 'Toyota Fortuner GR Sport', capacity: '6 Passengers', bestFor: 'Executive SUV & plantation/out-of-town trips', price: 'Rp 1,450,000 / day', slug: 'toyota-fortuner-gr-sport' },
+          { unit: 'Toyota Hiace Premio Luxury', capacity: '9 Captain Seats', bestFor: 'VIP family & Lake Toba 3D2N touring', price: 'Rp 1,850,000 / day', slug: 'hiace-premio-luxury' },
+          { unit: 'Toyota Alphard Transformer', capacity: '6 VIP Seats', bestFor: 'VVIP guests, diplomats & luxury weddings', price: 'Rp 2,900,000 / day', slug: 'toyota-alphard-transformer' },
+          { unit: 'Mercedes-Benz S-Class', capacity: '3 VIP Passengers', bestFor: 'Executive protocol & state-level events', price: 'Rp 5,500,000 / day', slug: 'mercedes-benz-s-class' },
+        ],
+      },
+      coverage: {
+        heading: 'Medan Car Rental Coverage Areas & Services',
+        sub: 'Direct door-to-door pickup across Greater Medan, industrial zones, and North Sumatra highland destinations.',
+        areas: [
+          { title: 'Medan CBD & City Hotels', desc: 'JW Marriott, Adimulia, Cambridge, Santika Premiere, Grand Mercure, and Medan Polonia business districts.' },
+          { title: 'Kualanamu Airport (KNO) & Deliserdang', desc: '24/7 arrival hall meet-and-greet with live flight tracking and direct expressway access.' },
+          { title: 'Binjai, Belawan & KIM Industrial Area', desc: 'Corporate car rental for factory inspections, port logistics meetings, and daily executive commutes.' },
+          { title: 'Berastagi, Parapat & Lake Toba', desc: 'Experienced mountain chauffeurs for multi-day North Sumatra sightseeing and Samosir ferry connections.' },
+        ],
+      },
       faqs: [
         {
           q: 'Do your Medan car rental drivers speak English or Malay?',
@@ -56,11 +94,15 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         },
         {
           q: 'Can I book a private car for Medan CBD business meetings and Lake Toba?',
-          a: 'Yes. Choose Toyota Alphard VIP, Mercedes-Benz S-Class, or Hiace Premio Luxury for executive city meetings or multi-day Sumatra tours.',
+          a: 'Yes. Choose Toyota Innova Zenix Hybrid, Fortuner GR Sport, Alphard VIP, or Hiace Premio Luxury for executive city meetings or multi-day Sumatra tours.',
         },
         {
           q: 'Is self-drive (lepas kunci) available in Medan?',
           a: 'All vehicles include a licensed company chauffeur for maximum safety on North Sumatra highways and mountain passes.',
+        },
+        {
+          q: 'What is included in the Medan car rental daily rate?',
+          a: 'Standard packages include the vehicle and 12-hour driver service. You can also choose our All-In package covering fuel, highway tolls, and driver meals.',
         },
       ],
       waPrefill: 'Hello Hiace Medan, I would like to book a Medan Car Rental with private driver.',
@@ -216,11 +258,36 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         { label: 'Area Layanan', value: 'Medan · KNO · Danau Toba' },
       ],
       unitIds: [8, 9, 6],
+      fleetHeading: 'Pilihan Armada Rental Mobil Medan Terbaik',
+      highlightsHeading: 'Keunggulan Rental Mobil Medan di Hiace Medan',
+      faqHeading: 'Pertanyaan Umum Rental Mobil Medan',
       highlights: [
         'Melayani wisatawan domestik Indonesia, tamu Malaysia/Singapura, hingga turis Eropa dengan sopir komunikatif.',
         'Tersedia pilihan paket Unit + Sopir maupun All-In BBM & Tol tanpa biaya tersembunyi.',
         'Siaga 24 jam penjemputan Bandara Kualanamu (KNO), hotel pusat Kota Medan, dan kunjungan dinas.',
+        'Cocok untuk sewa harian 12 jam dalam kota, kontrak korporat/kantor, acara pernikahan VIP, maupun touring Sumatera Utara.',
       ],
+      rateTable: {
+        heading: 'Daftar Harga Rental Mobil Medan (Harian + Sopir)',
+        sub: 'Tarif transparan untuk pemakaian dalam Kota Medan (12 jam/hari). Tersedia opsi paket All-In (BBM & Tol) untuk rute luar kota.',
+        rows: [
+          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seat', bestFor: 'Rental mobil keluarga & perjalanan dinas Kota Medan', price: 'Rp 1.150.000 / hari', slug: 'toyota-innova-zenix-hybrid' },
+          { unit: 'Toyota Fortuner GR Sport', capacity: '6 Penumpang', bestFor: 'Kunjungan direksi, proyek perkebunan & SUV VIP', price: 'Rp 1.450.000 / hari', slug: 'toyota-fortuner-gr-sport' },
+          { unit: 'Toyota Hiace Premio Luxury', capacity: '9 Captain Seat', bestFor: 'Wisata keluarga besar & rombongan ke Danau Toba', price: 'Rp 1.850.000 / hari', slug: 'hiace-premio-luxury' },
+          { unit: 'Toyota Alphard Transformer', capacity: '6 Kursi VIP', bestFor: 'Tamu VVIP, wedding car Medan & eksekutif', price: 'Rp 2.900.000 / hari', slug: 'toyota-alphard-transformer' },
+          { unit: 'Mercedes-Benz S-Class', capacity: '3 Penumpang VIP', bestFor: 'Protokoler pejabat, tamu negara & bridal VIP', price: 'Rp 5.500.000 / hari', slug: 'mercedes-benz-s-class' },
+        ],
+      },
+      coverage: {
+        heading: 'Area Layanan Rental Mobil di Medan & Sekitarnya',
+        sub: 'Penjemputan tepat waktu di seluruh titik strategis Kota Medan, kawasan industri, hingga rute wisata luar kota.',
+        areas: [
+          { title: 'Pusat Kota Medan & Hotel Bisnis', desc: 'Meliputi Medan Polonia, Kesawan, Marelan, Johor, serta hotel JW Marriott, Adimulia, Santika Premiere, dan Grand Mercure.' },
+          { title: 'Bandara Kualanamu (KNO) & Deli Serdang', desc: 'Penjemputan 24 jam di gerbang kedatangan dengan pantauan jadwal pesawat real-time tanpa biaya tunggu delay.' },
+          { title: 'Binjai, Belawan & Kawasan Industri KIM', desc: 'Layanan sewa mobil korporat dengan faktur/invoice resmi untuk kebutuhan operasional perusahaan dan instansi.' },
+          { title: 'Berastagi, Siantar & Danau Toba', desc: 'Sopir lokal berpengalaman jalur pegunungan untuk wisata keluarga, Taman Simalem, Parapat, hingga Pulau Samosir.' },
+        ],
+      },
       faqs: [
         {
           q: 'Apakah rental mobil Medan di Hiace Medan tersedia untuk tamu asing Asia & Eropa?',
@@ -228,11 +295,15 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         },
         {
           q: 'Mobil apa saja yang tersedia selain Toyota Hiace?',
-          a: 'Tersedia Toyota Alphard Transformer, Mercedes-Benz S-Class, Isuzu Elf Long, hingga Medium & Big Bus SHD untuk rombongan.',
+          a: 'Tersedia Toyota Innova Zenix Hybrid, Toyota Fortuner GR Sport, Toyota Alphard Transformer, Mercedes-Benz S-Class, Isuzu Elf Long, hingga Medium & Big Bus SHD.',
         },
         {
           q: 'Apakah bisa sewa mobil Medan lepas kunci?',
-          a: 'Seluruh unit kami disewakan bersama sopir resmi perusahaan demi keamanan dan kenyamanan perjalanan di rute Sumatra Utara.',
+          a: 'Seluruh unit kami disewakan bersama sopir resmi perusahaan demi keamanan, ketepatan waktu, dan kenyamanan perjalanan di rute Sumatra Utara.',
+        },
+        {
+          q: 'Berapa lama durasi sewa harian rental mobil Medan dan bagaimana ketentuan overtime?',
+          a: 'Durasi sewa harian standar dalam Kota Medan adalah 12 jam per hari. Kelebihan jam pemakaian dikenakan biaya overtime transparan sebesar 10% per jam dari tarif unit.',
         },
       ],
       waPrefill: 'Halo Hiace Medan, saya ingin pesan Rental Mobil Medan dengan sopir.',

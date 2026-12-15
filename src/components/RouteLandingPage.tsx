@@ -78,7 +78,7 @@ export default function RouteLandingPage({
             {isEn ? 'RECOMMENDED UNITS' : 'ARMADA REKOMENDASI'}
           </div>
           <h2 className="text-[clamp(24px,2.4vw,34px)] font-extrabold tracking-[-0.02em] text-[#1d1a1c] mt-1">
-            {isEn ? 'Best vehicles for this route.' : 'Unit terbaik untuk rute ini.'}
+            {data.fleetHeading || (isEn ? 'Best vehicles for this route.' : 'Unit terbaik untuk rute ini.')}
           </h2>
         </div>
 
@@ -139,6 +139,63 @@ export default function RouteLandingPage({
         </div>
       </section>
 
+      {/* Optional Rate Table & Coverage Sections (for Medan Car Rental pillar page) */}
+      {data.rateTable && (
+        <section className="px-[var(--side-pad)] pb-12 sm:pb-16">
+          <div className="mb-6">
+            <h2 className="text-[clamp(22px,2.3vw,32px)] font-extrabold tracking-[-0.02em] text-[#1d1a1c]">
+              {data.rateTable.heading}
+            </h2>
+            <p className="text-[14px] text-[#5c5156] mt-1.5 max-w-2xl">{data.rateTable.sub}</p>
+          </div>
+          <div className="overflow-x-auto bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] shadow-[0_6px_20px_rgba(110,60,50,0.04)]">
+            <table className="w-full text-left border-collapse text-[13.5px]">
+              <thead>
+                <tr className="border-b border-black/[0.08] text-[11px] uppercase tracking-[0.14em] text-[#8a7f83]">
+                  <th className="py-3.5 px-5 font-bold">{isEn ? 'Vehicle' : 'Armada'}</th>
+                  <th className="py-3.5 px-5 font-bold">{isEn ? 'Capacity' : 'Kapasitas'}</th>
+                  <th className="py-3.5 px-5 font-bold">{isEn ? 'Recommended For' : 'Cocok Untuk'}</th>
+                  <th className="py-3.5 px-5 font-bold">{isEn ? 'Daily Rate' : 'Tarif Harian'}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/[0.06]">
+                {data.rateTable.rows.map((r) => (
+                  <tr key={r.slug} className="hover:bg-[#fdf0e7]/50 transition-colors">
+                    <td className="py-3.5 px-5 font-bold text-[#1d1a1c]">
+                      <a href={`${prefix}/fleet/${r.slug}`} className="hover:underline text-[#8C431C]">
+                        {r.unit}
+                      </a>
+                    </td>
+                    <td className="py-3.5 px-5 text-[#5c5156]">{r.capacity}</td>
+                    <td className="py-3.5 px-5 text-[#5c5156]">{r.bestFor}</td>
+                    <td className="py-3.5 px-5 font-bold text-[#1d1a1c] whitespace-nowrap">{r.price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {data.coverage && (
+        <section className="px-[var(--side-pad)] pb-12 sm:pb-16">
+          <div className="mb-6">
+            <h2 className="text-[clamp(22px,2.3vw,32px)] font-extrabold tracking-[-0.02em] text-[#1d1a1c]">
+              {data.coverage.heading}
+            </h2>
+            <p className="text-[14px] text-[#5c5156] mt-1.5 max-w-2xl">{data.coverage.sub}</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {data.coverage.areas.map((a) => (
+              <div key={a.title} className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 shadow-[0_6px_20px_rgba(110,60,50,0.04)]">
+                <div className="text-[15px] font-bold text-[#1d1a1c]">{a.title}</div>
+                <p className="text-[13px] leading-relaxed text-[#5c5156] mt-2">{a.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Route Highlights & Concise FAQs */}
       <section className="bg-[#f4ece6]/80 px-[var(--side-pad)] py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
@@ -147,7 +204,7 @@ export default function RouteLandingPage({
               {isEn ? 'WHY THIS ROUTE' : 'RINGKASAN RUTE'}
             </div>
             <h2 className="text-[clamp(22px,2.2vw,30px)] font-extrabold tracking-[-0.02em] text-[#1d1a1c] mt-1 mb-5">
-              {isEn ? 'What is included.' : 'Keunggulan & fasilitas.'}
+              {data.highlightsHeading || (isEn ? 'What is included.' : 'Keunggulan & fasilitas.')}
             </h2>
             <ul className="space-y-3.5">
               {data.highlights.map((h) => (
@@ -162,7 +219,7 @@ export default function RouteLandingPage({
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">FAQ</div>
             <h2 className="text-[clamp(22px,2.2vw,30px)] font-extrabold tracking-[-0.02em] text-[#1d1a1c] mt-1 mb-5">
-              {isEn ? 'Quick answers.' : 'Pertanyaan singkat.'}
+              {data.faqHeading || (isEn ? 'Quick answers.' : 'Pertanyaan singkat.')}
             </h2>
             <div className="space-y-3">
               {data.faqs.map((f, i) => (
