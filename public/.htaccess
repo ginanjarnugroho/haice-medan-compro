@@ -57,6 +57,8 @@ DirectorySlash Off
   <FilesMatch "\.(html)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
     Header append Vary "Accept"
+    Header add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\""
   </FilesMatch>
   <FilesMatch "^(robots\.txt|sitemap\.xml|llms\.txt)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
@@ -65,5 +67,7 @@ DirectorySlash Off
     Header set Content-Type "text/markdown; charset=utf-8"
     Header set Cache-Control "public, max-age=300, must-revalidate"
     Header append Vary "Accept"
+    Header add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\""
   </FilesMatch>
 </IfModule>
