@@ -18,14 +18,24 @@ DirectorySlash Off
   # Serve /admin and /admin/ from admin/index.html
   RewriteRule ^admin/?$ admin/index.html [L]
 
+  # Markdown for Agents: serve .md when Accept header includes text/markdown
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ index.md [L,T=text/markdown]
+
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.(html|md|xml|txt|json|js|css|png|jpg|jpeg|webp|svg|ico|woff2|map)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/admin
+  RewriteRule ^(.+?)/?$ $1.md [L,T=text/markdown]
+
   # Serve extensionless URLs (/routes, /id, /id/routes, /blog/slug) directly from .html with HTTP 200
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_URI} !\.(html|xml|txt|json|js|css|png|jpg|jpeg|webp|svg|ico|woff2|map)$ [NC]
+  RewriteCond %{REQUEST_URI} !\.(html|md|xml|txt|json|js|css|png|jpg|jpeg|webp|svg|ico|woff2|map)$ [NC]
   RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/markdown text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -46,5 +56,11 @@ DirectorySlash Off
   </FilesMatch>
   <FilesMatch "\.(html)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
+    Header append Vary "Accept"
+  </FilesMatch>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+    Header append Vary "Accept"
   </FilesMatch>
 </IfModule>

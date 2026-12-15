@@ -30,6 +30,44 @@ function minifyHtml(html) {
     .trim();
 }
 
+function decodeEntities(str) {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&middot;/g, '·')
+    .replace(/&rarr;/g, '→')
+    .replace(/&harr;/g, '↔')
+    .replace(/&nbsp;/g, ' ');
+}
+
+function htmlToMarkdown({ title, description, canonical, html }) {
+  let body = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
+    .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '\n# $1\n\n')
+    .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '\n## $1\n\n')
+    .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, '\n### $1\n\n')
+    .replace(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, '[$2]($1)')
+    .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, '\n- $1')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|section|article|tr)>/gi, '\n\n')
+    .replace(/<[^>]+>/g, ' ');
+
+  body = decodeEntities(body)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  return `# ${decodeEntities(title)}\n\n> ${decodeEntities(description)}\n> Canonical: ${canonical}\n\n${body}\n`;
+}
+
 for (const routePath of allRoutes) {
   const isId = routePath === '/id' || routePath.startsWith('/id/');
   const lang = isId ? 'id' : 'en';
@@ -74,8 +112,14 @@ for (const routePath of allRoutes) {
       ? path.join(staticDir, 'index.html')
       : path.join(staticDir, `${cleanRoute}.html`);
 
+  const mdFile =
+    routePath === '/'
+      ? path.join(staticDir, 'index.md')
+      : path.join(staticDir, `${cleanRoute}.md`);
+
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, minifyHtml(rendered), 'utf-8');
+  fs.writeFileSync(mdFile, htmlToMarkdown({ title, description, canonical, html: appHtml }), 'utf-8');
 }
 
 // Pre-render /admin CMS page with noindex, nofollow (excluded from sitemap)
