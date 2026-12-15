@@ -100,10 +100,45 @@ const targetLinksId = [
 
 const customTopic = (process.env.CUSTOM_TOPIC || '').trim();
 
+const seoClusters = [
+  {
+    name: 'Cluster 1: Sewa Hiace Medan & Group Touring (Lake Toba / Berastagi)',
+    enKeywords: 'sewa hiace medan, hiace premio luxury medan, lake toba hiace charter, berastagi group van rental',
+    idKeywords: 'sewa hiace premio luxury medan, sewa hiace medan ke danau toba, harga sewa hiace medan dengan sopir, rental hiace medan berastagi samosir',
+    primaryEnLink: '/medan-to-lake-toba-hiace',
+    primaryIdLink: '/id/medan-to-lake-toba-hiace',
+    recommendedUnits: 'Hiace Premio Luxury (id:0), Hiace Commuter Executive (id:1), or Big Bus SHD Luxury (id:5)',
+  },
+  {
+    name: 'Cluster 2: Medan Car Rental & Airport Transfer (Malaysia, Singapore & Europe Market)',
+    enKeywords: 'medan car rental with english speaking driver, kualanamu airport to lake toba private car, medan private driver malaysia singapore tourists, toyota hiace rental medan airport pickup',
+    idKeywords: 'antar jemput bandara kualanamu 24 jam, sewa mobil kualanamu ke medan berastagi, sewa hiace dari bandara kualanamu ke danau toba',
+    primaryEnLink: '/medan-car-rental',
+    primaryIdLink: '/id/kualanamu-airport-transfer',
+    recommendedUnits: 'Hiace Premio Luxury (id:0), Toyota Innova Zenix Hybrid (id:8), or Toyota Alphard Transformer (id:6)',
+  },
+  {
+    name: 'Cluster 3: Rental Mobil Medan (Domestic Family, MPV/SUV, VIP & Corporate)',
+    enKeywords: 'medan car rental innova zenix fortuner, vip alphard rental medan corporate, private car with driver medan cbd',
+    idKeywords: 'rental mobil medan dengan sopir 24 jam, sewa mobil innova zenix medan, rental mobil mewah alphard medan, sewa mobil medan ke berastagi danau toba',
+    primaryEnLink: '/medan-car-rental',
+    primaryIdLink: '/id/medan-car-rental',
+    recommendedUnits: 'Toyota Innova Zenix Hybrid (id:8), Toyota Fortuner GR Sport (id:9), or Toyota Alphard Transformer (id:6)',
+  },
+];
+const activeCluster = seoClusters[Math.floor(Date.now() / 86400000) % seoClusters.length];
+
 const prompt = `You are the Senior Travel & SEO Editor for Hiace Medan (https://hiacemedan.com/), a chauffeur-driven Toyota Hiace, Innova Zenix, Fortuner, Mini Bus, Big Bus SHD, and Luxury Car (Alphard / Mercedes) charter service in Medan, Kualanamu Airport (KNO), Berastagi, and Lake Toba — serving Indonesia, Malaysia, Singapore, and European travelers.
 
 Today's date: ${today}.
-${customTopic ? `REQUIRED TOPIC TO WRITE ABOUT: "${customTopic}"\nWrite specifically about this topic in an engaging, authoritative way for travelers & corporate clients.` : `Trending regional headlines for topic inspiration ONLY (DO NOT copy wording; write 100% original, plagiarism-free content):
+TODAY'S MANDATORY SEO CLUSTER (anti-cannibalization focus):
+- Focus: ${activeCluster.name}
+- Target EN Long-Tail Keywords: ${activeCluster.enKeywords}
+- Target ID Long-Tail Keywords: ${activeCluster.idKeywords}
+- Mandatory Primary Pillar Link: EN MUST link to "${activeCluster.primaryEnLink}", ID MUST link to "${activeCluster.primaryIdLink}"
+- Preferred Fleet Units for this Cluster: ${activeCluster.recommendedUnits}
+
+${customTopic ? `REQUIRED TOPIC TO WRITE ABOUT: "${customTopic}"\nWrite specifically about this topic in an engaging, authoritative way for travelers & corporate clients.` : `Trending regional headlines for topic inspiration ONLY (blend with TODAY'S MANDATORY SEO CLUSTER; DO NOT copy wording; write 100% original, plagiarism-free content):
 ${trendingTopics.length ? trendingTopics.map((t, i) => `${i + 1}. ${t}`).join('\n') : '- Lake Toba & Samosir seasonal travel\n- Kualanamu Airport toll road transfers\n- Berastagi weekend family group trips'}`}
 
 Existing slugs (NEVER reuse these slugs; pick 2 for relatedSlugs and 1-2 for section linkToSlug):

@@ -430,6 +430,25 @@ export default function CarDetailShowcase({
               <p className="text-[12px] sm:text-[13px] text-[#5c5156] mt-1 max-w-[56ch] line-clamp-2 sm:line-clamp-none">
                 {view.caption}
               </p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11.5px] font-semibold text-[#8C431C]">
+                <a
+                  href={`${isEn ? '' : '/id'}/${unit.id >= 6 ? 'medan-car-rental' : unit.id >= 3 ? 'charter-bus-medan' : 'medan-to-lake-toba-hiace'}`}
+                  className="hover:underline"
+                >
+                  {unit.id >= 6
+                    ? (isEn ? 'Medan Car Rental' : 'Rental Mobil Medan')
+                    : unit.id >= 3
+                    ? (isEn ? 'Charter Bus Medan' : 'Sewa Bus Pariwisata Medan')
+                    : (isEn ? 'Medan to Lake Toba Hiace' : 'Sewa Hiace Medan ke Danau Toba')}
+                </a>
+                <span className="text-black/25">&middot;</span>
+                <a
+                  href={`${isEn ? '' : '/id'}/kualanamu-airport-transfer`}
+                  className="hover:underline"
+                >
+                  {isEn ? 'Kualanamu Airport Transfer' : 'Antar Jemput Bandara Kualanamu'}
+                </a>
+              </div>
             </div>
             <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#5c5156] hidden sm:inline">
               {isEn ? 'Swipe or tap pins 1–3' : 'Geser atau ketuk titik 1–3'}

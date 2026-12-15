@@ -120,11 +120,24 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         { label: 'Flight Delay Standby', value: 'Free 24/7 tracking' },
       ],
       unitIds: [0, 1, 6],
+      fleetHeading: 'Kualanamu Airport (KNO) Transfer Fleet',
+      highlightsHeading: 'Why Book Kualanamu Airport Transfer with Hiace Medan',
+      faqHeading: 'Kualanamu Airport Transfer FAQ',
       highlights: [
         'Driver meets you directly at Kualanamu Arrival Gate with your name sign.',
         'Real-time flight monitoring — zero extra waiting fee if your flight is delayed.',
         'Direct expressway access to Medan CBD hotels or straight out-of-town to Berastagi & Lake Toba.',
       ],
+      rateTable: {
+        heading: 'Kualanamu Airport (KNO) Transfer Rates',
+        sub: 'One-way private airport transfers and direct out-of-town pickups from KNO Arrival Hall.',
+        rows: [
+          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seats', bestFor: 'KNO Airport ↔ Medan CBD Hotel (with Tolls)', price: 'Rp 650,000 / way', slug: 'toyota-innova-zenix-hybrid' },
+          { unit: 'Hiace Commuter Executive', capacity: '14 Seats', bestFor: 'KNO Airport ↔ Medan Group Transfer (Promo KNO750)', price: 'Rp 750,000 / way', slug: 'hiace-commuter-executive' },
+          { unit: 'Hiace Premio Luxury', capacity: '9 Captain Seats', bestFor: 'VIP Airport Transfer or Direct to Lake Toba', price: 'Rp 1,850,000 / day', slug: 'hiace-premio-luxury' },
+          { unit: 'Toyota Alphard Transformer', capacity: '6 VIP Seats', bestFor: 'Executive Arrival Pickup & Hotel Drop-off', price: 'Rp 2,900,000 / day', slug: 'toyota-alphard-transformer' },
+        ],
+      },
       faqs: [
         {
           q: 'What if my flight to Kualanamu (KNO) arrives after midnight or is delayed?',
@@ -154,11 +167,24 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         { label: '3D2N Promo Code', value: 'TOBA10 (10% OFF)' },
       ],
       unitIds: [0, 1, 3],
+      fleetHeading: 'Best Hiace & Mini Bus Fleet for Lake Toba',
+      highlightsHeading: 'Why Charter a Hiace from Medan to Lake Toba',
+      faqHeading: 'Medan to Lake Toba Hiace FAQ',
       highlights: [
         'Fast access via Kuala Tanjung – Tebing Tinggi – Sinaksak Toll Road.',
         'Flexible stops at Simarjarunjung Hill, Tele Observation Tower, Sipiso-piso Waterfall, and Tomok/Tuk-Tuk.',
         'High-torque vehicles and mountain-experienced drivers safe for Samosir ferry crossings.',
       ],
+      rateTable: {
+        heading: 'Medan to Lake Toba Charter Rates (Daily & 3D2N)',
+        sub: 'Apply promo code TOBA10 for 10% OFF on 3D2N Lake Toba & Samosir group itineraries.',
+        rows: [
+          { unit: 'Hiace Commuter Executive', capacity: '14 Seats', bestFor: 'Family & community Lake Toba 3D2N tours', price: 'Rp 1,350,000 / day', slug: 'hiace-commuter-executive' },
+          { unit: 'Hiace Premio Standard', capacity: '12 Seats', bestFor: 'Quiet semi-bonnet ride via Sinaksak Toll', price: 'Rp 1,500,000 / day', slug: 'hiace-premio-standard' },
+          { unit: 'Hiace Premio Luxury', capacity: '9 Captain Seats', bestFor: 'VIP family touring with legrest captain seats', price: 'Rp 1,850,000 / day', slug: 'hiace-premio-luxury' },
+          { unit: 'Isuzu Elf Long Giga', capacity: '19 Seats', bestFor: 'Large groups & Simarjarunjung/Samosir loops', price: 'Rp 1,600,000 / day', slug: 'isuzu-elf-long-giga' },
+        ],
+      },
       faqs: [
         {
           q: 'How long does it take from Medan or KNO Airport to Lake Toba?',
@@ -321,11 +347,24 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         { label: 'Jaminan Delay Pesawat', value: 'Gratis pantau 24 jam' },
       ],
       unitIds: [0, 1, 6],
+      fleetHeading: 'Armada Antar-Jemput Bandara Kualanamu (KNO)',
+      highlightsHeading: 'Keunggulan Jemput Bandara KNO di Hiace Medan',
+      faqHeading: 'FAQ Antar-Jemput Bandara Kualanamu',
       highlights: [
         'Sopir menjemput langsung di pintu kedatangan Kualanamu dengan papan nama.',
         'Pantau nomor penerbangan real-time — gratis biaya tunggu jika pesawat delay.',
         'Akses tol langsung ke hotel pusat Kota Medan atau lanjut ke Berastagi & Danau Toba.',
       ],
+      rateTable: {
+        heading: 'Daftar Tarif Antar-Jemput Bandara Kualanamu (KNO)',
+        sub: 'Harga transparan sekali jalan atau paket harian langsung menuju Kota Medan, Berastagi, maupun Danau Toba.',
+        rows: [
+          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seat', bestFor: 'Bandara KNO ↔ Hotel Kota Medan (Termasuk Tol)', price: 'Rp 650.000 / jalan', slug: 'toyota-innova-zenix-hybrid' },
+          { unit: 'Hiace Commuter Executive', capacity: '14 Kursi', bestFor: 'Transfer rombongan KNO ↔ Medan (Promo KNO750)', price: 'Rp 750.000 / jalan', slug: 'hiace-commuter-executive' },
+          { unit: 'Hiace Premio Luxury', capacity: '9 Captain Seat', bestFor: 'Jemput tamu VIP atau langsung ke Danau Toba', price: 'Rp 1.850.000 / hari', slug: 'hiace-premio-luxury' },
+          { unit: 'Toyota Alphard Transformer', capacity: '6 Kursi VIP', bestFor: 'Penjemputan eksekutif, direksi & tamu VVIP', price: 'Rp 2.900.000 / hari', slug: 'toyota-alphard-transformer' },
+        ],
+      },
       faqs: [
         {
           q: 'Bagaimana jika pesawat saya mendarat tengah malam atau delay di KNO?',
@@ -355,11 +394,24 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         { label: 'Kupon Paket 3H2M', value: 'TOBA10 (Diskon 10%)' },
       ],
       unitIds: [0, 1, 3],
+      fleetHeading: 'Pilihan Armada Sewa Hiace Medan ke Danau Toba',
+      highlightsHeading: 'Keunggulan Sewa Hiace ke Danau Toba & Samosir',
+      faqHeading: 'FAQ Sewa Hiace Medan ke Danau Toba',
       highlights: [
         'Perjalanan jauh lebih cepat melalui jalur Tol Kuala Tanjung – Tebing Tinggi – Sinaksak.',
         'Rute fleksibel ke Bukit Indah Simarjarunjung, Menara Pandang Tele, Air Terjun Sipiso-piso, dan Samosir.',
         'Armada bertenaga kuat & sopir hafal rute tanjakan pegunungan serta penyeberangan ferry Samosir.',
       ],
+      rateTable: {
+        heading: 'Tarif Sewa Hiace Medan ke Danau Toba (Harian & 3H2M)',
+        sub: 'Gunakan kode promo TOBA10 untuk diskon 10% paket wisata Danau Toba & Samosir minimal 3 hari.',
+        rows: [
+          { unit: 'Hiace Commuter Executive', capacity: '14 Kursi', bestFor: 'Wisata keluarga besar & rombongan 3H2M Danau Toba', price: 'Rp 1.350.000 / hari', slug: 'hiace-commuter-executive' },
+          { unit: 'Hiace Premio Standard', capacity: '12 Kursi', bestFor: 'Perjalanan senyap via Tol Sinaksak – Parapat', price: 'Rp 1.500.000 / hari', slug: 'hiace-premio-standard' },
+          { unit: 'Hiace Premio Luxury', capacity: '9 Captain Seat', bestFor: 'Touring VIP dengan legrest captain seat lega', price: 'Rp 1.850.000 / hari', slug: 'hiace-premio-luxury' },
+          { unit: 'Isuzu Elf Long Giga', capacity: '19 Kursi', bestFor: 'Rombongan kantor & komunitas lintas Simarjarunjung', price: 'Rp 1.600.000 / hari', slug: 'isuzu-elf-long-giga' },
+        ],
+      },
       faqs: [
         {
           q: 'Berapa lama perjalanan dari Medan atau Bandara KNO ke Danau Toba?',
