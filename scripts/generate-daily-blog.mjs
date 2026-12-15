@@ -152,7 +152,7 @@ EN: ${allExistingEnSlugs.join(', ')}
 ID: ${allExistingIdSlugs.join(', ')}
 
 Existing article titles (NEVER duplicate or closely paraphrase any of these titles/angles):
-${allExistingTitles.slice(0, 30).map((t) => `- ${t}`).join('\n')}
+${allExistingTitles.map((t) => `- ${t}`).join('\n')}
 
 Target money pages for contextual HTML backlinks inside section.body:
 EN: ${targetLinksEn.join(' | ')}
@@ -218,7 +218,7 @@ async function getCandidateModels() {
   return Array.from(new Set(preferred));
 }
 
-async function callGeminiWithRetry() {
+async function callGeminiWithRetry(promptText) {
   const candidateModels = await getCandidateModels();
   console.log('Candidate Gemini models:', candidateModels.join(', '));
   let lastError = '';
@@ -231,7 +231,7 @@ async function callGeminiWithRetry() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
+              contents: [{ parts: [{ text: promptText }] }],
               generationConfig: {
                 responseMimeType: 'application/json',
                 temperature: 0.75,
@@ -258,7 +258,7 @@ async function callGeminiWithRetry() {
   process.exit(1);
 }
 
-async function callAzureOpenAI() {
+async function callAzureOpenAI(promptText) {
   const deployments = Array.from(new Set([AZURE_OPENAI_DEPLOYMENT, 'gpt-4.1', 'gpt-5']));
   let lastError = '';
   for (const dep of deployments) {
@@ -268,7 +268,7 @@ async function callAzureOpenAI() {
         const payload = {
           messages: [
             { role: 'system', content: 'You are a Senior Travel & SEO Editor. Always respond with valid JSON matching the user schema.' },
-            { role: 'user', content: prompt },
+            { role: 'user', content: promptText },
           ],
           response_format: { type: 'json_object' },
           ...(isGpt5 ? { max_completion_tokens: 4500 } : { temperature: 0.75, max_tokens: 4500 }),
@@ -308,37 +308,6 @@ async function callAzureOpenAI() {
   throw new Error(`All Azure OpenAI attempts failed: ${lastError}`);
 }
 
-let rawText = '';
-if (AZURE_OPENAI_API_KEY && AZURE_OPENAI_ENDPOINT) {
-  try {
-    rawText = await callAzureOpenAI();
-  } catch (err) {
-    console.warn(err.message);
-    if (!GEMINI_API_KEY) process.exit(1);
-  }
-}
-
-if (!rawText && GEMINI_API_KEY) {
-  const geminiData = await callGeminiWithRetry();
-  rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-}
-
-if (!rawText) {
-  console.error('Empty AI response.');
-  process.exit(1);
-}
-
-const cleanedRaw = rawText
-  .trim()
-  .replace(/^```(?:json)?\s*/i, '')
-  .replace(/\s*```$/i, '')
-  .trim();
-const parsed = JSON.parse(cleanedRaw);
-if (!parsed?.en?.slug || !parsed?.id?.slug) {
-  console.error('Invalid generated blog JSON structure:', cleanedRaw.slice(0, 300));
-  process.exit(1);
-}
-
 function normalizeWords(str) {
   return new Set(
     String(str || '')
@@ -360,8 +329,51 @@ function isNearDuplicateTitle(newTitle) {
   });
 }
 
-if (isNearDuplicateTitle(parsed.en.title) || isNearDuplicateTitle(parsed.id.title)) {
-  console.error('Generated title too similar to an existing article. Aborting to prevent duplicate content.');
+let parsed = null;
+let currentPrompt = prompt;
+for (let titleTry = 1; titleTry <= 3; titleTry++) {
+  let rawText = '';
+  if (AZURE_OPENAI_API_KEY && AZURE_OPENAI_ENDPOINT) {
+    try {
+      rawText = await callAzureOpenAI(currentPrompt);
+    } catch (err) {
+      console.warn(err.message);
+      if (!GEMINI_API_KEY) process.exit(1);
+    }
+  }
+
+  if (!rawText && GEMINI_API_KEY) {
+    const geminiData = await callGeminiWithRetry(currentPrompt);
+    rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  }
+
+  if (!rawText) {
+    console.error('Empty AI response.');
+    process.exit(1);
+  }
+
+  const cleanedRaw = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  const candidate = JSON.parse(cleanedRaw);
+  if (!candidate?.en?.slug || !candidate?.id?.slug) {
+    console.error('Invalid generated blog JSON structure:', cleanedRaw.slice(0, 300));
+    process.exit(1);
+  }
+
+  if (!isNearDuplicateTitle(candidate.en.title) && !isNearDuplicateTitle(candidate.id.title)) {
+    parsed = candidate;
+    break;
+  }
+
+  console.warn(`Attempt ${titleTry} title too similar ("${candidate.en.title}" / "${candidate.id.title}"). Regenerating with fresh angle...`);
+  currentPrompt = `${prompt}\n\nREJECTED DUPLICATE TITLES FROM PREVIOUS ATTEMPT (DO NOT USE SIMILAR WORDS): "${candidate.en.title}" | "${candidate.id.title}". Choose a completely fresh destination, audience (e.g. corporate retreat, wedding VIP, Malaysia/Singapore family, airport midnight arrival), or storytelling angle!`;
+}
+
+if (!parsed) {
+  console.error('Generated title too similar to an existing article after 3 attempts.');
   process.exit(1);
 }
 
