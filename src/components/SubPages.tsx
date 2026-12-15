@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Clock, MapPin, MessageCircle, Phone, ShieldCheck, Mail } from 'lucide-react';
 import { COPY, type Lang } from '../data/i18n';
 import type { FleetItem } from '../data/fleet';
-import type { BlogPost } from '../data/blogs';
+import { formatBlogTimeAgo, type BlogPost } from '../data/blogs';
 import { ROUTE_SLUGS } from '../data/routeLandingPages';
 import type { ActivePage } from './SiteNavbar';
 
@@ -238,6 +238,10 @@ export function BlogHubPageContent({
                       <span>{post.category}</span>
                       <span className="text-black/25">&middot;</span>
                       <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+                      <span className="text-black/25">&middot;</span>
+                      <span className="text-[#8a7f83] font-medium normal-case tracking-normal">
+                        {formatBlogTimeAgo(post.date, post.createdAt, lang)}
+                      </span>
                     </div>
                     <h2 className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
                       {post.title}

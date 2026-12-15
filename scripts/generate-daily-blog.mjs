@@ -65,6 +65,8 @@ const validImages = [
   '/assets/hero-premium.webp',
   '/assets/card-innova-zenix.webp',
   '/assets/card-fortuner.webp',
+  '/assets/card-luxury-sedan.webp',
+  '/assets/hero-bus.webp',
 ];
 
 const fleetUnits = [
@@ -326,9 +328,14 @@ if (!rawText) {
   process.exit(1);
 }
 
-const parsed = JSON.parse(rawText);
+const cleanedRaw = rawText
+  .trim()
+  .replace(/^```(?:json)?\s*/i, '')
+  .replace(/\s*```$/i, '')
+  .trim();
+const parsed = JSON.parse(cleanedRaw);
 if (!parsed?.en?.slug || !parsed?.id?.slug) {
-  console.error('Invalid generated blog JSON structure.');
+  console.error('Invalid generated blog JSON structure:', cleanedRaw.slice(0, 300));
   process.exit(1);
 }
 
@@ -358,10 +365,57 @@ if (isNearDuplicateTitle(parsed.en.title) || isNearDuplicateTitle(parsed.id.titl
   process.exit(1);
 }
 
+function pickLeastUsedImage() {
+  const counts = new Map(validImages.map((img) => [img, 0]));
+  for (const p of [...generated.en, ...generated.id]) {
+    if (counts.has(p.img)) counts.set(p.img, (counts.get(p.img) || 0) + 1);
+  }
+  const recent = new Set([...generated.en.slice(0, 3).map((p) => p.img)]);
+  const sorted = [...counts.entries()].sort((a, b) => a[1] - b[1]);
+  const nonRecent = sorted.find(([img]) => !recent.has(img));
+  return (nonRecent || sorted[0])[0];
+}
+
+async function generateUniqueBlogImage(slug, title, keyword) {
+  if (GEMINI_API_KEY) {
+    const imagePrompt = `Editorial luxury travel photography in North Sumatra Indonesia for "${title}" (${keyword}): scenic golden hour road near Lake Toba or Medan with a clean white modern executive van, warm natural light, photorealistic, no text or watermark.`;
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${GEMINI_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            instances: [{ prompt: imagePrompt }],
+            parameters: { sampleCount: 1, aspectRatio: '16:9' },
+          }),
+        },
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+        if (b64) {
+          const filename = `blog-${slug}.png`;
+          fs.writeFileSync(path.join(rootDir, 'public/assets', filename), Buffer.from(b64, 'base64'));
+          console.log(`Generated unique Imagen cover: /assets/${filename}`);
+          return `/assets/${filename}`;
+        }
+      }
+    } catch {
+      // fallback silently to least-used photo
+    }
+  }
+  return pickLeastUsedImage();
+}
+
+const nowIso = new Date().toISOString();
+const uniqueImg = await generateUniqueBlogImage(parsed.en.slug, parsed.en.title, parsed.en.keyword || '');
+
 // Enforce strict SEOquake bounds, target money-page backlinks, WhatsApp CTA & safe defaults
 for (const [lang, post] of [['en', parsed.en], ['id', parsed.id]]) {
   post.date = today;
-  if (!validImages.includes(post.img)) post.img = validImages[0];
+  post.createdAt = nowIso;
+  post.img = uniqueImg;
   if (post.metaTitle.length > 60) post.metaTitle = post.metaTitle.slice(0, 57).trim();
   if (post.metaDesc.length > 155) post.metaDesc = post.metaDesc.slice(0, 152).trim() + '...';
 

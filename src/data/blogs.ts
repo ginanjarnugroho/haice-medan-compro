@@ -1,5 +1,36 @@
 import generatedBlogs from './generated-blogs.json';
 
+export function formatBlogTimeAgo(dateStr: string, createdAt?: string, lang: 'en' | 'id' = 'en'): string {
+  const now = Date.now();
+  const isEn = lang === 'en';
+  if (createdAt) {
+    const ts = Date.parse(createdAt);
+    if (!Number.isNaN(ts)) {
+      const diffMs = Math.max(0, now - ts);
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return isEn ? 'Just now' : 'Baru saja';
+      if (mins < 60) return isEn ? `${mins}m ago` : `${mins} mnt lalu`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return isEn ? `${hours}h ago` : `${hours} jam lalu`;
+      const days = Math.floor(hours / 24);
+      if (days < 7) return isEn ? `${days}d ago` : `${days} hari lalu`;
+    }
+  }
+  const dayTs = Date.parse(dateStr);
+  if (!Number.isNaN(dayTs)) {
+    const diffDays = Math.floor(Math.max(0, now - dayTs) / 86400000);
+    if (diffDays === 0) return isEn ? 'Today' : 'Hari ini';
+    if (diffDays === 1) return isEn ? 'Yesterday' : 'Kemarin';
+    if (diffDays < 7) return isEn ? `${diffDays}d ago` : `${diffDays} hari lalu`;
+    return new Date(dayTs).toLocaleDateString(isEn ? 'en-GB' : 'id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+  return dateStr;
+}
+
 export interface BlogSection {
   heading: string;
   body: string;
@@ -28,6 +59,7 @@ export interface BlogPost {
   category: string;
   readTime: string;
   date: string;
+  createdAt?: string;
   authorName: string;
   authorRole: string;
   img: string;

@@ -15,7 +15,7 @@ import CarDetailShowcase, { type BookingDetails } from './components/CarDetailSh
 import BlogDetailPage from './components/BlogDetailPage';
 import RouteLandingPage from './components/RouteLandingPage';
 import { getFleet, type FleetItem } from './data/fleet';
-import { getBlogs } from './data/blogs';
+import { formatBlogTimeAgo, getBlogs } from './data/blogs';
 import { getRouteLanding, ROUTE_SLUGS } from './data/routeLandingPages';
 import { COPY, type Lang } from './data/i18n';
 
@@ -1523,6 +1523,10 @@ export default function App({
                         <span>{post.category}</span>
                         <span className="text-black/25">&middot;</span>
                         <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+                        <span className="text-black/25">&middot;</span>
+                        <span className="text-[#8a7f83] font-medium normal-case tracking-normal">
+                          {formatBlogTimeAgo(post.date, post.createdAt, lang)}
+                        </span>
                       </div>
                       <p className="font-serif-display text-[19px] sm:text-[20px] leading-snug text-[#1d1a1c] mb-2 group-hover:underline">
                         {post.title}
