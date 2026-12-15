@@ -185,20 +185,39 @@ Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 
 Ensure rates match Hiace Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day, Innova Zenix Hybrid Rp 1.150.000/day).`;
 
-const candidateModels = Array.from(
-  new Set([
-    process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-    'gemini-2.5-flash-lite',
-    'gemini-2.5-flash',
-  ]),
-);
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+async function getCandidateModels() {
+  const preferred = [
+    process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-3-flash-preview',
+    'gemini-3-flash',
+    'gemini-3.5-pro',
+  ];
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${GEMINI_API_KEY}`);
+    if (res.ok) {
+      const data = await res.json();
+      const live = (data.models || [])
+        .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map((m) => m.name.replace(/^models\//, ''))
+        .filter((name) => /gemini-(3|2\.5)/.test(name) && !/embedding|tts|image|audio|thinking/i.test(name));
+      const merged = [...preferred.filter((m) => live.includes(m)), ...live];
+      if (merged.length > 0) return Array.from(new Set(merged));
+    }
+  } catch {
+    // fallback to static preferred list
+  }
+  return Array.from(new Set(preferred));
+}
+
 async function callGeminiWithRetry() {
+  const candidateModels = await getCandidateModels();
+  console.log('Candidate Gemini models:', candidateModels.join(', '));
   let lastError = '';
   for (const model of candidateModels) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    for (let attempt = 1; attempt <= 4; attempt++) {
       try {
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
@@ -221,12 +240,12 @@ async function callGeminiWithRetry() {
         const errBody = await res.text();
         lastError = `model=${model} status=${res.status}: ${errBody}`;
         console.warn(`Gemini attempt ${attempt} failed (${lastError.slice(0, 180)})`);
-        if (res.status === 404 || res.status === 400) break; // try next model immediately
+        if (res.status === 404 || res.status === 400) break;
       } catch (err) {
         lastError = `model=${model} network error: ${err.message}`;
         console.warn(`Gemini attempt ${attempt} threw: ${err.message}`);
       }
-      if (attempt < 3) await sleep(attempt * 5000);
+      if (attempt < 4) await sleep(attempt * 10000);
     }
   }
   console.error('All Gemini attempts failed:', lastError);
