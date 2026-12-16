@@ -189,7 +189,7 @@ Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 - "recommendedUnitId": number (0-9)
 - "recommendedUnitName": matching unit name
 
-Ensure rates match Hiace Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day, Innova Zenix Hybrid Rp 1.150.000/day).`;
+Ensure rates match Hiace Medan's real pricing (Hiace Commuter Rp 1.350.000/day, Hiace Premio Standard Rp 1.500.000/day, Hiace Premio Luxury Rp 1.850.000/day, Elf Long Rp 1.600.000/day, Big Bus SHD Rp 3.800.000/day, Alphard Rp 2.900.000/day, Mercedes S-Class Rp 4.500.000/day, Innova Zenix Hybrid Rp 950.000/day, Fortuner GR Sport Rp 1.250.000/day).`;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -333,7 +333,7 @@ function isNearDuplicateTitle(newTitle) {
     const oldSet = normalizeWords(oldTitle);
     const inter = [...newSet].filter((w) => oldSet.has(w)).length;
     const union = new Set([...newSet, ...oldSet]).size;
-    return union > 0 && inter / union >= 0.7;
+    return union > 0 && inter / union >= 0.55;
   });
 }
 

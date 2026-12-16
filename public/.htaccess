@@ -15,6 +15,17 @@ DirectorySlash Off
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
 
+  # Consolidate duplicate blog clusters (301 to canonical pillar/guide URLs)
+  RewriteRule ^blog/samosir-tigaras-route-lake-toba-hiace-rental$ https://hiacemedan.com/blog/new-simarjarunjung-route-lake-toba-hiace [L,R=301]
+  RewriteRule ^id/blog/jalur-baru-simarjarunjung-danau-toba-sewa-hiace-2026-12-12$ https://hiacemedan.com/id/blog/jalur-baru-simarjarunjung-danau-toba-sewa-hiace [L,R=301]
+  RewriteRule ^blog/medan-hiace-premio-luxury-berastagi-group-retreat$ https://hiacemedan.com/blog/hiace-premio-luxury-medan-lake-toba-corporate [L,R=301]
+  RewriteRule ^id/blog/sewa-hiace-premio-luxury-medan-berastagi-corporate$ https://hiacemedan.com/id/blog/sewa-hiace-premio-luxury-medan-danau-toba-retreat [L,R=301]
+  RewriteRule ^id/blog/sewa-hiace-premio-luxury-medan-danau-toba-berastagi$ https://hiacemedan.com/id/blog/sewa-hiace-premio-luxury-medan-danau-toba-retreat [L,R=301]
+  RewriteRule ^blog/kualanamu-airport-to-lake-toba-private-transfer-rates$ https://hiacemedan.com/blog/kualanamu-airport-to-lake-toba-hiace-rental-guide [L,R=301]
+  RewriteRule ^blog/kualanamu-airport-toba-transportation-guide-2026$ https://hiacemedan.com/blog/kualanamu-airport-to-lake-toba-hiace-rental-guide [L,R=301]
+  RewriteRule ^id/blog/tarif-rental-mobil-bandara-kualanamu-danau-toba$ https://hiacemedan.com/id/blog/sewa-hiace-dari-bandara-kualanamu-ke-danau-toba [L,R=301]
+  RewriteRule ^id/blog/panduan-transportasi-bandara-kualanamu-danau-toba-2026$ https://hiacemedan.com/id/blog/sewa-hiace-dari-bandara-kualanamu-ke-danau-toba [L,R=301]
+
   # Serve /admin and /admin/ from admin/index.html
   RewriteRule ^admin/?$ admin/index.html [L]
 

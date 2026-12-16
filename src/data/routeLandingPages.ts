@@ -70,11 +70,11 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         heading: 'Medan Car Rental Daily Rates (With Driver)',
         sub: 'Transparent daily rates including a licensed Medan chauffeur. Upgrade any vehicle to All-In (Fuel + Highway Tolls) on request.',
         rows: [
-          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seats', bestFor: 'Medan CBD business & family comfort', price: 'Rp 1,150,000 / day', slug: 'toyota-innova-zenix-hybrid' },
-          { unit: 'Toyota Fortuner GR Sport', capacity: '6 Passengers', bestFor: 'Executive SUV & plantation/out-of-town trips', price: 'Rp 1,450,000 / day', slug: 'toyota-fortuner-gr-sport' },
+          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seats', bestFor: 'Medan CBD business & family comfort', price: 'Rp 950,000 / day', slug: 'toyota-innova-zenix-hybrid' },
+          { unit: 'Toyota Fortuner GR Sport', capacity: '6 Passengers', bestFor: 'Executive SUV & plantation/out-of-town trips', price: 'Rp 1,250,000 / day', slug: 'toyota-fortuner-gr-sport' },
           { unit: 'Toyota Hiace Premio Luxury', capacity: '9 Captain Seats', bestFor: 'VIP family & Lake Toba 3D2N touring', price: 'Rp 1,850,000 / day', slug: 'hiace-premio-luxury' },
           { unit: 'Toyota Alphard Transformer', capacity: '6 VIP Seats', bestFor: 'VVIP guests, diplomats & luxury weddings', price: 'Rp 2,900,000 / day', slug: 'toyota-alphard-transformer' },
-          { unit: 'Mercedes-Benz S-Class', capacity: '3 VIP Passengers', bestFor: 'Executive protocol & state-level events', price: 'Rp 5,500,000 / day', slug: 'mercedes-benz-s-class' },
+          { unit: 'Mercedes-Benz S-Class', capacity: '3 VIP Passengers', bestFor: 'Executive protocol & state-level events', price: 'Rp 4,500,000 / day', slug: 'mercedes-benz-s-class' },
         ],
       },
       coverage: {
@@ -297,11 +297,11 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         heading: 'Daftar Harga Rental Mobil Medan (Harian + Sopir)',
         sub: 'Tarif transparan untuk pemakaian dalam Kota Medan (12 jam/hari). Tersedia opsi paket All-In (BBM & Tol) untuk rute luar kota.',
         rows: [
-          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seat', bestFor: 'Rental mobil keluarga & perjalanan dinas Kota Medan', price: 'Rp 1.150.000 / hari', slug: 'toyota-innova-zenix-hybrid' },
-          { unit: 'Toyota Fortuner GR Sport', capacity: '6 Penumpang', bestFor: 'Kunjungan direksi, proyek perkebunan & SUV VIP', price: 'Rp 1.450.000 / hari', slug: 'toyota-fortuner-gr-sport' },
+          { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seat', bestFor: 'Rental mobil keluarga & perjalanan dinas Kota Medan', price: 'Rp 950.000 / hari', slug: 'toyota-innova-zenix-hybrid' },
+          { unit: 'Toyota Fortuner GR Sport', capacity: '6 Penumpang', bestFor: 'Kunjungan direksi, proyek perkebunan & SUV VIP', price: 'Rp 1.250.000 / hari', slug: 'toyota-fortuner-gr-sport' },
           { unit: 'Toyota Hiace Premio Luxury', capacity: '9 Captain Seat', bestFor: 'Wisata keluarga besar & rombongan ke Danau Toba', price: 'Rp 1.850.000 / hari', slug: 'hiace-premio-luxury' },
           { unit: 'Toyota Alphard Transformer', capacity: '6 Kursi VIP', bestFor: 'Tamu VVIP, wedding car Medan & eksekutif', price: 'Rp 2.900.000 / hari', slug: 'toyota-alphard-transformer' },
-          { unit: 'Mercedes-Benz S-Class', capacity: '3 Penumpang VIP', bestFor: 'Protokoler pejabat, tamu negara & bridal VIP', price: 'Rp 5.500.000 / hari', slug: 'mercedes-benz-s-class' },
+          { unit: 'Mercedes-Benz S-Class', capacity: '3 Penumpang VIP', bestFor: 'Protokoler pejabat, tamu negara & bridal VIP', price: 'Rp 4.500.000 / hari', slug: 'mercedes-benz-s-class' },
         ],
       },
       coverage: {
