@@ -9,10 +9,10 @@ export type RouteSlug =
 
 export const ROUTE_SLUGS: RouteSlug[] = [
   'kualanamu-airport-transfer',
-  'medan-to-lake-toba-hiace',
-  'medan-to-berastagi-hiace',
-  'charter-bus-medan',
   'medan-car-rental',
+  'medan-to-berastagi-hiace',
+  'medan-to-lake-toba-hiace',
+  'charter-bus-medan',
 ];
 
 export interface RouteLandingData {

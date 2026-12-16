@@ -119,11 +119,11 @@ export function RoutesPageContent({
               <tbody className="divide-y divide-black/8">
                 {routeMatrix.map((row, i) => {
                   const rowSlugs = [
-                    ROUTE_SLUGS[0],
-                    ROUTE_SLUGS[2],
-                    ROUTE_SLUGS[1],
-                    ROUTE_SLUGS[1],
-                  ];
+                    'kualanamu-airport-transfer',
+                    'medan-to-berastagi-hiace',
+                    'medan-to-lake-toba-hiace',
+                    'medan-to-lake-toba-hiace',
+                  ] as const;
                   const slug = rowSlugs[i] || ROUTE_SLUGS[0];
                   const rowHref = isEn ? `/${slug}` : `/id/${slug}`;
                   return (
