@@ -166,8 +166,8 @@ ${fleetUnits.map((u) => `${u.id}: ${u.name}`).join(', ')}
 
 Return STRICT JSON with two keys: "en" and "id". Each must be an object with:
 - "slug": lowercase hyphenated URL slug (unique, 4-8 words, contains primary keyword)
-- "title": unique, compelling H1 headline (50-70 chars, distinct from all existing titles)
-- "metaTitle": SEO title STRICTLY between 45 and 58 characters
+- "title": unique, compelling LONG-TAIL H1 headline (50-70 chars, distinct from all existing titles). ANTI-CANNIBALIZATION: NEVER start with or repeat exact pillar head titles ("Medan Car Rental", "Rental Mobil Medan", "Sewa Hiace Medan", "Sewa Hiace Medan ke Danau Toba"); frame as a specific guide, itinerary, comparison, or story (e.g. "3D2N Lake Toba Family Guide...", "Innova Zenix vs Fortuner for Medan Business..."). English ("en") title MUST be 100% English (never use Indonesian words like "Sewa" or "Mobil" in EN titles).
+- "metaTitle": SEO title STRICTLY between 45 and 58 characters (long-tail, NO exact pillar title copy, EN strictly English)
 - "metaDesc": SEO meta description STRICTLY between 125 and 152 characters
 - "keyword": target long-tail keyword (e.g. "medan car rental ...", "sewa hiace medan ...")
 - "category": "Travel Guide" / "Panduan Wisata" or "Storytelling"
@@ -318,6 +318,14 @@ function normalizeWords(str) {
   );
 }
 
+function isCannibalizingTitle(title, lang) {
+  const lower = String(title || '').toLowerCase().trim();
+  const bannedExact = ['medan car rental', 'rental mobil medan', 'sewa hiace medan', 'sewa hiace medan ke danau toba'];
+  if (bannedExact.some((b) => lower === b || lower.startsWith(b + ':') || lower.startsWith(b + ' —'))) return true;
+  if (lang === 'en' && /\b(sewa|mobil|danau|bandara|sopir)\b/.test(lower)) return true;
+  return false;
+}
+
 function isNearDuplicateTitle(newTitle) {
   const newSet = normalizeWords(newTitle);
   if (newSet.size === 0) return false;
@@ -363,7 +371,12 @@ for (let titleTry = 1; titleTry <= 3; titleTry++) {
     process.exit(1);
   }
 
-  if (!isNearDuplicateTitle(candidate.en.title) && !isNearDuplicateTitle(candidate.id.title)) {
+  if (
+    !isNearDuplicateTitle(candidate.en.title) &&
+    !isNearDuplicateTitle(candidate.id.title) &&
+    !isCannibalizingTitle(candidate.en.title, 'en') &&
+    !isCannibalizingTitle(candidate.id.title, 'id')
+  ) {
     parsed = candidate;
     break;
   }

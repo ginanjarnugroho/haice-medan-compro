@@ -2,7 +2,7 @@ export type Lang = 'id' | 'en';
 
 export const COPY = {
   id: {
-    metaTitle: 'Rental Mobil Medan & Sewa Hiace Premio Resmi | Hiace Medan',
+    metaTitle: 'Sewa Hiace Medan & Bus Pariwisata Resmi | Hiace Medan',
     metaDesc:
       'Rental mobil Medan terpercaya dengan sopir: Toyota Hiace Premio, Alphard, Elf Long & Bus SHD untuk Kualanamu, Berastagi & Danau Toba. Layanan 24 jam.',
     nav: {
@@ -89,7 +89,7 @@ export const COPY = {
       cta: 'Lihat Detail & Booking →',
     },
     faqSection: {
-      heading: 'FAQ Sewa Hiace & Rental Mobil Medan',
+      heading: 'FAQ Sewa Hiace & Bus Pariwisata Medan',
       items: [
         { q: 'Apakah harga sewa Hiace, Mini Bus, dan Bus sudah termasuk sopir?', a: 'Ya, seluruh armada Hiace, Mini Bus, Big Bus SHD (Bus Gedek), dan Mobil Premium sudah termasuk jasa sopir berpengalaman yang menguasai rute Medan, Kualanamu, Berastagi, hingga Danau Toba.', open: true },
         { q: 'Bagaimana sistem pembayaran dan DP booking armada?', a: 'Cukup DP 30% untuk mengunci jadwal unit pilihan Anda, dan pelunasan dilakukan pada hari keberangkatan sebelum perjalanan dimulai.' },
@@ -112,7 +112,7 @@ export const COPY = {
     waFloat: 'Chat WhatsApp',
   },
   en: {
-    metaTitle: 'Medan Car Rental & Hiace Charter with Driver | Hiace Medan',
+    metaTitle: 'Hiace Rental Medan & Luxury Van Charter | Hiace Medan',
     metaDesc:
       'Medan car rental with English-speaking driver: Toyota Hiace Premio, Alphard VIP, SUV & tour bus for Kualanamu, Berastagi & Lake Toba. 24/7 dispatch.',
     nav: {
@@ -199,7 +199,7 @@ export const COPY = {
       cta: 'View Details & Book →',
     },
     faqSection: {
-      heading: 'Medan Car Rental & Hiace FAQ',
+      heading: 'Hiace Medan Charter & Van Rental FAQ',
       items: [
         { q: 'Do Hiace, Mini Bus, and Bus rentals include a driver?', a: 'Yes, all Hiace, Mini Bus, Big Bus SHD, and Luxury Car rentals include an experienced English/Indonesian-speaking driver familiar with Medan, Kualanamu, Berastagi, and Lake Toba.', open: true },
         { q: 'How do booking deposits and payments work?', a: 'A 30% deposit secures your vehicle schedule, with the remaining balance settled on the departure day.' },
