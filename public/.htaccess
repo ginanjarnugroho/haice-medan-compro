@@ -17,6 +17,7 @@ DirectorySlash Off
 
   # Consolidate duplicate blog clusters (301 to canonical pillar/guide URLs)
   RewriteRule ^blog/samosir-tigaras-route-lake-toba-hiace-rental$ https://hiacemedan.com/blog/new-simarjarunjung-route-lake-toba-hiace [L,R=301]
+  RewriteRule ^blog/lake-toba-hiace-charter-berastagi-group-van-rental$ https://hiacemedan.com/blog/sewa-hiace-medan-lake-toba-group-tour [L,R=301]
   RewriteRule ^id/blog/jalur-baru-simarjarunjung-danau-toba-sewa-hiace-2026-12-12$ https://hiacemedan.com/id/blog/jalur-baru-simarjarunjung-danau-toba-sewa-hiace [L,R=301]
   RewriteRule ^blog/medan-hiace-premio-luxury-berastagi-group-retreat$ https://hiacemedan.com/blog/hiace-premio-luxury-medan-lake-toba-corporate [L,R=301]
   RewriteRule ^id/blog/sewa-hiace-premio-luxury-medan-berastagi-corporate$ https://hiacemedan.com/id/blog/sewa-hiace-premio-luxury-medan-danau-toba-retreat [L,R=301]
