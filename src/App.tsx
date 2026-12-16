@@ -970,10 +970,48 @@ export default function App({
               <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
                 {lang === 'en' ? 'Hiace Medan & Luxury Van Fleet' : 'Pilihan Armada Sewa Hiace Medan'}
               </h2>
-              <p className="text-[14.5px] text-[#5c5156] mt-1.5 max-w-lg">
-                {lang === 'en'
-                  ? 'Chauffeur-driven Hiace, buses, and VIP cars ready across Medan & Lake Toba.'
-                  : 'Armada Hiace, bus pariwisata, dan mobil VIP lengkap dengan sopir resmi.'}
+              <p className="text-[14.5px] leading-relaxed text-[#5c5156] mt-2.5 max-w-3xl">
+                {lang === 'en' ? (
+                  <>
+                    <strong>Hiace Medan</strong> provides chauffeur-driven Hiace vans, tour buses, and{' '}
+                    <a href="/medan-car-rental" onClick={(e) => { e.preventDefault(); navigateTo('medan-car-rental'); }} className="font-semibold text-[#8C431C] underline">
+                      Medan car rental with driver
+                    </a>{' '}
+                    across North Sumatra. We operate 24/7{' '}
+                    <a href="/kualanamu-airport-transfer" onClick={(e) => { e.preventDefault(); navigateTo('kualanamu-airport-transfer'); }} className="font-semibold text-[#8C431C] underline">
+                      Kualanamu Airport transfer
+                    </a>
+                    ,{' '}
+                    <a href="/medan-to-lake-toba-hiace" onClick={(e) => { e.preventDefault(); navigateTo('medan-to-lake-toba-hiace'); }} className="font-semibold text-[#8C431C] underline">
+                      Medan to Lake Toba Hiace charter
+                    </a>{' '}
+                    and Berastagi trips, plus{' '}
+                    <a href="/charter-bus-medan" onClick={(e) => { e.preventDefault(); navigateTo('charter-bus-medan'); }} className="font-semibold text-[#8C431C] underline">
+                      Medan tour bus charter
+                    </a>{' '}
+                    for 6–45 passengers (Unit + Driver or All-In Fuel &amp; Tolls) from Rp 950,000/day.
+                  </>
+                ) : (
+                  <>
+                    <strong>Hiace Medan</strong> adalah layanan sewa Hiace, bus pariwisata, dan{' '}
+                    <a href="/id/medan-car-rental" onClick={(e) => { e.preventDefault(); navigateTo('medan-car-rental'); }} className="font-semibold text-[#8C431C] underline">
+                      rental mobil Medan dengan sopir
+                    </a>{' '}
+                    di Sumatera Utara. Kami melayani{' '}
+                    <a href="/id/kualanamu-airport-transfer" onClick={(e) => { e.preventDefault(); navigateTo('kualanamu-airport-transfer'); }} className="font-semibold text-[#8C431C] underline">
+                      transfer Bandara Kualanamu 24 jam
+                    </a>
+                    ,{' '}
+                    <a href="/id/medan-to-lake-toba-hiace" onClick={(e) => { e.preventDefault(); navigateTo('medan-to-lake-toba-hiace'); }} className="font-semibold text-[#8C431C] underline">
+                      sewa Hiace Medan ke Danau Toba
+                    </a>{' '}
+                    dan Berastagi, serta{' '}
+                    <a href="/id/charter-bus-medan" onClick={(e) => { e.preventDefault(); navigateTo('charter-bus-medan'); }} className="font-semibold text-[#8C431C] underline">
+                      sewa bus pariwisata Medan
+                    </a>{' '}
+                    untuk 6–45 penumpang dengan pilihan Unit + Sopir atau All-In BBM &amp; Tol mulai Rp 950.000/hari.
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -1110,7 +1148,7 @@ export default function App({
                 {lang === 'en' ? 'LIMITED VOUCHERS' : 'KUPON PROMO'}
               </div>
               <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
-                {lang === 'en' ? 'Save more on every trip.' : 'Lebih hemat untuk setiap rute.'}
+                {lang === 'en' ? 'Medan rental promos & airport transfer deals' : 'Promo sewa Hiace & transfer Kualanamu'}
               </h2>
             </div>
             <p className="text-[14px] text-[#5c5156] max-w-sm">
@@ -1286,7 +1324,7 @@ export default function App({
               {lang === 'en' ? 'HOW IT WORKS' : 'CARA SEWA'}
             </div>
             <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-white mt-1 leading-tight">
-              {lang === 'en' ? 'Three steps. Zero hassle.' : 'Tiga langkah. Siap berangkat.'}
+              {lang === 'en' ? 'How to rent a Hiace in Medan' : 'Cara sewa Hiace di Medan'}
             </h2>
           </div>
 
@@ -1408,7 +1446,7 @@ export default function App({
               }}
               className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#8C431C] hover:underline shrink-0"
             >
-              <span>{lang === 'en' ? 'Explore Route Matrix' : 'Lihat Matriks Rute'}</span>
+              <span>{lang === 'en' ? 'View Medan–Lake Toba routes & rates' : 'Lihat rute & tarif Medan–Danau Toba'}</span>
               <span>&rarr;</span>
             </a>
           </div>
@@ -1500,7 +1538,7 @@ export default function App({
               }}
               className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#8C431C] hover:underline shrink-0"
             >
-              <span>{lang === 'en' ? 'Read All Articles' : 'Baca Semua Artikel'}</span>
+              <span>{lang === 'en' ? 'Medan & Lake Toba travel guides' : 'Panduan wisata Medan & Danau Toba'}</span>
               <span>&rarr;</span>
             </a>
           </div>

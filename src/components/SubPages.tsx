@@ -298,6 +298,31 @@ export function BlogHubPageContent({
 export function FaqPageContent({ lang, waNumber }: { lang: Lang; waNumber: string }) {
   const isEn = lang === 'en';
   const t = COPY[lang];
+  const extendedFaqs = isEn
+    ? [
+        { q: 'What are the starting daily rental rates in Medan?', a: 'Rates start from Rp 950,000/day for Toyota Innova Zenix Hybrid, Rp 1,250,000/day for Fortuner GR Sport, Rp 1,350,000/day for Hiace Commuter, Rp 1,850,000/day for Hiace Premio Luxury, and Rp 3,800,000/day for Big Bus SHD.' },
+        { q: 'What happens if my flight to Kualanamu Airport (KNO) is delayed?', a: 'Our dispatch tracks your flight number 24/7. Your chauffeur waits at KNO Arrival Hall at no extra waiting charge regardless of flight delays.' },
+        { q: 'What is your cancellation and schedule change policy?', a: 'You can reschedule your trip date free of charge up to 48 hours before pickup (subject to fleet availability). Cancellations made 72+ hours ahead receive a full deposit credit for future dates.' },
+        { q: 'Do your vehicles cover multi-day Lake Toba and Samosir Island tours?', a: 'Yes. All Hiace, Innova, Fortuner, and Elf units can cross onto Samosir Island via the Ajibata–Ambarita ferry or drive smoothly over the Tele–Pangururan bridge.' },
+        { q: 'Can we book luxury cars for weddings and VIP protocol in Medan?', a: 'Yes. We provide Toyota Alphard Transformer and Mercedes-Benz S-Class with uniformed chauffeurs for weddings, hotel VIP transfers, and corporate delegations.' },
+        { q: 'Do you issue official company invoices for corporate or government trips?', a: 'Yes. We provide formal quotations, official PDF invoices, and flexible multi-unit scheduling for corporate gatherings and official delegations.' },
+        { q: 'What payment methods are accepted?', a: 'A 30% booking deposit via Indonesian bank transfer (BCA/Mandiri) locks your schedule, with the remaining balance settled on departure day via bank transfer or cash.' },
+        { q: 'How much luggage fits in a Hiace Premio vs Isuzu Elf Long?', a: 'Hiace Premio Luxury (9 seats) comfortably holds 9–10 medium suitcases, while Isuzu Elf Long Giga (19 seats) fits up to 16–18 bags in its rear luggage bay.' },
+        { q: 'Can we request baby seats or child booster seats?', a: 'Yes, baby car seats are available on request—simply note it in your WhatsApp message or booking configurator before departure.' },
+        { q: 'Are English- or Malay-speaking drivers available for international guests?', a: 'Yes, we assign English-speaking drivers for European/international travelers and Malay-fluent drivers for Malaysian and Singaporean families.' },
+      ]
+    : [
+        { q: 'Berapa tarif mulai sewa mobil & Hiace di Medan?', a: 'Tarif mulai Rp 950.000/hari untuk Toyota Innova Zenix Hybrid, Rp 1.250.000/hari untuk Fortuner GR Sport, Rp 1.350.000/hari untuk Hiace Commuter, Rp 1.850.000/hari untuk Hiace Premio Luxury, hingga Rp 3.800.000/hari untuk Big Bus SHD.' },
+        { q: 'Bagaimana jika pesawat ke Bandara Kualanamu (KNO) mengalami delay?', a: 'Tim kami memantau nomor penerbangan Anda 24/7. Sopir tetap menunggu di pintu kedatangan KNO tanpa biaya tunggu tambahan.' },
+        { q: 'Bagaimana kebijakan pembatalan atau perubahan jadwal (reschedule)?', a: 'Perubahan tanggal sewa gratis hingga 48 jam sebelum penjemputan (menyesuaikan ketersediaan armada). Pembatalan 72+ jam sebelumnya mendapatkan kredit deposit penuh untuk jadwal berikutnya.' },
+        { q: 'Apakah armada bisa dipakai menginap luar kota hingga Pulau Samosir?', a: 'Bisa. Unit Hiace, Innova, Fortuner, dan Elf kami siap menyeberang lewat ferry Ajibata–Ambarita maupun melintas via jalur jembatan Tele–Pangururan.' },
+        { q: 'Apakah tersedia paket wedding car & tamu VIP di Kota Medan?', a: 'Tersedia Toyota Alphard Transformer dan Mercedes-Benz S-Class lengkap dengan sopir berseragam rapi untuk acara pernikahan, pengawalan tamu VIP, dan direksi.' },
+        { q: 'Apakah bisa menerbitkan invoice resmi untuk perjalanan dinas/perusahaan?', a: 'Ya, kami menyediakan surat penawaran resmi, invoice perusahaan, dan dukungan multi-unit untuk corporate gathering maupun instansi.' },
+        { q: 'Metode pembayaran apa saja yang diterima?', a: 'DP 30% melalui transfer bank (BCA/Mandiri) untuk mengunci jadwal unit, dan pelunasan dilakukan pada hari keberangkatan via transfer atau tunai.' },
+        { q: 'Berapa kapasitas bagasi Hiace Premio dibanding Isuzu Elf Long?', a: 'Hiace Premio Luxury (9 kursi) muat sekitar 9–10 koper ukuran sedang, sedangkan Isuzu Elf Long Giga (19 kursi) menampung hingga 16–18 tas di bagasi belakang.' },
+        { q: 'Apakah bisa request baby seat / kursi anak?', a: 'Bisa, cukup cantumkan permintaan baby car seat di kolom catatan booking atau pesan WhatsApp sebelum hari keberangkatan.' },
+        { q: 'Apakah tersedia sopir berbahasa Inggris atau Melayu untuk tamu mancanegara?', a: 'Ya, kami menyiapkan sopir berbahasa Inggris untuk tamu Eropa/internasional dan sopir fasih Melayu untuk wisatawan Malaysia dan Singapura.' },
+      ];
 
   return (
     <>
@@ -335,7 +360,7 @@ export function FaqPageContent({ lang, waNumber }: { lang: Lang; waNumber: strin
           </div>
 
           <div className="grid gap-3">
-            {t.faqSection.items.map((item) => (
+            {extendedFaqs.map((item) => (
               <details key={item.q} open className="group bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[16px] shadow-[0_6px_20px_rgba(120,70,60,0.04)]">
                 <summary className="px-5 py-4 text-[15px] font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
                   <span>{item.q}</span>
