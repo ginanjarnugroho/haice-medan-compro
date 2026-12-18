@@ -653,4 +653,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Auto-generated Daily Blog (2026-12-18) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/lake-toba-hiace-charter-comfort-group-tour-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/lake-toba-hiace-charter-comfort-group-tour-guide" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/harga-sewa-hiace-premio-luxury-medan-danau-toba" />
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/harga-sewa-hiace-premio-luxury-medan-danau-toba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/lake-toba-hiace-charter-comfort-group-tour-guide" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/harga-sewa-hiace-premio-luxury-medan-danau-toba" />
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
