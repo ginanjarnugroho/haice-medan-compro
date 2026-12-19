@@ -463,6 +463,12 @@ export function render({
       graph.push({
         '@type': 'AutoRental',
         name: 'Hiace Medan',
+        legalName: 'PT. INDONESIA TOUR CONNECT',
+        alternateName: 'Indonesia Tour Connect | Rent Hiace Medan',
+        identifier: [
+          { '@type': 'PropertyValue', propertyID: 'NIB', value: '0510260076206' },
+          { '@type': 'PropertyValue', propertyID: 'AHU', value: 'AHU-A128322.AH.01.30.Tahun 2026' },
+        ],
         description: meta.desc,
         url: canonical,
         image: 'https://hiacemedan.com/assets/hero-hiace.webp',
@@ -525,6 +531,12 @@ export function render({
         {
           '@type': 'AutoRental',
           name: 'Hiace Medan',
+          legalName: 'PT. INDONESIA TOUR CONNECT',
+          alternateName: 'Indonesia Tour Connect | Rent Hiace Medan',
+          identifier: [
+            { '@type': 'PropertyValue', propertyID: 'NIB', value: '0510260076206' },
+            { '@type': 'PropertyValue', propertyID: 'AHU', value: 'AHU-A128322.AH.01.30.Tahun 2026' },
+          ],
           description: COPY[lang].metaDesc,
           url: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id',
           telephone: '+62-822-7750-8804',

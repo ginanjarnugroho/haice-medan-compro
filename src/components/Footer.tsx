@@ -92,6 +92,11 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
               <p className="mt-4 text-[12px] leading-relaxed text-[#71666b]">
                 Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan, Medan, Sumatera Utara 20371
               </p>
+              <div className="mt-2.5 text-[11.5px] leading-relaxed text-[#5c5156] space-y-0.5">
+                <p className="font-semibold text-[#1d1a1c]">PT. INDONESIA TOUR CONNECT</p>
+                <p>NIB: 0510260076206</p>
+                <p>AHU-A128322.AH.01.30.Tahun 2026</p>
+              </div>
             </div>
 
             {/* Directory Columns */}

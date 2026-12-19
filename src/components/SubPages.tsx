@@ -456,6 +456,16 @@ export function ContactPageContent({
                   <p className="text-sm text-[#5c5156] mt-0.5">{isEn ? 'Open 24 Hours / 7 Days (including airport red-eye arrivals)' : 'Buka 24 Jam / 7 Hari (termasuk penjemputan dini hari KNO)'}</p>
                 </div>
               </div>
+              <div className="flex items-start gap-3.5 pt-2 border-t border-black/[0.06]">
+                <ShieldCheck className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+                <div>
+                  <h2 className="text-sm font-bold">{isEn ? 'Licensed Legal Entity' : 'Legalitas Resmi Perusahaan'}</h2>
+                  <p className="text-sm font-semibold text-[#1d1a1c] mt-0.5">PT. INDONESIA TOUR CONNECT</p>
+                  <p className="text-xs text-[#5c5156] mt-0.5">
+                    NIB: 0510260076206 · AHU-A128322.AH.01.30.Tahun 2026
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="rounded-3xl border border-black/10 bg-[#fffcf9] overflow-hidden">
@@ -671,8 +681,8 @@ export function PrivacyPageContent({ lang, waNumber }: { lang: Lang; waNumber: s
         </div>
         <div className="mt-8 p-6 rounded-[20px] bg-[#fffcf9] border border-[#1d1a1c]/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="text-[13.5px] text-[#5c5156]">
-            <div className="font-semibold text-[#1d1a1c]">Hiace Medan — Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan, Medan 20371</div>
-            <div className="mt-0.5">Email: reservasi@hiacemedan.com · WhatsApp: +62 822-7750-8804</div>
+            <div className="font-semibold text-[#1d1a1c]">PT. INDONESIA TOUR CONNECT (Hiace Medan) — Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan, Medan 20371</div>
+            <div className="mt-0.5">NIB: 0510260076206 · AHU-A128322.AH.01.30.Tahun 2026 · Email: reservasi@hiacemedan.com · WhatsApp: +62 822-7750-8804</div>
           </div>
           <a
             href={`https://wa.me/${waNumber}`}
