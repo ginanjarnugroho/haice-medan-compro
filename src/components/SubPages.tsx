@@ -457,6 +457,31 @@ export function ContactPageContent({
                 </div>
               </div>
             </div>
+
+            <div className="rounded-3xl border border-black/10 bg-[#fffcf9] overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-black/10 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#1d1a1c]">
+                  <MapPin className="w-4 h-4 text-[#8C431C]" />
+                  <span>{isEn ? 'Garage Location Map' : 'Peta Lokasi Garasi'}</span>
+                </div>
+                <a
+                  href="https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg?hl=id&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-[#8C431C] hover:underline shrink-0"
+                >
+                  {isEn ? 'Directions →' : 'Petunjuk Arah →'}
+                </a>
+              </div>
+              <iframe
+                title="Google Maps - Indonesia Tour Connect | Rent Hiace Medan"
+                src="https://maps.google.com/maps?q=3.6168322,98.7543979+(Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan)&z=16&output=embed"
+                className="w-full h-[260px] sm:h-[300px] border-0 block"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </div>
 
           <form onSubmit={sendWhatsApp} className="rounded-3xl border border-[#e6c7b4] bg-white p-6 space-y-4 shadow-xs">
