@@ -541,6 +541,43 @@ export function render({
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'Organization',
+          '@id': 'https://hiacemedan.com/#organization',
+          name: 'Hiace Medan',
+          legalName: 'PT. INDONESIA TOUR CONNECT',
+          alternateName: 'Indonesia Tour Connect | Rent Hiace Medan',
+          url: 'https://hiacemedan.com/',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://hiacemedan.com/apple-touch-icon.png',
+          },
+          email: 'reservasi@hiacemedan.com',
+          telephone: '+62-822-7750-8804',
+          identifier: [
+            { '@type': 'PropertyValue', propertyID: 'NIB', value: '0510260076206' },
+            { '@type': 'PropertyValue', propertyID: 'AHU', value: 'AHU-A128322.AH.01.30.Tahun 2026' },
+          ],
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan',
+            addressLocality: 'Medan',
+            addressRegion: 'Sumatera Utara',
+            postalCode: '20371',
+            addressCountry: 'ID',
+          },
+          contactPoint: {
+            '@type': 'ContactPoint',
+            telephone: '+62-822-7750-8804',
+            contactType: 'customer service',
+            areaServed: 'ID',
+            availableLanguage: ['Indonesian', 'English'],
+          },
+          sameAs: [
+            'https://www.instagram.com/rentalhiacemedann',
+            'https://wa.me/6282277508804',
+          ],
+        },
+        {
           '@type': 'AutoRental',
           name: 'Hiace Medan',
           legalName: 'PT. INDONESIA TOUR CONNECT',
