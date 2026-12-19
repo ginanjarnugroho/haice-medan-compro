@@ -1,4 +1,5 @@
 # Haice Medan — cPanel Canonical Redirects, Performance & Caching Rules
+AddDefaultCharset UTF-8
 ErrorDocument 404 /404.html
 Options -MultiViews
 DirectorySlash Off
@@ -78,8 +79,11 @@ DirectorySlash Off
     Header add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
     Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\""
   </FilesMatch>
-  <FilesMatch "^(robots\.txt|sitemap\.xml|llms\.txt)$">
+  <FilesMatch "^(robots\.txt|sitemap\.xml|image-sitemap\.xml|llms\.txt)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "^llms\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
   </FilesMatch>
   <FilesMatch "\.md$">
     Header set Content-Type "text/markdown; charset=utf-8"
