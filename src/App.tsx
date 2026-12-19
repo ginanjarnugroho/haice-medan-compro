@@ -680,20 +680,22 @@ export default function App({
             style={{ background: 'radial-gradient(ellipse at center, rgba(255,236,226,.75) 0%, rgba(255,236,226,.32) 45%, transparent 72%)' }}
           />
 
-          {/* Volumetric Clouds */}
+          {/* Volumetric Clouds (pure CSS mist — zero external image blocking LCP) */}
           <div ref={cloudBottomRef} className="absolute -left-[4%] -right-[4%] -bottom-[6%] h-[78%] z-[7] pointer-events-none mix-blend-screen">
             <div
-              className="hm-cloud-back absolute inset-0 bg-cover bg-bottom"
+              className="hm-cloud-back absolute inset-0"
               style={{
-                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=1200&q=75')",
+                backgroundImage:
+                  'radial-gradient(ellipse 68% 48% at 22% 88%, rgba(255,250,246,0.72) 0%, rgba(255,250,246,0) 70%), radial-gradient(ellipse 72% 50% at 78% 84%, rgba(255,244,235,0.68) 0%, rgba(255,244,235,0) 72%)',
                 WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
                 maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
               }}
             />
             <div
-              className="hm-cloud-front absolute inset-0 bg-cover bg-bottom"
+              className="hm-cloud-front absolute inset-0"
               style={{
-                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=1200&q=75')",
+                backgroundImage:
+                  'radial-gradient(ellipse 60% 42% at 50% 92%, rgba(255,252,249,0.75) 0%, rgba(255,252,249,0) 72%)',
                 WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
                 maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
               }}
@@ -702,9 +704,10 @@ export default function App({
 
           <div ref={cloudTopRef} className="absolute -left-[4%] -right-[4%] -top-[30%] h-[80%] z-[8] pointer-events-none mix-blend-screen opacity-0">
             <div
-              className="absolute inset-0 bg-cover bg-bottom -scale-y-100"
+              className="absolute inset-0 -scale-y-100"
               style={{
-                backgroundImage: "url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=1200&q=75')",
+                backgroundImage:
+                  'radial-gradient(ellipse 75% 48% at 50% 88%, rgba(255,250,246,0.65) 0%, rgba(255,250,246,0) 72%)',
                 WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
                 maskImage: 'linear-gradient(to bottom, transparent 0%, #000 38%)',
               }}
