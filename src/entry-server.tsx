@@ -573,7 +573,10 @@ export function render({
             availableLanguage: ['Indonesian', 'English'],
           },
           sameAs: [
-            'https://www.instagram.com/rentalhiacemedann',
+            'https://www.instagram.com/rentalhiacemedann/',
+            'https://www.facebook.com/rentalhiacemedann/',
+            'https://www.youtube.com/@RentalHiaceMedann',
+            'https://www.tiktok.com/@rentalhiacemedann',
             'https://wa.me/6282277508804',
           ],
         },
@@ -613,7 +616,13 @@ export function render({
           },
           image: 'https://hiacemedan.com/assets/hero-hiace.webp',
           areaServed: ['Medan', 'Kualanamu Airport', 'Berastagi', 'Lake Toba', 'Samosir'],
-          sameAs: ['https://www.instagram.com/rentalhiacemedann', 'https://wa.me/6282277508804'],
+          sameAs: [
+            'https://www.instagram.com/rentalhiacemedann/',
+            'https://www.facebook.com/rentalhiacemedann/',
+            'https://www.youtube.com/@RentalHiaceMedann',
+            'https://www.tiktok.com/@rentalhiacemedann',
+            'https://wa.me/6282277508804',
+          ],
           aggregateRating: {
             '@type': 'AggregateRating',
             ratingValue: '4.9',

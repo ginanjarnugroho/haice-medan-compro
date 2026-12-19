@@ -1,4 +1,4 @@
-import { Instagram, MapPin, MessageCircle } from 'lucide-react';
+import { Facebook, Instagram, MapPin, MessageCircle, Youtube } from 'lucide-react';
 import { motion } from 'motion/react';
 import { COPY, type Lang } from '../data/i18n';
 import BrandLogo from './BrandLogo';
@@ -60,15 +60,44 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
                 {t.desc}
               </p>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
-                  href="https://www.instagram.com/rentalhiacemedann"
+                  href="https://www.instagram.com/rentalhiacemedann/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram Hiace Medan"
                   className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
                 >
                   <Instagram className="w-4 h-4 text-[#1d1a1c]" />
+                </a>
+                <a
+                  href="https://www.facebook.com/rentalhiacemedann/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook Hiace Medan"
+                  className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
+                >
+                  <Facebook className="w-4 h-4 text-[#1d1a1c]" />
+                </a>
+                <a
+                  href="https://www.youtube.com/@RentalHiaceMedann"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube Hiace Medan"
+                  className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
+                >
+                  <Youtube className="w-4 h-4 text-[#1d1a1c]" />
+                </a>
+                <a
+                  href="https://www.tiktok.com/@rentalhiacemedann"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok Hiace Medan"
+                  className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
+                >
+                  <svg className="w-4 h-4 text-[#1d1a1c]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3Z" />
+                  </svg>
                 </a>
                 <a
                   href="https://wa.me/6282277508804"
