@@ -626,13 +626,15 @@ export default function App({
                 <div className="absolute -inset-[3%] w-[106%] h-[106%] scale-[1.04]">
                   <img
                     src={s.src}
+                    srcSet={idx === 0 ? '/assets/hero-hiace-mobile.webp 800w, /assets/hero-hiace.webp 1600w' : undefined}
+                    sizes={idx === 0 ? '100vw' : undefined}
                     alt={t.heroSlides[idx].alt}
-                    width={1920}
-                    height={1080}
+                    width={1600}
+                    height={894}
                     className="w-full h-full object-cover block select-none"
                     style={{ objectPosition: s.pos }}
                     loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
+                    decoding={idx === 0 ? 'sync' : 'async'}
                     fetchPriority={idx === 0 ? 'high' : 'low'}
                   />
                 </div>
