@@ -13,6 +13,10 @@ fs.cpSync(clientDir, staticDir, { recursive: true });
 
 let template = fs.readFileSync(path.join(clientDir, 'index.html'), 'utf-8');
 template = template.replace(
+  /<link rel="modulepreload"[^>]*href="\/assets\/vendor-(?:motion|react)-[^"]+\.js"[^>]*>\s*/g,
+  '',
+);
+template = template.replace(
   /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
   (_, href) => {
     const cssPath = path.join(clientDir, href.replace(/^\//, ''));
