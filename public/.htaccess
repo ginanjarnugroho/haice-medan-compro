@@ -6,14 +6,19 @@ DirectorySlash Off
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  # Strip trailing slash (301) except root / and /admin/
-  RewriteCond %{REQUEST_URI} !^/admin/?$
-  RewriteRule ^(.+)/$ https://hiacemedan.com/$1 [L,R=301]
-
   # Force non-www and HTTPS (301 permanent redirect for Google SEO Check #2, #9, #26)
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://hiacemedan.com%{REQUEST_URI} [L,R=301]
+
+  # Redirect legacy WordPress taxonomy/archive URLs in 1 hop (prevents 404 like /category/uncategorized/)
+  RewriteRule ^category(/.*)?$ https://hiacemedan.com/blog [L,R=301]
+  RewriteRule ^tag(/.*)?$ https://hiacemedan.com/blog [L,R=301]
+  RewriteRule ^author(/.*)?$ https://hiacemedan.com/about [L,R=301]
+
+  # Strip trailing slash (301) except root / and /admin/
+  RewriteCond %{REQUEST_URI} !^/admin/?$
+  RewriteRule ^(.+)/$ https://hiacemedan.com/$1 [L,R=301]
 
   # Consolidate duplicate blog clusters (301 to canonical pillar/guide URLs)
   RewriteRule ^blog/samosir-tigaras-route-lake-toba-hiace-rental$ https://hiacemedan.com/blog/new-simarjarunjung-route-lake-toba-hiace [L,R=301]
