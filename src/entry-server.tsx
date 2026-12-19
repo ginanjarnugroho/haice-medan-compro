@@ -549,7 +549,7 @@ export function render({
           url: 'https://hiacemedan.com/',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://hiacemedan.com/apple-touch-icon.png',
+            url: 'https://hiacemedan.com/assets/logo-hiace-medan.png',
           },
           email: 'reservasi@hiacemedan.com',
           telephone: '+62-822-7750-8804',
