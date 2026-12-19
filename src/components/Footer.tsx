@@ -1,4 +1,4 @@
-import { Instagram, MessageCircle } from 'lucide-react';
+import { Instagram, MapPin, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { COPY, type Lang } from '../data/i18n';
 import BrandLogo from './BrandLogo';
@@ -79,7 +79,19 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
                 >
                   <MessageCircle className="w-4 h-4 text-[#1d1a1c]" />
                 </a>
+                <a
+                  href="https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg?hl=id&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Google Maps Hiace Medan"
+                  className="w-[42px] h-[42px] flex items-center justify-center rounded-xl border border-[#1d1a1c]/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-[#fdf0e7] transition-all active:scale-95"
+                >
+                  <MapPin className="w-4 h-4 text-[#1d1a1c]" />
+                </a>
               </div>
+              <p className="mt-4 text-[12px] leading-relaxed text-[#71666b]">
+                Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan, Medan, Sumatera Utara 20371
+              </p>
             </div>
 
             {/* Directory Columns */}

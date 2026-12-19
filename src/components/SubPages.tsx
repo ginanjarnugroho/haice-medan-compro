@@ -420,7 +420,15 @@ export function ContactPageContent({
                 <MapPin className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
                 <div>
                   <h2 className="text-sm font-bold">{isEn ? 'Medan Garage & Office' : 'Alamat Garasi & Kantor'}</h2>
-                  <p className="text-sm text-[#5c5156] mt-0.5">Jl. Sisingamangaraja No. 128, Harjosari, Medan, Sumatera Utara 20147</p>
+                  <p className="text-sm text-[#5c5156] mt-0.5">Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan, Medan, Sumatera Utara 20371</p>
+                  <a
+                    href="https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg?hl=id&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C431C] hover:underline mt-1.5"
+                  >
+                    {isEn ? 'Open in Google Maps →' : 'Buka di Google Maps →'}
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
@@ -638,7 +646,7 @@ export function PrivacyPageContent({ lang, waNumber }: { lang: Lang; waNumber: s
         </div>
         <div className="mt-8 p-6 rounded-[20px] bg-[#fffcf9] border border-[#1d1a1c]/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="text-[13.5px] text-[#5c5156]">
-            <div className="font-semibold text-[#1d1a1c]">Hiace Medan — Jl. Sisingamangaraja No. 128, Harjosari, Medan 20147</div>
+            <div className="font-semibold text-[#1d1a1c]">Hiace Medan — Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan, Medan 20371</div>
             <div className="mt-0.5">Email: reservasi@hiacemedan.com · WhatsApp: +62 822-7750-8804</div>
           </div>
           <a

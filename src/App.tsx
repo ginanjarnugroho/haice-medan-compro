@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { MapPin, Calendar, Users, Send, MessageCircle, X, ShieldCheck, Clock, Award, Sparkles, Copy, Check } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, LayoutGroup, motion, MotionConfig, useScroll, useSpring, useTransform } from 'motion/react';
 import Footer from './components/Footer';
 import SiteNavbar, { type ActivePage } from './components/SiteNavbar';
 import {
@@ -107,11 +107,11 @@ export default function App({
       return l === 'en'
         ? {
             title: 'Contact Medan Dispatch & 24/7 WhatsApp | Hiace Medan',
-            desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our garage at Jl. Sisingamangaraja No. 128, Medan.',
+            desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our garage at Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Percut Sei Tuan, Medan.',
           }
         : {
             title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Hiace Medan',
-            desc: 'Hubungi admin Hiace Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
+            desc: 'Hubungi admin Hiace Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Percut Sei Tuan, Medan.',
           };
     }
     if (page === 'terms') {
@@ -254,6 +254,9 @@ export default function App({
 
   const toggleLanguage = () => switchLanguage(lang === 'id' ? 'en' : 'id');
   const [navSolid, setNavSolid] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scrollScaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+  const ornamentY = useTransform(scrollYProgress, [0, 0.45], [0, -28]);
   const [heroReady, setHeroReady] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [captionVisible, setCaptionVisible] = useState(false);
@@ -274,6 +277,7 @@ export default function App({
 
   // Fleet, Compare & Detail state
   const [activeGroup, setActiveGroup] = useState<'all' | FleetItem['group']>('all');
+  const [paxFilterActive, setPaxFilterActive] = useState(false);
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [blogFilter, setBlogFilter] = useState<'all' | 'guides' | 'stories'>('all');
@@ -478,7 +482,16 @@ export default function App({
     });
   };
 
-  const filteredFleet = activeGroup === 'all' ? FLEET : FLEET.filter((u) => u.group === activeGroup);
+  const totalPax = adults + children;
+  const filteredFleet = FLEET.filter((u) => {
+    if (activeGroup !== 'all' && u.group !== activeGroup) return false;
+    if (!paxFilterActive) return true;
+    const cap = parseInt(u.seats, 10) || 12;
+    if (cap < totalPax) return false;
+    if (totalPax <= 6) return cap <= 14;
+    if (totalPax <= 14) return cap <= 19;
+    return true;
+  });
 
   // Calendar grid
   const firstDay = new Date(calYear, calMonth, 1);
@@ -560,7 +573,13 @@ export default function App({
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: scrollScaleX }}
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#f39419] via-[#e26d24] to-[#8C431C] origin-left z-[1100] pointer-events-none"
+      />
       <SiteNavbar
         lang={lang}
         activePage={activePage}
@@ -577,7 +596,7 @@ export default function App({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: 'spring', bounce: 0.08, visualDuration: 0.34 }}
           >
         {activePage === 'home' && (
           <>
@@ -826,6 +845,8 @@ export default function App({
                   }
                   setSearchError(null);
                   setOpenPop(null);
+                  setPaxFilterActive(true);
+                  setActiveGroup('all');
                   document.getElementById('armada')?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 className="col-span-2 sm:col-span-1 w-full sm:w-10 h-11 sm:h-10 rounded-[11px] bg-[#141213] hover:bg-[#f39419] text-white inline-flex items-center justify-center shrink-0 sm:ml-2 transition cursor-pointer"
@@ -960,9 +981,83 @@ export default function App({
             </div>
         </div>
 
-        {/* Complete Fleet Grid on Home — SIXT-inspired spacious layout */}
-        <section id="armada" className="relative z-[15] bg-gradient-to-b from-[#f7d9c6] via-[#fbf0e8] to-[#faf9f6] pt-14 sm:pt-20 px-[var(--side-pad)] pb-16 sm:pb-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        {/* Complete Fleet Grid on Home — SIXT-inspired spacious layout + corner transport route ornament */}
+        <section id="armada" className="relative overflow-hidden z-[15] bg-gradient-to-b from-[#f7d9c6] via-[#fbf0e8] to-[#faf9f6] pt-14 sm:pt-20 px-[var(--side-pad)] pb-16 sm:pb-24">
+          <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 overflow-hidden">
+            <div
+              className="absolute -top-24 -right-24 w-[440px] h-[440px] rounded-full opacity-55"
+              style={{ background: 'radial-gradient(circle, rgba(243,148,25,0.16) 0%, rgba(243,148,25,0.03) 48%, transparent 72%)' }}
+            />
+            {/* Transport-themed corner highway & route pin ornament with scroll parallax & GPS pulse */}
+            <motion.div
+              style={{ y: ornamentY }}
+              initial={{ opacity: 0, x: 28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.55 }}
+              className="hidden sm:block absolute top-2 right-0 w-[390px] md:w-[480px] text-[#8C431C]"
+            >
+              <svg viewBox="0 0 460 220" fill="none" className="w-full h-auto opacity-[0.42]">
+                <motion.path
+                  d="M90 -10 C 170 70, 260 45, 470 155"
+                  stroke="currentColor"
+                  strokeWidth="22"
+                  strokeLinecap="round"
+                  strokeOpacity="0.28"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.path
+                  d="M90 -10 C 170 70, 260 45, 470 155"
+                  stroke="#fffcf9"
+                  strokeWidth="2.5"
+                  strokeDasharray="10 10"
+                  animate={{ strokeDashoffset: [0, -40] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+                />
+                {/* Route nodes: Medan -> KNO -> Toba */}
+                <circle cx="155" cy="40" r="6" fill="currentColor" />
+                <circle cx="290" cy="78" r="8" fill="#f39419" />
+                <motion.circle
+                  cx="290"
+                  cy="78"
+                  r="15"
+                  stroke="#f39419"
+                  strokeWidth="2"
+                  style={{ transformOrigin: '290px 78px' }}
+                  animate={{ scale: [0.85, 1.9], opacity: [0.85, 0] }}
+                  transition={{ duration: 2.0, repeat: Infinity, ease: 'easeOut' }}
+                />
+                <circle cx="405" cy="122" r="6" fill="currentColor" />
+              </svg>
+              {/* Layered floating Hiace icon with subtle suspension tilt */}
+              <motion.div
+                animate={{ y: [0, -5, 0], x: [0, 6, 0], rotate: [-1.5, 1.5, -1.5] }}
+                transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute top-[40px] right-[124px] w-[88px] text-[#8C431C]/55 drop-shadow-[0_10px_14px_rgba(140,67,28,0.18)]"
+              >
+                <svg viewBox="0 0 120 44" fill="none" className="w-full h-auto">
+                  <path
+                    d="M8 29V15c0-3.5 2.5-6.5 6-7l14-3h54c6 0 11.5 3 15.5 8l9 7c3.8 1.8 6.5 4.5 6.5 8.5V33H8v-4Z"
+                    fill="currentColor"
+                  />
+                  <path d="M26 10h22v9H21l5-9Zm26 0h23l10 9H52v-9Z" fill="#fbf0e8" fillOpacity="0.92" />
+                  <circle cx="30" cy="33" r="6.5" fill="#1d1a1c" fillOpacity="0.38" />
+                  <circle cx="91" cy="33" r="6.5" fill="#1d1a1c" fillOpacity="0.38" />
+                </svg>
+              </motion.div>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+            className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
+          >
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
                 {lang === 'en' ? 'OUR FLEET' : 'PILIHAN ARMADA'}
@@ -1014,32 +1109,62 @@ export default function App({
                 )}
               </p>
             </div>
-          </div>
+          </motion.div>
 
+          <LayoutGroup id="fleet-tabs">
           <div className="flex gap-2.5 overflow-x-auto pb-2 mb-6 -mx-1 px-1">
             {(['all', 'Hiace', 'Mini Bus', 'Bus Gedek', 'Mobil Premium'] as const).map((g) => (
               <button
                 key={g}
                 type="button"
                 onClick={() => setActiveGroup(g)}
-                className={`shrink-0 min-h-[40px] px-4 py-2 rounded-full text-[13px] font-semibold border transition cursor-pointer ${
+                className={`relative shrink-0 min-h-[40px] px-4 py-2 rounded-full text-[13px] font-semibold border transition-colors cursor-pointer ${
                   activeGroup === g
-                    ? 'bg-[#1d1a1c] text-white border-[#1d1a1c]'
+                    ? 'text-white border-[#1d1a1c]'
                     : 'bg-white/65 text-[#5c5156] border-black/10 hover:bg-white'
                 }`}
               >
-                {g === 'all'
-                  ? t.fleetSection.all
-                  : g === 'Hiace'
-                    ? t.fleetSection.hiace
-                    : g === 'Bus Gedek' && lang === 'en'
-                      ? 'Big Bus SHD'
-                      : g === 'Mobil Premium' && lang === 'en'
-                        ? 'Luxury Cars'
-                        : g}
+                {activeGroup === g && (
+                  <motion.span
+                    layoutId="fleet-filter-pill"
+                    transition={{ type: 'spring', bounce: 0.15, visualDuration: 0.28 }}
+                    className="absolute inset-0 rounded-full bg-[#1d1a1c]"
+                  />
+                )}
+                <span className="relative z-10">
+                  {g === 'all'
+                    ? t.fleetSection.all
+                    : g === 'Hiace'
+                      ? t.fleetSection.hiace
+                      : g === 'Bus Gedek' && lang === 'en'
+                        ? 'Big Bus SHD'
+                        : g === 'Mobil Premium' && lang === 'en'
+                          ? 'Luxury Cars'
+                          : g}
+                </span>
               </button>
             ))}
           </div>
+          </LayoutGroup>
+
+          {paxFilterActive && (
+            <div className="mb-6 mr-3 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#fffcf9] border border-[#1d1a1c]/15 text-[#1d1a1c] text-[12.5px] font-semibold shadow-sm">
+              <Users className="w-3.5 h-3.5 text-[#8C431C]" />
+              <span>
+                {lang === 'en'
+                  ? `Showing best vehicles for ${totalPax} guests`
+                  : `Menampilkan unit ideal untuk ${totalPax} penumpang`}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPaxFilterActive(false)}
+                aria-label="Clear passenger filter"
+                className="text-[#8C431C] hover:underline cursor-pointer"
+              >
+                {lang === 'en' ? 'Show all' : 'Semua unit'}
+              </button>
+            </div>
+          )}
 
           {activePromoCode && (
             <div className="mb-6 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#1d1a1c] text-white text-[12.5px] font-semibold shadow-md">
@@ -1060,16 +1185,23 @@ export default function App({
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            {filteredFleet.map((u) => {
-              const isPicked = compareIds.includes(u.id);
-              const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
-              return (
-                <article
-                  key={u.id}
-                  onClick={() => openFleetDetail(u)}
-                  className="bg-[#fffcf9] rounded-[18px] overflow-hidden border border-[#1d1a1c]/[0.08] shadow-[0_8px_24px_rgba(110,60,50,.06)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(110,60,50,.12)] transition-all duration-400 group flex flex-col cursor-pointer"
-                >
+          <motion.div layout className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {filteredFleet.map((u) => {
+                const isPicked = compareIds.includes(u.id);
+                const fleetHref = lang === 'en' ? `/fleet/${u.slug}` : `/id/fleet/${u.slug}`;
+                return (
+                  <motion.article
+                    layout="position"
+                    key={u.id}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.94 }}
+                    whileHover={{ y: -4 }}
+                    transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.32 }}
+                    onClick={() => openFleetDetail(u)}
+                    className="bg-[#fffcf9] rounded-[18px] overflow-hidden border border-[#1d1a1c]/[0.08] shadow-[0_8px_24px_rgba(110,60,50,.06)] hover:shadow-[0_18px_40px_rgba(110,60,50,.12)] transition-shadow duration-300 group flex flex-col cursor-pointer"
+                  >
                   <div className="block flex-1">
                     <div className="aspect-[16/11] overflow-hidden bg-[#f4ece7]">
                       <img
@@ -1134,15 +1266,22 @@ export default function App({
                       </button>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
-          </div>
+            </AnimatePresence>
+          </motion.div>
         </section>
 
         {/* Coupon Promo Discounts (Ticket Style) */}
         <section id="promo" className="bg-[#faf9f6] px-[var(--side-pad)] py-14 sm:py-22">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+          >
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
                 {lang === 'en' ? 'LIMITED VOUCHERS' : 'KUPON PROMO'}
@@ -1156,7 +1295,7 @@ export default function App({
                 ? 'Copy a promo code or claim directly with our 24/7 WhatsApp team.'
                 : 'Salin kode kupon atau langsung klaim ke admin WhatsApp 24 jam.'}
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {[
@@ -1205,12 +1344,17 @@ export default function App({
                     ? 'Hello Hiace Medan, I want to apply coupon CORP15 (15% OFF Group / Corporate charter).'
                     : 'Halo Hiace Medan, saya ingin pakai kupon CORP15 (Diskon s/d 15% Charter Grup).',
               },
-            ].map((coupon) => {
+            ].map((coupon, idx) => {
               const isCopied = copiedCode === coupon.code;
               return (
-                <div
+                <motion.div
                   key={coupon.code}
-                  className={`relative rounded-[22px] overflow-hidden border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                  initial={{ opacity: 0, y: 28, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  whileHover={{ y: -5 }}
+                  transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.42, delay: idx * 0.08 }}
+                  className={`relative rounded-[22px] overflow-hidden border flex flex-col justify-between transition-shadow duration-300 ${
                     coupon.dark
                       ? 'bg-[#1d1a1c] text-white border-[#1d1a1c] shadow-[0_18px_40px_rgba(29,26,28,0.18)]'
                       : 'bg-[#fffcf9] text-[#1d1a1c] border-[#1d1a1c]/[0.1] shadow-[0_10px_28px_rgba(110,60,50,0.06)]'
@@ -1311,7 +1455,7 @@ export default function App({
                       </a>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1319,14 +1463,20 @@ export default function App({
 
         {/* How It Works — Bold Charcoal Contrast Band (SIXT style) */}
         <section className="bg-[#1d1a1c] text-white px-[var(--side-pad)] py-16 sm:py-24">
-          <div className="max-w-xl mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+            className="max-w-xl mb-12"
+          >
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f39419]">
               {lang === 'en' ? 'HOW IT WORKS' : 'CARA SEWA'}
             </div>
             <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-white mt-1 leading-tight">
               {lang === 'en' ? 'How to rent a Hiace in Medan' : 'Cara sewa Hiace di Medan'}
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
             {[
@@ -1354,26 +1504,47 @@ export default function App({
                     ? 'Get driver contact and plate number in minutes.'
                     : 'Terima kontak sopir dan nomor polisi dalam hitungan menit.',
               },
-            ].map((s) => (
-              <div key={s.step} className="space-y-3 border-t border-white/15 pt-6">
-                <div className="text-[36px] font-extrabold tracking-tight text-[#f39419] leading-none">{s.step}</div>
+            ].map((s, idx) => (
+              <motion.div
+                key={s.step}
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.45, delay: idx * 0.1 }}
+                className="space-y-3 border-t border-white/15 pt-6"
+              >
+                <motion.div
+                  initial={{ scale: 0.75, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ type: 'spring', bounce: 0.25, visualDuration: 0.4, delay: idx * 0.1 + 0.08 }}
+                  className="text-[36px] font-extrabold tracking-tight text-[#f39419] leading-none inline-block origin-left"
+                >
+                  {s.step}
+                </motion.div>
                 <p className="text-[20px] font-bold tracking-tight text-white">{s.title}</p>
                 <p className="text-[14px] leading-relaxed text-white/75">{s.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
 
         {/* Why Hiace Medan — Warm Sand Surface */}
         <section className="bg-[#f4ece6] px-[var(--side-pad)] py-16 sm:py-22">
-          <div className="max-w-xl mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+            className="max-w-xl mb-10"
+          >
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
               {lang === 'en' ? 'WHY HIACE MEDAN' : 'KEUNGGULAN KAMI'}
             </div>
             <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
               {lang === 'en' ? 'Built for North Sumatra roads.' : 'Standar perjalanan Sumatra Utara.'}
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {[
@@ -1409,16 +1580,24 @@ export default function App({
                     ? 'Transparent rates upfront with official corporate invoicing.'
                     : 'Tarif transparan sejak awal lengkap dengan invoice resmi.',
               },
-            ].map((item) => {
+            ].map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="bg-[#fffcf9] rounded-[20px] p-6 border border-[#1d1a1c]/[0.06] shadow-[0_6px_20px_rgba(110,60,50,0.04)] space-y-3">
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  whileHover={{ y: -4 }}
+                  transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.42, delay: idx * 0.07 }}
+                  className="bg-[#fffcf9] rounded-[20px] p-6 border border-[#1d1a1c]/[0.06] shadow-[0_6px_20px_rgba(110,60,50,0.04)] space-y-3"
+                >
                   <div className="w-10 h-10 rounded-xl bg-[#f7d9c6] text-[#8C431C] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <p className="text-[17px] font-bold tracking-tight text-[#1d1a1c]">{item.title}</p>
                   <p className="text-[13.5px] leading-relaxed text-[#5c5156]">{item.desc}</p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1426,7 +1605,13 @@ export default function App({
 
         {/* Paket Rute Populer — Clean Ivory */}
         <section id="layanan" className="bg-[#faf9f6] px-[var(--side-pad)] py-16 sm:py-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+          >
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
                 {lang === 'en' ? 'POPULAR ROUTES' : 'RUTE POPULER'}
@@ -1449,16 +1634,21 @@ export default function App({
               <span>{lang === 'en' ? 'View Medan–Lake Toba routes & rates' : 'Lihat rute & tarif Medan–Danau Toba'}</span>
               <span>&rarr;</span>
             </a>
-          </div>
+          </motion.div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {t.routesSection.items.map((r, idx) => {
               const routeSlug = ROUTE_SLUGS[idx % ROUTE_SLUGS.length];
               const routeHref = lang === 'en' ? `/${routeSlug}` : `/id/${routeSlug}`;
               return (
-                <div
+                <motion.div
                   key={r.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  whileHover={{ y: -4 }}
+                  transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.42, delay: idx * 0.07 }}
                   onClick={() => navigateTo(routeSlug)}
-                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-all duration-300 group cursor-pointer"
+                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4 hover:shadow-[0_16px_36px_rgba(110,60,50,0.1)] transition-shadow duration-300 group cursor-pointer"
                 >
                   <div>
                     <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#8C431C]">
@@ -1486,7 +1676,7 @@ export default function App({
                     </div>
                     <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1494,17 +1684,30 @@ export default function App({
 
         {/* Testimoni — Soft Sunset Blush */}
         <section id="testimoni" className="bg-[#f7e7dc]/65 px-[var(--side-pad)] py-16 sm:py-24">
-          <div className="mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+            className="mb-10"
+          >
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
               {lang === 'en' ? 'GUEST REVIEWS' : 'TESTIMONI'}
             </div>
             <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
               {t.reviewsSection.heading}
             </h2>
-          </div>
+          </motion.div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-            {t.reviewsSection.items.map((rev) => (
-              <article key={rev.author} className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4">
+            {t.reviewsSection.items.map((rev, idx) => (
+              <motion.article
+                key={rev.author}
+                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.42, delay: idx * 0.08 }}
+                className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-6 shadow-[0_8px_24px_rgba(110,60,50,0.05)] flex flex-col justify-between gap-4"
+              >
                 <div className="space-y-3">
                   <div className="text-[#f39419] text-[13px] tracking-[0.2em]">★★★★★</div>
                   <p className="text-[14.5px] leading-relaxed text-[#3e373a]">{rev.quote}</p>
@@ -1513,14 +1716,20 @@ export default function App({
                   <div className="text-[14px] font-semibold text-[#1d1a1c]">{rev.author}</div>
                   <div className="text-[12px] text-[#8a7f83] mt-0.5">{rev.trip}</div>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </section>
 
         {/* Latest Blog Guides & Stories on Home — Clean Ivory */}
         <section id="blog" className="bg-[#faf9f6] px-[var(--side-pad)] py-16 sm:py-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          >
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
                 {lang === 'en' ? 'TRAVEL GUIDES' : 'PANDUAN WISATA'}
@@ -1541,16 +1750,21 @@ export default function App({
               <span>{lang === 'en' ? 'Medan & Lake Toba travel guides' : 'Panduan wisata Medan & Danau Toba'}</span>
               <span>&rarr;</span>
             </a>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {BLOGS.slice(0, 4).map((post) => {
+            {BLOGS.slice(0, 4).map((post, idx) => {
               const blogHref = lang === 'en' ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
               return (
-                <article
+                <motion.article
                   key={post.slug}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  whileHover={{ y: -4 }}
+                  transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.42, delay: idx * 0.07 }}
                   onClick={() => openBlog(post.slug)}
-                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] overflow-hidden shadow-[0_8px_24px_rgba(110,60,50,0.05)] hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(110,60,50,0.11)] transition-all duration-300 flex flex-col sm:flex-row group cursor-pointer"
+                  className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] overflow-hidden shadow-[0_8px_24px_rgba(110,60,50,0.05)] hover:shadow-[0_18px_38px_rgba(110,60,50,0.11)] transition-shadow duration-300 flex flex-col sm:flex-row group cursor-pointer"
                 >
                   <div className="sm:w-[42%] aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#f4ece7] shrink-0">
                     <img src={post.img} alt={post.title} width={800} height={500} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -1586,7 +1800,7 @@ export default function App({
                       <span className="text-[#8C431C] shrink-0">{post.recommendedUnitName} &rarr;</span>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>
@@ -1595,7 +1809,13 @@ export default function App({
         {/* FAQ (2-Column Editorial Layout) — Warm Sand */}
         <section id="faq" className="bg-[#f4ece6]/70 px-[var(--side-pad)] py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-10 lg:gap-14 items-start">
-            <div className="lg:sticky lg:top-24 space-y-3">
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.45 }}
+              className="lg:sticky lg:top-24 space-y-3"
+            >
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C431C]">
                 {lang === 'en' ? 'FAQ' : 'TANYA JAWAB'}
               </div>
@@ -1616,7 +1836,7 @@ export default function App({
                 <MessageCircle className="w-4 h-4" />
                 <span>+62 822-7750-8804</span>
               </a>
-            </div>
+            </motion.div>
 
             <div className="grid gap-3">
               {t.faqSection.items.map((item) => (
@@ -1704,12 +1924,24 @@ export default function App({
       )}
 
       {/* Compare Modal */}
-      {compareModalOpen && compareIds.length === 2 && (
-        <div
-          onClick={() => setCompareModalOpen(false)}
-          className="fixed inset-0 z-[1200] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div onClick={(e) => e.stopPropagation()} className="bg-white rounded-[22px] w-full max-w-[760px] p-4 sm:p-6 shadow-2xl">
+      <AnimatePresence>
+        {compareModalOpen && compareIds.length === 2 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setCompareModalOpen(false)}
+            className="fixed inset-0 z-[1200] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.32 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-[22px] w-full max-w-[760px] p-4 sm:p-6 shadow-2xl"
+            >
             <div className="flex justify-between items-center mb-4">
               <p className="font-serif-display text-[24px]">{t.fleetSection.compareTitle}</p>
               <button type="button" onClick={() => setCompareModalOpen(false)} className="w-8 h-8 rounded-full bg-[#f4ece7] inline-flex items-center justify-center cursor-pointer">
@@ -1746,9 +1978,10 @@ export default function App({
                 );
               })}
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Runway Car Detail Showcase (clicked car's own gallery) */}
       {detailUnit && (
@@ -1780,5 +2013,6 @@ export default function App({
         </a>
       )}
     </div>
+    </MotionConfig>
   );
 }

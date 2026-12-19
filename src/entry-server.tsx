@@ -99,12 +99,12 @@ const SUBPAGE_META: Record<
   contact: {
     en: {
       title: 'Contact Medan Dispatch & 24/7 WhatsApp | Hiace Medan',
-      desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our official garage at Jl. Sisingamangaraja No. 128, Medan.',
+      desc: 'Book Toyota Hiace or charter bus in Medan via 24/7 WhatsApp +62 822-7750-8804 or visit our official garage at Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Percut Sei Tuan, Medan.',
       name: 'Contact',
     },
     id: {
       title: 'Kontak Garasi Medan & WhatsApp 24 Jam | Hiace Medan',
-      desc: 'Hubungi admin Hiace Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Jl. Sisingamangaraja No. 128, Kota Medan.',
+      desc: 'Hubungi admin Hiace Medan 24 jam via WhatsApp +62 822-7750-8804 atau kunjungi garasi resmi kami di Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Percut Sei Tuan, Medan.',
       name: 'Kontak',
     },
   },
@@ -471,17 +471,18 @@ export function render({
         priceRange: 'Rp 1.350.000 - Rp 4.500.000',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Jl. Sisingamangaraja No. 128, Harjosari',
+          streetAddress: 'Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan',
           addressLocality: 'Medan',
           addressRegion: 'Sumatera Utara',
-          postalCode: '20147',
+          postalCode: '20371',
           addressCountry: 'ID',
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 3.5536,
-          longitude: 98.6933,
+          latitude: 3.6168322,
+          longitude: 98.7543979,
         },
+        hasMap: 'https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg?hl=id&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -531,17 +532,18 @@ export function render({
           priceRange: 'Rp 1.350.000 - Rp 4.500.000',
           address: {
             '@type': 'PostalAddress',
-            streetAddress: 'Jl. Sisingamangaraja No. 128, Harjosari',
+            streetAddress: 'Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan',
             addressLocality: 'Medan',
             addressRegion: 'Sumatera Utara',
-            postalCode: '20147',
+            postalCode: '20371',
             addressCountry: 'ID',
           },
           geo: {
             '@type': 'GeoCoordinates',
-            latitude: 3.5536,
-            longitude: 98.6933,
+            latitude: 3.6168322,
+            longitude: 98.7543979,
           },
+          hasMap: 'https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg?hl=id&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
           openingHoursSpecification: {
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

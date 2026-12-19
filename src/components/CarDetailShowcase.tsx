@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play, Check, X, MapPin, ShieldCheck, CalendarDays, Users, MessageCircle } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { Lang } from '../data/i18n';
 import type { FleetItem } from '../data/fleet';
 
@@ -349,14 +350,21 @@ export default function CarDetailShowcase({
             style={{ transform: `translate3d(${dragX * 0.45}px, 0, 0) rotate(${dragX * 0.012}deg)` }}
           >
             <div className="relative aspect-[16/10] rounded-[18px] overflow-hidden shadow-[0_24px_54px_-16px_rgba(42,20,36,0.38)] bg-[#231e20]">
-              <img
-                src={view.img}
-                alt={`${unit.name} — ${view.label}`}
-                width={800}
-                height={550}
-                draggable={false}
-                className={`w-full h-full object-cover transition-all duration-700 ${view.imgClass}`}
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={`${unit.id}-${index}-${view.img}`}
+                  src={view.img}
+                  alt={`${unit.name} — ${view.label}`}
+                  width={800}
+                  height={550}
+                  draggable={false}
+                  initial={{ opacity: 0.35, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.35, scale: 0.98 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className={`w-full h-full object-cover ${view.imgClass}`}
+                />
+              </AnimatePresence>
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{ background: 'linear-gradient(180deg, rgba(29,26,28,.08) 0%, rgba(29,26,28,0) 45%, rgba(29,26,28,.35) 100%)' }}
@@ -374,12 +382,15 @@ export default function CarDetailShowcase({
               {pins.map((pin) => {
                 const isHot = hotPin === pin.n;
                 return (
-                  <button
-                    key={pin.n}
+                  <motion.button
+                    key={`${index}-${pin.n}`}
                     type="button"
                     onClick={() => handlePinClick(pin.n)}
                     aria-label={`${pin.n}: ${pin.label}`}
                     style={{ left: pin.left, top: pin.top }}
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: 'spring', bounce: 0.38, visualDuration: 0.36, delay: 0.08 + pin.n * 0.06 }}
                     className="group absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center cursor-pointer z-20"
                   >
                     <span
@@ -398,7 +409,7 @@ export default function CarDetailShowcase({
                     >
                       {pin.label}
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
