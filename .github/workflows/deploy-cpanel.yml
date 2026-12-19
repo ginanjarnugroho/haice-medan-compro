@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: cpanel-ftp-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -25,6 +29,8 @@ jobs:
         run: npm run build:static
 
       - name: Clean remote FTP directory & Deploy to cPanel
+        id: ftp_deploy
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -32,6 +38,22 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/static/
           dangerous-clean-slate: false
+          timeout: 300000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/cgi-bin/**
+
+      - name: Retry FTP deploy on transient control socket timeout
+        if: steps.ftp_deploy.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/static/
+          dangerous-clean-slate: false
+          timeout: 300000
           exclude: |
             **/.git*
             **/.git*/**

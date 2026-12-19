@@ -564,7 +564,7 @@ export function render({
           },
           image: 'https://hiacemedan.com/assets/hero-hiace.webp',
           areaServed: ['Medan', 'Kualanamu Airport', 'Berastagi', 'Lake Toba', 'Samosir'],
-          sameAs: ['https://www.instagram.com/haicemedan', 'https://wa.me/6282277508804'],
+          sameAs: ['https://www.instagram.com/rentalhiacemedann', 'https://wa.me/6282277508804'],
           speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hm-slide-title'] },
         },
         {

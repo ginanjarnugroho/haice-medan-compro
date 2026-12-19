@@ -62,7 +62,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
 
               <div className="flex items-center gap-3">
                 <a
-                  href="https://www.instagram.com/haicemedan"
+                  href="https://www.instagram.com/rentalhiacemedann"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram Hiace Medan"
