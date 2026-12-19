@@ -273,6 +273,7 @@ export default function App({
   const [heroReady, setHeroReady] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [captionVisible, setCaptionVisible] = useState(false);
+  const [heroExtraMounted, setHeroExtraMounted] = useState(false);
   const [vw, setVw] = useState(1280);
   const [heroH, setHeroH] = useState(800);
 
@@ -333,6 +334,7 @@ export default function App({
   useEffect(() => {
     const t1 = setTimeout(() => setHeroReady(true), 40);
     const t2 = setTimeout(() => setCaptionVisible(true), 350);
+    const t3 = setTimeout(() => setHeroExtraMounted(true), 2500);
     const onResize = () => {
       setVw(window.innerWidth);
       if (heroRef.current) setHeroH(heroRef.current.offsetHeight);
@@ -359,6 +361,7 @@ export default function App({
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(t3);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScroll);
     };
@@ -624,19 +627,21 @@ export default function App({
                 style={{ zIndex: idx === 0 ? 2 : 1, opacity: idx === 0 ? 1 : 0 }}
               >
                 <div className="absolute -inset-[3%] w-[106%] h-[106%] scale-[1.04]">
-                  <img
-                    src={s.src}
-                    srcSet={idx === 0 ? '/assets/hero-hiace-mobile.webp 800w, /assets/hero-hiace.webp 1600w' : undefined}
-                    sizes={idx === 0 ? '100vw' : undefined}
-                    alt={t.heroSlides[idx].alt}
-                    width={1600}
-                    height={894}
-                    className="w-full h-full object-cover block select-none"
-                    style={{ objectPosition: s.pos }}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding={idx === 0 ? 'sync' : 'async'}
-                    fetchPriority={idx === 0 ? 'high' : 'low'}
-                  />
+                  {(idx === 0 || heroExtraMounted || currentSlide === idx) && (
+                    <img
+                      src={s.src}
+                      srcSet={idx === 0 ? '/assets/hero-hiace-mobile.webp 800w, /assets/hero-hiace.webp 1600w' : undefined}
+                      sizes={idx === 0 ? '100vw' : undefined}
+                      alt={t.heroSlides[idx].alt}
+                      width={1600}
+                      height={894}
+                      className="w-full h-full object-cover block select-none"
+                      style={{ objectPosition: s.pos }}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding={idx === 0 ? 'sync' : 'async'}
+                      fetchPriority={idx === 0 ? 'high' : 'low'}
+                    />
+                  )}
                 </div>
                 <div
                   className="absolute inset-0 pointer-events-none"
