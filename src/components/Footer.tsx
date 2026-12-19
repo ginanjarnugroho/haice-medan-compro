@@ -30,7 +30,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
     {
       title: t.col3,
       links: [
-        { label: t.about, href: p || '/', page: 'home' },
+        { label: t.about, href: `${p}/about`, page: 'about' },
         { label: lang === 'en' ? 'Travel Guides & Blog' : 'Artikel & Panduan', href: `${p}/blog`, page: 'blog' },
         { label: t.faq, href: `${p}/faq`, page: 'faq' },
         { label: lang === 'en' ? 'Contact Us' : 'Kontak Kami', href: `${p}/contact`, page: 'contact' },
@@ -157,7 +157,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
             </a>
             <div className="w-[1px] h-4 bg-[#1d1a1c]/20" />
             <a
-              href="https://maps.google.com/?q=Medan+Sumatera+Utara"
+              href="https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg?hl=id&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#1d1a1c] transition-colors"

@@ -4,7 +4,7 @@ import BrandLogo from './BrandLogo';
 import { COPY, type Lang } from '../data/i18n';
 import type { RouteSlug } from '../data/routeLandingPages';
 
-export type ActivePage = 'home' | 'routes' | 'blog' | 'faq' | 'contact' | 'terms' | 'privacy' | RouteSlug;
+export type ActivePage = 'home' | 'about' | 'routes' | 'blog' | 'faq' | 'contact' | 'terms' | 'privacy' | RouteSlug;
 
 interface SiteNavbarProps {
   lang: Lang;

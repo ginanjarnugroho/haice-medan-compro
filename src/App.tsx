@@ -4,6 +4,7 @@ import { AnimatePresence, LayoutGroup, motion, MotionConfig, useScroll, useSprin
 import Footer from './components/Footer';
 import SiteNavbar, { type ActivePage } from './components/SiteNavbar';
 import {
+  AboutPageContent,
   RoutesPageContent,
   BlogHubPageContent,
   FaqPageContent,
@@ -69,6 +70,17 @@ export default function App({
     const routeData = getRouteLanding(page, l);
     if (routeData) {
       return { title: routeData.metaTitle, desc: routeData.metaDesc };
+    }
+    if (page === 'about') {
+      return l === 'en'
+        ? {
+            title: 'About PT. INDONESIA TOUR CONNECT | Hiace Medan',
+            desc: 'Official legal profile of Hiace Medan (PT. INDONESIA TOUR CONNECT, NIB 0510260076206) — licensed Toyota Hiace, chauffeur car rental & bus charter in Medan.',
+          }
+        : {
+            title: 'Tentang Kami — PT. INDONESIA TOUR CONNECT | Hiace Medan',
+            desc: 'Profil resmi Hiace Medan (PT. INDONESIA TOUR CONNECT, NIB 0510260076206) — sewa Toyota Hiace, rental mobil dengan sopir & bus pariwisata resmi di Medan.',
+          };
     }
     if (page === 'routes') {
       return l === 'en'
@@ -304,7 +316,7 @@ export default function App({
       const blogMatch = p.match(/^\/(?:id\/)?blog\/([^/]+)\/?$/);
       const fleetMatch = p.match(/^\/(?:id\/)?fleet\/([^/]+)\/?$/);
       const pageMatch = p.match(
-        /^\/(?:id\/)?(routes|blog|faq|contact|terms|privacy|medan-car-rental|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
+        /^\/(?:id\/)?(about|routes|blog|faq|contact|terms|privacy|medan-car-rental|kualanamu-airport-transfer|medan-to-lake-toba-hiace|medan-to-berastagi-hiace|charter-bus-medan)\/?$/,
       );
       const nextPage: ActivePage = pageMatch ? (pageMatch[1] as ActivePage) : 'home';
       setLang(nextLang);
@@ -1868,6 +1880,10 @@ export default function App({
             setBlogPage={setBlogPage}
             onOpenBlog={openBlog}
           />
+        )}
+
+        {activePage === 'about' && (
+          <AboutPageContent lang={lang} waNumber={WA_NUMBER} onNavigate={navigateTo} />
         )}
 
         {activePage === 'faq' && <FaqPageContent lang={lang} waNumber={WA_NUMBER} />}

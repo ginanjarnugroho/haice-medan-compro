@@ -60,6 +60,18 @@ const SUBPAGE_META: Record<
     id: { title: string; desc: string; name: string };
   }
 > = {
+  about: {
+    en: {
+      title: 'About PT. INDONESIA TOUR CONNECT | Hiace Medan',
+      desc: 'Official legal profile of Hiace Medan (PT. INDONESIA TOUR CONNECT, NIB 0510260076206) — licensed Toyota Hiace, chauffeur car rental & bus charter in Medan.',
+      name: 'About Us',
+    },
+    id: {
+      title: 'Tentang Kami — PT. INDONESIA TOUR CONNECT | Hiace Medan',
+      desc: 'Profil resmi Hiace Medan (PT. INDONESIA TOUR CONNECT, NIB 0510260076206) — sewa Toyota Hiace, rental mobil dengan sopir & bus pariwisata resmi di Medan.',
+      name: 'Tentang Kami',
+    },
+  },
   routes: {
     en: {
       title: 'Medan, Kualanamu & Lake Toba Routes Rates | Hiace Medan',

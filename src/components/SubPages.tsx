@@ -295,6 +295,119 @@ export function BlogHubPageContent({
   );
 }
 
+export function AboutPageContent({
+  lang,
+  waNumber,
+  onNavigate,
+}: {
+  lang: Lang;
+  waNumber: string;
+  onNavigate: (page: ActivePage) => void;
+}) {
+  const isEn = lang === 'en';
+  const p = isEn ? '' : '/id';
+  return (
+    <>
+      <PageHeroHeader
+        eyebrow={isEn ? 'PT. INDONESIA TOUR CONNECT · Est. 2022' : 'PT. INDONESIA TOUR CONNECT · Berdiri 2022'}
+        title={isEn ? 'About Hiace Medan' : 'Tentang Hiace Medan'}
+        subtitle={
+          isEn
+            ? 'Licensed Medan chauffeur-driven transport specialist operating Toyota Hiace Premio Luxury, Commuter, executive SUVs, and charter buses across North Sumatra.'
+            : 'Penyedia jasa sewa Toyota Hiace Premio Luxury, Commuter, rental mobil dengan sopir, dan bus pariwisata resmi berizin di Medan & Sumatera Utara.'
+        }
+      />
+
+      <section className="px-[var(--side-pad)] py-10 sm:py-14 space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="rounded-3xl border border-black/10 bg-[#fffcf9] p-6 sm:p-8 space-y-4">
+            <h2 className="font-serif-display text-2xl sm:text-3xl text-[#1d1a1c]">
+              {isEn ? 'Built for Safe & Comfortable Sumatra Trips' : 'Transportasi Resmi, Aman & Terjadwal'}
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#5c5156]">
+              {isEn
+                ? 'Hiace Medan operates under PT. INDONESIA TOUR CONNECT (operating since June 4, 2022), serving international travelers, corporate delegations, family holidays, and VIP events across Medan, Kualanamu International Airport (KNO), Berastagi, Lake Toba, Parapat, and Samosir Island.'
+                : 'Hiace Medan beroperasi di bawah naungan resmi PT. INDONESIA TOUR CONNECT (berdiri sejak 4 Juni 2022), melayani perjalanan wisata domestik maupun mancanegara, perjalanan dinas korporat, wisata rohani, hingga rombongan keluarga di Medan, Bandara Kualanamu (KNO), Berastagi, Danau Toba, dan Pulau Samosir.'}
+            </p>
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#5c5156]">
+              {isEn
+                ? 'Every charter includes a vetted local chauffeur familiar with highland terrain, transparent All-In or Unit + Driver pricing, and 24/7 dispatch monitoring for airport arrivals.'
+                : 'Setiap unit dikemudikan sopir lokal berpengalaman di rute pegunungan dan lintas Danau Toba, dengan pilihan paket transparan Unit + Sopir atau All-In serta pemantauan jadwal penerbangan 24 jam.'}
+            </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={`${p}/contact`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+                className="px-5 py-2.5 rounded-full bg-[#1d1a1c] text-white text-sm font-semibold hover:bg-[#332e31] transition-colors"
+              >
+                {isEn ? 'Visit Contact & Map' : 'Lihat Kontak & Peta Garasi'}
+              </a>
+              <a
+                href={`https://wa.me/${waNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-full border border-[#1d1a1c]/20 text-sm font-semibold text-[#1d1a1c] hover:bg-[#fdf0e7] transition-colors inline-flex items-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4 text-[#8C431C]" />
+                WhatsApp 24/7
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-black/10 bg-[#fffcf9] p-6 sm:p-8 space-y-5">
+            <div className="flex items-start gap-3.5">
+              <ShieldCheck className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-sm font-bold text-[#1d1a1c]">
+                  {isEn ? 'Official Legal Entity' : 'Legalitas Resmi Perusahaan'}
+                </h3>
+                <p className="text-sm font-semibold text-[#1d1a1c] mt-1">PT. INDONESIA TOUR CONNECT</p>
+                <p className="text-xs sm:text-sm text-[#5c5156] mt-0.5">NOMOR INDUK BERUSAHA (NIB): 0510260076206</p>
+                <p className="text-xs sm:text-sm text-[#5c5156]">SK Kemenkumham: AHU-A128322.AH.01.30.Tahun 2026</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5 pt-3 border-t border-black/[0.06]">
+              <MapPin className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-sm font-bold text-[#1d1a1c]">
+                  {isEn ? 'Medan Garage & Dispatch Office' : 'Alamat Garasi & Kantor Operasional'}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5c5156] mt-1">
+                  Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan, Medan, Sumatera Utara 20371
+                </p>
+                <a
+                  href="https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg?hl=id&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C431C] hover:underline mt-1.5"
+                >
+                  {isEn ? 'Open in Google Maps →' : 'Buka di Google Maps →'}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5 pt-3 border-t border-black/[0.06]">
+              <Clock className="w-5 h-5 text-[#8C431C] shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-sm font-bold text-[#1d1a1c]">
+                  {isEn ? '24/7 Dispatch & Reservation' : 'Layanan & Reservasi 24 Jam'}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5c5156] mt-1">
+                  WhatsApp: +62 822-7750-8804 · Email: reservasi@hiacemedan.com
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export function FaqPageContent({ lang, waNumber }: { lang: Lang; waNumber: string }) {
   const isEn = lang === 'en';
   const t = COPY[lang];
