@@ -11,7 +11,16 @@ const serverEntry = path.join(rootDir, 'dist/server/entry-server.js');
 fs.rmSync(staticDir, { recursive: true, force: true });
 fs.cpSync(clientDir, staticDir, { recursive: true });
 
-const template = fs.readFileSync(path.join(clientDir, 'index.html'), 'utf-8');
+let template = fs.readFileSync(path.join(clientDir, 'index.html'), 'utf-8');
+template = template.replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+  (_, href) => {
+    const cssPath = path.join(clientDir, href.replace(/^\//, ''));
+    if (!fs.existsSync(cssPath)) return _;
+    const css = fs.readFileSync(cssPath, 'utf-8');
+    return `<style>${css}</style>`;
+  },
+);
 const { render } = await import(serverEntry);
 
 // Parse all routes from sitemap.xml so static export matches 1:1
