@@ -36,9 +36,7 @@ export default function CookieNotice({
   };
 
   return (
-    <aside
-      role="dialog"
-      aria-live="polite"
+    <section
       aria-label={isEn ? 'Cookie consent notice' : 'Pemberitahuan cookie'}
       className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-[420px] z-[970] rounded-2xl border border-[#e6c7b4] bg-[#fffcf9]/95 backdrop-blur-md p-4 sm:p-5 shadow-[0_18px_45px_rgba(29,26,28,0.16)] text-[#1d1a1c]"
     >
@@ -77,6 +75,6 @@ export default function CookieNotice({
           {isEn ? 'Accept' : 'Setuju'}
         </button>
       </div>
-    </aside>
+    </section>
   );
 }
