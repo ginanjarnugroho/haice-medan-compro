@@ -1720,6 +1720,9 @@ export default function App({
             <h2 className="text-[clamp(28px,2.8vw,40px)] font-extrabold tracking-[-0.025em] text-[#1d1a1c] mt-1 leading-tight">
               {t.reviewsSection.heading}
             </h2>
+            <p className="text-xs sm:text-sm text-[#5c5156] mt-2">
+              {t.reviewsSection.sourceNote}
+            </p>
           </motion.div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             {t.reviewsSection.items.map((rev, idx) => (

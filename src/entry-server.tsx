@@ -361,7 +361,7 @@ export function render({
           aggregateRating: {
             '@type': 'AggregateRating',
             ratingValue: '4.9',
-            reviewCount: '38',
+            reviewCount: '100',
             bestRating: '5',
             worstRating: '1',
           },
@@ -614,6 +614,13 @@ export function render({
           image: 'https://hiacemedan.com/assets/hero-hiace.webp',
           areaServed: ['Medan', 'Kualanamu Airport', 'Berastagi', 'Lake Toba', 'Samosir'],
           sameAs: ['https://www.instagram.com/rentalhiacemedann', 'https://wa.me/6282277508804'],
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: '4.9',
+            reviewCount: '100',
+            bestRating: '5',
+            worstRating: '1',
+          },
           speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hm-slide-title'] },
         },
         {

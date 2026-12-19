@@ -73,6 +73,7 @@ export const COPY = {
     },
     reviewsSection: {
       heading: 'Dipercaya Tamu VIP & Korporat (4.9/5.0)',
+      sourceNote: 'Rating 4.9/5.0 berdasarkan kuesioner penilaian langsung pelanggan kami (100 responden pelanggan, periode Januari 2025–Desember 2026).',
       items: [
         { quote: '"Unit Hiace Premio Luxury sangat bersih, wangi, dan captain seat-nya bikin perjalanan Medan–Danau Toba terasa singkat."', author: 'Budi Santoso', trip: 'Family Trip Danau Toba · Hiace Premio Luxury' },
         { quote: '"Sewa 2 Big Bus SHD dan 1 Alphard untuk rombongan kantor dari Kualanamu ke Berastagi. Semua unit datang 30 menit lebih awal."', author: 'Rina Siregar', trip: 'Corporate Gathering · Big Bus SHD & Alphard' },
@@ -183,6 +184,7 @@ export const COPY = {
     },
     reviewsSection: {
       heading: 'Trusted by VIP & Corporate Guests (4.9/5.0)',
+      sourceNote: '4.9/5.0 rating based on our direct customer satisfaction questionnaire (100 customer respondents, period January 2025–December 2026).',
       items: [
         { quote: '"The Hiace Premio Luxury was spotless, quiet, and the captain seats made our Medan–Lake Toba trip effortless."', author: 'Budi Santoso', trip: 'Lake Toba Family Trip · Hiace Premio Luxury' },
         { quote: '"Booked 2 Big Bus SHD coaches and 1 Alphard for our corporate retreat from Kualanamu to Berastagi. Arrived 30 mins early."', author: 'Rina Siregar', trip: 'Corporate Gathering · Big Bus SHD & Alphard' },
