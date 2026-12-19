@@ -239,7 +239,7 @@ export function BlogHubPageContent({
                       <span className="text-black/25">&middot;</span>
                       <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
                       <span className="text-black/25">&middot;</span>
-                      <span className="text-[#8a7f83] font-medium normal-case tracking-normal">
+                      <span suppressHydrationWarning className="text-[#8a7f83] font-medium normal-case tracking-normal">
                         {formatBlogTimeAgo(post.date, post.createdAt, lang)}
                       </span>
                     </div>

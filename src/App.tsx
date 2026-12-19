@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { MapPin, Calendar, Users, Send, MessageCircle, X, ShieldCheck, Clock, Award, Sparkles, Copy, Check } from 'lucide-react';
 import { AnimatePresence, LayoutGroup, motion, MotionConfig, useScroll, useSpring, useTransform } from 'motion/react';
 import Footer from './components/Footer';
+import CookieNotice from './components/CookieNotice';
 import SiteNavbar, { type ActivePage } from './components/SiteNavbar';
 import {
   AboutPageContent,
@@ -272,8 +273,8 @@ export default function App({
   const [heroReady, setHeroReady] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [captionVisible, setCaptionVisible] = useState(false);
-  const [vw, setVw] = useState(typeof window !== 'undefined' ? window.innerWidth : 1280);
-  const [heroH, setHeroH] = useState(typeof window !== 'undefined' ? window.innerHeight : 800);
+  const [vw, setVw] = useState(1280);
+  const [heroH, setHeroH] = useState(800);
 
   // Search bar state
   const [activeField, setActiveField] = useState<'dest' | 'checkin' | 'checkout' | 'guests'>('checkin');
@@ -1788,7 +1789,7 @@ export default function App({
                         <span className="text-black/25">&middot;</span>
                         <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
                         <span className="text-black/25">&middot;</span>
-                        <span className="text-[#8a7f83] font-medium normal-case tracking-normal">
+                        <span suppressHydrationWarning className="text-[#8a7f83] font-medium normal-case tracking-normal">
                           {formatBlogTimeAgo(post.date, post.createdAt, lang)}
                         </span>
                       </div>
@@ -1915,6 +1916,9 @@ export default function App({
 
       {/* Layered Glass Footer */}
       <Footer lang={lang} onNavigate={navigateTo} />
+
+      {/* EU / UK Cookie Notice */}
+      <CookieNotice lang={lang} onPrivacyClick={() => navigateTo('privacy')} />
 
       {/* Floating Compare Dock */}
       {compareIds.length > 0 && (

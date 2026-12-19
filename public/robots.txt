@@ -1,5 +1,4 @@
 User-agent: *
-Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 Disallow: /admin
 Disallow: /admin/
@@ -36,3 +35,4 @@ User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://hiacemedan.com/sitemap.xml
+Sitemap: https://hiacemedan.com/image-sitemap.xml

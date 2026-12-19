@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://hiacemedan.com/</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/hero-hiace.webp</image:loc>
+      <image:title>Toyota Hiace Premio Luxury Charter Medan &amp; Lake Toba</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/hero-premium.webp</image:loc>
+      <image:title>Chauffeur-Driven Executive SUV &amp; Alphard Rental Medan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/hero-bus.webp</image:loc>
+      <image:title>Medan Tour Bus &amp; Big Bus SHD Charter</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/hero-hiace.webp</image:loc>
+      <image:title>Sewa Hiace Premio Luxury Medan &amp; Danau Toba</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/hiace-premio-luxury</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/card-hiace-lux.webp</image:loc>
+      <image:title>Hiace Premio Luxury VIP Captain Seat Medan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/hiace-commuter-executive</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/card-hiace-commuter.webp</image:loc>
+      <image:title>Toyota Hiace Commuter Executive Medan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/isuzu-elf-long-giga</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/card-minibus.webp</image:loc>
+      <image:title>Isuzu Elf Long Giga 19 Seat Medan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/big-bus-shd-luxury</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/card-bigbus.webp</image:loc>
+      <image:title>Big Bus SHD Luxury Pariwisata Medan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/toyota-innova-zenix-hybrid</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/card-innova-zenix.webp</image:loc>
+      <image:title>Toyota Innova Zenix Hybrid Rental Mobil Medan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/toyota-fortuner-gr-sport</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/card-fortuner.webp</image:loc>
+      <image:title>Toyota Fortuner GR Sport Rental Mobil Medan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/fleet/mercedes-benz-s-class</loc>
+    <image:image>
+      <image:loc>https://hiacemedan.com/assets/card-luxury-sedan.webp</image:loc>
+      <image:title>Mercedes-Benz S-Class VIP Wedding &amp; Executive Medan</image:title>
+    </image:image>
+  </url>
+</urlset>
