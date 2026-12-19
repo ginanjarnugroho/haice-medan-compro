@@ -486,7 +486,7 @@ export function render({
         image: 'https://hiacemedan.com/assets/hero-hiace.webp',
         telephone: '+62-822-7750-8804',
         email: 'reservasi@hiacemedan.com',
-        priceRange: 'Rp 1.350.000 - Rp 4.500.000',
+        priceRange: 'Rp 950.000 - Rp 4.500.000',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan',
@@ -590,7 +590,7 @@ export function render({
           url: lang === 'en' ? 'https://hiacemedan.com/' : 'https://hiacemedan.com/id',
           telephone: '+62-822-7750-8804',
           email: 'reservasi@hiacemedan.com',
-          priceRange: 'Rp 1.350.000 - Rp 4.500.000',
+          priceRange: 'Rp 950.000 - Rp 4.500.000',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Sakinah Residence, Jl. Perbatasan No.9, Bandar Klippa, Kec. Percut Sei Tuan',

@@ -650,7 +650,7 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
     ? [
         {
           title: '1. Chauffeur-Driven Service & Operating Hours',
-          body: 'All Hiace Medan vehicles (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, and VIP Luxury Cars) are rented exclusively with a licensed company driver (no self-drive / lepas kunci). Standard daily charter covers up to 12–16 operational hours per calendar day depending on the agreed route.',
+          body: 'All Hiace Medan vehicles (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, and VIP Luxury Cars) are rented exclusively with a licensed company driver (no self-drive / lepas kunci). Standard daily charter covers 12 operational hours per calendar day depending on the agreed route.',
         },
         {
           title: '2. Unit + Driver vs. All-In Package',
@@ -672,7 +672,7 @@ export function TermsPageContent({ lang, waNumber }: { lang: Lang; waNumber: str
     : [
         {
           title: '1. Sistem Layanan Dengan Sopir & Jam Operasional',
-          body: 'Seluruh armada Hiace Medan (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, dan Mobil Mewah VIP) disewakan eksklusif dengan sopir resmi perusahaan (tidak melayani lepas kunci). Durasi sewa harian standar berlaku hingga 12–16 jam operasional per hari kalender sesuai rute yang disepakati.',
+          body: 'Seluruh armada Hiace Medan (Toyota Hiace Premio, Commuter, Isuzu Elf Long, Medium/Big Bus, dan Mobil Mewah VIP) disewakan eksklusif dengan sopir resmi perusahaan (tidak melayani lepas kunci). Durasi sewa harian standar berlaku 12 jam operasional per hari kalender sesuai rute yang disepakati.',
         },
         {
           title: '2. Paket Unit + Sopir vs. Paket All-In',

@@ -1503,8 +1503,8 @@ export default function App({
                 title: lang === 'en' ? 'Pick your vehicle.' : 'Pilih unit.',
                 desc:
                   lang === 'en'
-                    ? 'Compare 8 maintained units and inspect cabin photos.'
-                    : 'Bandingkan 8 armada terawat lengkap dengan foto kabin.',
+                    ? 'Compare 10 maintained units and inspect cabin photos.'
+                    : 'Bandingkan 10 armada terawat lengkap dengan foto kabin.',
               },
               {
                 step: '02',
