@@ -17,6 +17,19 @@ DirectorySlash Off
   RewriteRule ^tag(/.*)?$ https://hiacemedan.com/blog [L,R=301]
   RewriteRule ^author(/.*)?$ https://hiacemedan.com/about [L,R=301]
 
+  # Redirect 11 retired EN/ID blog slugs in 1 hop (prevents 404)
+  RewriteRule ^blog/hiace-vs-elf-medan-group-rental-guide/?$ https://hiacemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan [L,R=301]
+  RewriteRule ^blog/medan-airport-transfer-private-driver-guide/?$ https://hiacemedan.com/blog/kualanamu-airport-to-medan-berastagi-transfer-24h [L,R=301]
+  RewriteRule ^blog/premio-vs-commuter-vs-elf-medan/?$ https://hiacemedan.com/blog/hiace-premio-vs-commuter-vs-isuzu-elf-medan [L,R=301]
+  RewriteRule ^blog/big-bus-shd-luxury-medan-lake-toba/?$ https://hiacemedan.com/blog/tour-bus-shd-rental-medan-corporate-gathering [L,R=301]
+  RewriteRule ^blog/medan-private-driver-lake-toba-berastagi-samosir/?$ https://hiacemedan.com/blog/lake-toba-samosir-3d2n-itinerary-hiace-rental-medan [L,R=301]
+  RewriteRule ^blog/lake-toba-private-driver-malaysia-singapore-guide/?$ https://hiacemedan.com/blog/medan-car-rental-lake-toba-private-driver-malaysia [L,R=301]
+  RewriteRule ^id/blog/sewa-hiace-medan-panduan-lengkap/?$ https://hiacemedan.com/id/blog/panduan-lengkap-transportasi-pribadi-danau-toba [L,R=301]
+  RewriteRule ^id/blog/harga-sewa-hiace-medan/?$ https://hiacemedan.com/id/blog/harga-sewa-hiace-premio-luxury-medan-danau-toba [L,R=301]
+  RewriteRule ^id/blog/perbedaan-premio-commuter-elf-medan/?$ https://hiacemedan.com/id/blog/perbedaan-hiace-premio-commuter-dan-elf-long-medan [L,R=301]
+  RewriteRule ^id/blog/big-bus-shd-luxury-medan-danau-toba/?$ https://hiacemedan.com/id/blog/tips-sewa-bus-pariwisata-big-bus-shd-medan [L,R=301]
+  RewriteRule ^id/blog/sewa-bus-pariwisata-medan-terpercaya/?$ https://hiacemedan.com/id/blog/panduan-sewa-bus-besar-acara-besar-medan [L,R=301]
+
   # Strip trailing slash (301) except root / and /admin/
   RewriteCond %{REQUEST_URI} !^/admin/?$
   RewriteRule ^(.+)/$ https://hiacemedan.com/$1 [L,R=301]
