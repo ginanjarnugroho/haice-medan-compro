@@ -94,7 +94,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         },
         {
           q: 'Can I book a private car for Medan CBD business meetings and Lake Toba?',
-          a: 'Yes. Choose Toyota Innova Zenix Hybrid, Fortuner GR Sport, Alphard VIP, or Hiace Premio Luxury for executive city meetings or multi-day Sumatra tours.',
+          a: 'Yes. Choose Toyota Innova Zenix Hybrid, Fortuner GR Sport, Alphard VIP, or Hiace Premio Luxury to rent car Medan for executive city meetings or multi-day Sumatra tours.',
         },
         {
           q: 'Is self-drive (lepas kunci) available in Medan?',
@@ -291,7 +291,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         'Melayani wisatawan domestik Indonesia, tamu Malaysia/Singapura, hingga turis Eropa dengan sopir komunikatif.',
         'Tersedia pilihan paket Unit + Sopir maupun All-In BBM & Tol tanpa biaya tersembunyi.',
         'Siaga 24 jam penjemputan Bandara Kualanamu (KNO), hotel pusat Kota Medan, dan kunjungan dinas.',
-        'Cocok untuk sewa harian 12 jam dalam kota, kontrak korporat/kantor, acara pernikahan VIP, maupun touring Sumatera Utara.',
+        'Cocok untuk sewa mobil di Medan harian 12 jam dalam kota, kontrak korporat/kantor, acara pernikahan VIP, maupun touring Sumatera Utara.',
       ],
       rateTable: {
         heading: 'Daftar Harga Rental Mobil Medan (Harian + Sopir)',
@@ -306,7 +306,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       },
       coverage: {
         heading: 'Area Layanan Rental Mobil di Medan & Sekitarnya',
-        sub: 'Penjemputan tepat waktu di seluruh titik strategis Kota Medan, kawasan industri, hingga rute wisata luar kota.',
+        sub: 'Layanan sewa mobil Medan dengan penjemputan tepat waktu di seluruh titik strategis Kota Medan, kawasan industri, hingga rute wisata luar kota.',
         areas: [
           { title: 'Pusat Kota Medan & Hotel Bisnis', desc: 'Meliputi Medan Polonia, Kesawan, Marelan, Johor, serta hotel JW Marriott, Adimulia, Santika Premiere, dan Grand Mercure.' },
           { title: 'Bandara Kualanamu (KNO) & Deli Serdang', desc: 'Penjemputan 24 jam di gerbang kedatangan dengan pantauan jadwal pesawat real-time tanpa biaya tunggu delay.' },
