@@ -654,19 +654,34 @@ export default function App({
               >
                 <div className="absolute -inset-[3%] w-[106%] h-[106%] scale-[1.04]">
                   {(idx === 0 || heroExtraMounted || currentSlide === idx) && (
-                    <img
-                      src={s.src}
-                      srcSet={idx === 0 ? '/assets/hero-hiace-mobile.webp 800w, /assets/hero-hiace.webp 1600w' : undefined}
-                      sizes={idx === 0 ? '100vw' : undefined}
-                      alt={t.heroSlides[idx].alt}
-                      width={1600}
-                      height={894}
-                      className="w-full h-full object-cover block select-none"
-                      style={{ objectPosition: s.pos }}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      decoding={idx === 0 ? 'sync' : 'async'}
-                      fetchPriority={idx === 0 ? 'high' : 'low'}
-                    />
+                    idx === 0 ? (
+                      <picture className="w-full h-full block">
+                        <source media="(max-width: 767px)" srcSet="/assets/hero-hiace-mobile.webp" />
+                        <img
+                          src={s.src}
+                          alt={t.heroSlides[idx].alt}
+                          width={1600}
+                          height={894}
+                          className="w-full h-full object-cover block select-none"
+                          style={{ objectPosition: s.pos }}
+                          loading="eager"
+                          decoding="sync"
+                          fetchPriority="high"
+                        />
+                      </picture>
+                    ) : (
+                      <img
+                        src={s.src}
+                        alt={t.heroSlides[idx].alt}
+                        width={1600}
+                        height={894}
+                        className="w-full h-full object-cover block select-none"
+                        style={{ objectPosition: s.pos }}
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
+                      />
+                    )
                   )}
                 </div>
                 <div
