@@ -1274,6 +1274,8 @@ export default function App({
                         width={800}
                         height={550}
                         loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
@@ -1834,7 +1836,7 @@ export default function App({
                   className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] overflow-hidden shadow-[0_8px_24px_rgba(110,60,50,0.05)] hover:shadow-[0_18px_38px_rgba(110,60,50,0.11)] transition-shadow duration-300 flex flex-col sm:flex-row group cursor-pointer"
                 >
                   <div className="sm:w-[42%] aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#f4ece7] shrink-0">
-                    <img src={post.img} alt={post.title} width={800} height={500} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <img src={post.img} alt={post.title} width={800} height={500} loading="lazy" decoding="async" fetchPriority="low" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   </div>
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
                     <div>
