@@ -741,4 +741,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Auto-generated Daily Blog (2026-12-21) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/lake-toba-group-tour-itinerary-hiace-premio-luxury</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/lake-toba-group-tour-itinerary-hiace-premio-luxury" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-rombongan-danau-toba-hiace-premio-luxury-medan" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/panduan-rombongan-danau-toba-hiace-premio-luxury-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/lake-toba-group-tour-itinerary-hiace-premio-luxury" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-rombongan-danau-toba-hiace-premio-luxury-medan" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
