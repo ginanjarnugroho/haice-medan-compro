@@ -1091,7 +1091,7 @@ export default function App({
               <p className="text-[14.5px] leading-relaxed text-[#5c5156] mt-2.5 max-w-3xl">
                 {lang === 'en' ? (
                   <>
-                    <strong>Hiace Medan</strong> provides chauffeur-driven Hiace vans, tour buses, and{' '}
+                    <strong>Hiace Medan</strong> is your licensed Hiace rental Medan specialist providing chauffeur-driven Hiace vans, tour buses, and{' '}
                     <a href="/medan-car-rental" onClick={(e) => { e.preventDefault(); navigateTo('medan-car-rental'); }} className="font-semibold text-[#8C431C] underline">
                       Medan car rental with driver
                     </a>{' '}

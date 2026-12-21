@@ -48,7 +48,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       slug: 'medan-car-rental',
       eyebrow: 'INDONESIA · ASIA · EUROPE TRAVELERS',
       title: 'Medan Car Rental with Private Chauffeur',
-      subtitle: 'Private MPVs, Toyota Alphard VIP, Mercedes-Benz, and Hiace vans with English- & Malay-speaking drivers for Medan, Kualanamu, and Lake Toba.',
+      subtitle: 'Private MPVs, Toyota Alphard VIP, Mercedes-Benz, and Hiace vans with a dedicated Medan private driver (English- & Malay-speaking) for Medan, Kualanamu, and Lake Toba.',
       metaTitle: 'Medan Car Rental with English Driver 24/7 | Hiace Medan',
       metaDesc: 'Private Medan car rental with driver for Indonesia, Asia (Malaysia/Singapore), and European travelers. Clean MPV, Alphard & Hiace for Lake Toba tours.',
       facts: [
@@ -61,14 +61,14 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       highlightsHeading: 'Why Book Medan Car Rental with Hiace Medan',
       faqHeading: 'Medan Car Rental FAQ',
       highlights: [
-        'Tailored for international visitors from Malaysia, Singapore, Europe, and domestic Indonesian families.',
-        'All-Inclusive Fuel & Toll packages available so you never worry about local cash tolls or fuel stops.',
+        'Easy way to rent cars Medan with driver—tailored for travelers from Malaysia, Singapore, Europe, and Indonesian families.',
+        'All-Inclusive Fuel & Toll packages available with Muslim-friendly halal dining & prayer-stop flexibility on request.',
         '24/7 Kualanamu (KNO) airport meet-and-greet with transparent flat pricing and corporate invoices.',
         'Flexible 12-hour Medan city charter, multi-day Lake Toba tours, or monthly corporate car rental.',
       ],
       rateTable: {
         heading: 'Medan Car Rental Daily Rates (With Driver)',
-        sub: 'Transparent daily rates including a licensed Medan chauffeur. Upgrade any vehicle to All-In (Fuel + Highway Tolls) on request.',
+        sub: 'Transparent daily rates including a licensed Medan private driver. Upgrade any vehicle to All-In (Fuel + Highway Tolls) on request.',
         rows: [
           { unit: 'Toyota Innova Zenix Hybrid', capacity: '6 Captain Seats', bestFor: 'Medan CBD business & family comfort', price: 'Rp 950,000 / day', slug: 'toyota-innova-zenix-hybrid' },
           { unit: 'Toyota Fortuner GR Sport', capacity: '6 Passengers', bestFor: 'Executive SUV & plantation/out-of-town trips', price: 'Rp 1,250,000 / day', slug: 'toyota-fortuner-gr-sport' },
@@ -158,7 +158,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       slug: 'medan-to-lake-toba-hiace',
       eyebrow: 'LAKE TOBA & SAMOSIR · SINAKSAK TOLL',
       title: 'Medan to Lake Toba Hiace Charter',
-      subtitle: 'Comfortable 3D2N or multi-day Hiace & Elf charter from Medan or KNO to Parapat, Tigaras, Simarjarunjung, and Samosir Island.',
+      subtitle: 'Comfortable 3D2N, 4D3N, or multi-day Hiace & Elf charter from Medan or KNO to Parapat, Tigaras, Simarjarunjung, and Samosir Island.',
       metaTitle: 'Medan to Lake Toba Hiace Charter & Tour 3D2N | Hiace Medan',
       metaDesc: 'Charter Toyota Hiace Premio Luxury or Commuter from Medan to Lake Toba & Samosir via Sinaksak Toll. Save 10% on 3D2N trips with local driver.',
       facts: [
