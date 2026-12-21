@@ -64,7 +64,7 @@ export default function RouteLandingPage({
               key={f.label}
               className="bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] p-5 shadow-[0_6px_20px_rgba(110,60,50,0.04)]"
             >
-              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a7f83]">{f.label}</div>
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#685d61]">{f.label}</div>
               <div className="text-[20px] font-extrabold tracking-tight text-[#1d1a1c] mt-1">{f.value}</div>
             </div>
           ))}
@@ -109,7 +109,7 @@ export default function RouteLandingPage({
                     />
                   </div>
                   <div className="p-5">
-                    <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8a7f83]">
+                    <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#685d61]">
                       {u.category} · {u.seats}
                     </div>
                     <h3 className="text-[19px] font-bold text-[#1d1a1c] mt-1 group-hover:underline">{u.name}</h3>
@@ -119,7 +119,7 @@ export default function RouteLandingPage({
                 <div className="px-5 pb-5 pt-3 border-t border-black/[0.06] flex items-center justify-between">
                   <div>
                     <span className="text-[15px] font-bold text-[#1d1a1c]">{u.price}</span>
-                    <span className="text-[11px] text-[#8a7f83]">{isEn ? '/day' : '/hr'}</span>
+                    <span className="text-[11px] text-[#685d61]">{isEn ? '/day' : '/hr'}</span>
                   </div>
                   <a
                     href={fleetHref}
@@ -151,7 +151,7 @@ export default function RouteLandingPage({
           <div className="overflow-x-auto bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[18px] shadow-[0_6px_20px_rgba(110,60,50,0.04)]">
             <table className="w-full text-left border-collapse text-[13.5px]">
               <thead>
-                <tr className="border-b border-black/[0.08] text-[11px] uppercase tracking-[0.14em] text-[#8a7f83]">
+                <tr className="border-b border-black/[0.08] text-[11px] uppercase tracking-[0.14em] text-[#685d61]">
                   <th className="py-3.5 px-5 font-bold">{isEn ? 'Vehicle' : 'Armada'}</th>
                   <th className="py-3.5 px-5 font-bold">{isEn ? 'Capacity' : 'Kapasitas'}</th>
                   <th className="py-3.5 px-5 font-bold">{isEn ? 'Recommended For' : 'Cocok Untuk'}</th>
@@ -230,7 +230,7 @@ export default function RouteLandingPage({
                 >
                   <summary className="px-5 py-4 text-[14px] font-bold cursor-pointer list-none flex justify-between items-center gap-3">
                     <span>{f.q}</span>
-                    <span className="text-[18px] text-[#8a7f83]">+</span>
+                    <span className="text-[18px] text-[#685d61]">+</span>
                   </summary>
                   <p className="px-5 pb-4 text-[13.5px] leading-relaxed text-[#5c5156]">{f.a}</p>
                 </details>

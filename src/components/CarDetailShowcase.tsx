@@ -561,7 +561,7 @@ export default function CarDetailShowcase({
               <h2 className="font-serif-display text-[20px] sm:text-[22px] text-[#1d1a1c] leading-tight">
                 {isEn ? 'Configure Rental' : 'Atur Pesanan Sewa'}
               </h2>
-              <p className="text-[11px] text-[#8a7f83] mt-0.5">
+              <p className="text-[11px] text-[#685d61] mt-0.5">
                 {isEn ? 'Tap any step to customize' : 'Ketuk langkah di bawah untuk ubah'}
               </p>
             </div>
@@ -589,7 +589,7 @@ export default function CarDetailShowcase({
                     1
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a7f83] flex items-center gap-1">
+                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#685d61] flex items-center gap-1">
                       <MapPin className="w-3 h-3 text-[#f39419]" />
                       {isEn ? 'Destination / Route' : 'Tujuan / Rute'}
                     </div>
@@ -647,7 +647,7 @@ export default function CarDetailShowcase({
                     2
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a7f83] flex items-center gap-1">
+                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#685d61] flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3 text-[#f39419]" />
                       {isEn ? 'Service Package' : 'Paket Layanan'}
                     </div>
@@ -727,7 +727,7 @@ export default function CarDetailShowcase({
                     3
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a7f83] flex items-center gap-1">
+                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#685d61] flex items-center gap-1">
                       <CalendarDays className="w-3 h-3 text-[#f39419]" />
                       {isEn ? 'Date, Duration & Guests' : 'Jadwal, Durasi & Penumpang'}
                     </div>
@@ -813,14 +813,14 @@ export default function CarDetailShowcase({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={isEn ? 'Optional note: Flight no., Hotel, baby seat...' : 'Catatan opsional: No. Flight, Hotel, baby seat...'}
-                    className="w-full h-9 px-3 rounded-xl border border-[#e6c7b4] bg-white text-[12px] text-[#1d1a1c] placeholder:text-[#8a7f83]"
+                    className="w-full h-9 px-3 rounded-xl border border-[#e6c7b4] bg-white text-[12px] text-[#1d1a1c] placeholder:text-[#685d61]"
                   />
                 </div>
               )}
             </div>
           </div>
 
-          <div className="mt-2 text-[11px] text-[#8a7f83] leading-relaxed">
+          <div className="mt-2 text-[11px] text-[#685d61] leading-relaxed">
             {isEn
               ? `Synced from your search (${checkinText} – ${checkoutText}).`
               : `Tersinkron dengan pencarian (${checkinText} – ${checkoutText}).`}
@@ -837,7 +837,7 @@ export default function CarDetailShowcase({
                 value={promoInput}
                 onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
                 placeholder={isEn ? 'Promo code (e.g. TOBA10)' : 'Kode promo (misal: TOBA10)'}
-                className="flex-1 h-9 px-3 rounded-xl border border-[#e6c7b4] bg-[#faf9f6] text-[12px] font-semibold uppercase tracking-wider text-[#1d1a1c] placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-[#8a7f83]"
+                className="flex-1 h-9 px-3 rounded-xl border border-[#e6c7b4] bg-[#faf9f6] text-[12px] font-semibold uppercase tracking-wider text-[#1d1a1c] placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-[#685d61]"
               />
               {appliedPromo ? (
                 <button
@@ -877,7 +877,7 @@ export default function CarDetailShowcase({
               <div className="text-[12.5px] font-bold text-[#1d1a1c]">
                 {isEn ? `Estimated Total (${days} Days)` : `Estimasi Total (${days} Hari)`}
               </div>
-              <div className="text-[11px] text-[#8a7f83]">
+              <div className="text-[11px] text-[#685d61]">
                 {routeLabels[routeOption]} · {pkgType === 'allin' ? (isEn ? 'All-In' : 'All-In BBM & Tol') : (isEn ? 'Unit + Driver' : 'Unit + Sopir')}
               </div>
               {pkgType === 'allin' && (
@@ -888,9 +888,9 @@ export default function CarDetailShowcase({
             </div>
             <div className="text-right">
               {discountNum > 0 ? (
-                <div className="text-[11px] line-through text-[#8a7f83]">{rawTotalStr}</div>
+                <div className="text-[11px] line-through text-[#685d61]">{rawTotalStr}</div>
               ) : (
-                <div className="text-[10.5px] text-[#8a7f83]">{unit.price}{isEn ? '/day' : '/hr'}</div>
+                <div className="text-[10.5px] text-[#685d61]">{unit.price}{isEn ? '/day' : '/hr'}</div>
               )}
               <div className="font-serif-display text-[22px] sm:text-[24px] text-[#1d1a1c] leading-none">{totalStr}</div>
             </div>
@@ -916,7 +916,7 @@ export default function CarDetailShowcase({
             <span>{isEn ? 'Book via WhatsApp' : 'Booking via WhatsApp'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
-          <div className="mt-2 text-center text-[10.5px] text-[#8a7f83]">
+          <div className="mt-2 text-center text-[10.5px] text-[#685d61]">
             +62 822-7750-8804 · {isEn ? '24/7 Fast Confirmation' : 'Konfirmasi Cepat 24 Jam'}
           </div>
         </div>

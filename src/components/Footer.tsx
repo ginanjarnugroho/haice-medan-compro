@@ -131,7 +131,7 @@ function FooterCard({ lang, onNavigate }: { lang: Lang; onNavigate?: (page: Acti
             {/* Directory Columns */}
             {cols.map((col) => (
               <div key={col.title} className="space-y-4 sm:space-y-5">
-                <p className="text-[13px] font-semibold uppercase tracking-wider text-[#8a7f83]">{col.title}</p>
+                <p className="text-[13px] font-semibold uppercase tracking-wider text-[#685d61]">{col.title}</p>
                 <ul className="space-y-3">
                   {col.links.map((item) => (
                     <li key={item.label}>

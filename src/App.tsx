@@ -831,7 +831,7 @@ export default function App({
                 <MapPin className="w-4 h-4 mt-1 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[16px] sm:text-[20px] font-medium leading-tight truncate">{pickupLocation}</div>
-                  <div className="text-[12px] sm:text-[13px] text-[#8a7f83] truncate">{t.search.citySub}</div>
+                  <div className="text-[12px] sm:text-[13px] text-[#685d61] truncate">{t.search.citySub}</div>
                 </div>
               </button>
 
@@ -845,7 +845,7 @@ export default function App({
                 <Calendar className="w-4 h-4 mt-1 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[16px] sm:text-[20px] font-medium leading-tight">{t.search.start}</div>
-                  <div className={`text-[12px] sm:text-[13px] truncate ${checkinDate ? 'text-[#1d1a1c] font-medium' : 'text-[#8a7f83]'}`}>
+                  <div className={`text-[12px] sm:text-[13px] truncate ${checkinDate ? 'text-[#1d1a1c] font-medium' : 'text-[#685d61]'}`}>
                     {checkinDate ? fmtShort(checkinDate) : t.search.addDate}
                   </div>
                 </div>
@@ -861,7 +861,7 @@ export default function App({
                 <Calendar className="w-4 h-4 mt-1 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[16px] sm:text-[20px] font-medium leading-tight">{t.search.end}</div>
-                  <div className={`text-[12px] sm:text-[13px] truncate ${checkoutDate ? 'text-[#1d1a1c] font-medium' : 'text-[#8a7f83]'}`}>
+                  <div className={`text-[12px] sm:text-[13px] truncate ${checkoutDate ? 'text-[#1d1a1c] font-medium' : 'text-[#685d61]'}`}>
                     {checkoutDate ? fmtShort(checkoutDate) : t.search.addDate}
                   </div>
                 </div>
@@ -953,7 +953,7 @@ export default function App({
                       &rsaquo;
                     </button>
                   </div>
-                  <div className="grid grid-cols-7 justify-center text-center text-[11px] font-semibold text-[#8a7f83] pb-1.5">
+                  <div className="grid grid-cols-7 justify-center text-center text-[11px] font-semibold text-[#685d61] pb-1.5">
                     {t.search.weekdays.map((d) => <span key={d}>{d}</span>)}
                   </div>
                   <div className="grid grid-cols-7 gap-y-1 justify-center">
@@ -1006,7 +1006,7 @@ export default function App({
                   <div className="flex items-center justify-between py-2.5">
                     <div>
                       <div className="text-[14.5px] font-semibold">{t.search.adults}</div>
-                      <div className="text-[12px] text-[#8a7f83]">{t.search.adultsSub}</div>
+                      <div className="text-[12px] text-[#685d61]">{t.search.adultsSub}</div>
                     </div>
                     <div className="inline-flex items-center gap-3">
                       <button type="button" onClick={() => setAdults((a) => Math.max(1, a - 1))} className="w-7 h-7 rounded-full border border-black/20 hover:bg-[#1d1a1c] hover:text-white">&minus;</button>
@@ -1017,7 +1017,7 @@ export default function App({
                   <div className="flex items-center justify-between py-2.5 border-t border-black/10">
                     <div>
                       <div className="text-[14.5px] font-semibold">{t.search.children}</div>
-                      <div className="text-[12px] text-[#8a7f83]">{t.search.childrenSub}</div>
+                      <div className="text-[12px] text-[#685d61]">{t.search.childrenSub}</div>
                     </div>
                     <div className="inline-flex items-center gap-3">
                       <button type="button" onClick={() => setChildren((c) => Math.max(0, c - 1))} className="w-7 h-7 rounded-full border border-black/20 hover:bg-[#1d1a1c] hover:text-white">&minus;</button>
@@ -1263,7 +1263,7 @@ export default function App({
                       />
                     </div>
                     <div className="p-4 sm:p-5 pb-0 sm:pb-0">
-                      <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8a7f83]">
+                      <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#685d61]">
                         {u.category} &middot; {u.seats}
                       </div>
                       <p className="font-serif-display text-[20px] sm:text-[21px] text-[#1d1a1c] leading-snug mt-1">
@@ -1287,7 +1287,7 @@ export default function App({
                   <div className="p-4 sm:p-5 pt-3.5 sm:pt-3.5 mt-4 border-t border-black/[0.07] flex items-center justify-between gap-2">
                     <div>
                       <span className="text-[15px] font-semibold text-[#1d1a1c]">{u.price}</span>
-                      <span className="text-[11px] text-[#8a7f83]">{t.fleetSection.perDay}</span>
+                      <span className="text-[11px] text-[#685d61]">{t.fleetSection.perDay}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <button
@@ -1297,7 +1297,7 @@ export default function App({
                           toggleCompare(u.id);
                         }}
                         className={`text-[11.5px] font-semibold transition cursor-pointer ${
-                          isPicked ? 'text-[#f39419]' : 'text-[#8a7f83] hover:text-[#1d1a1c]'
+                          isPicked ? 'text-[#8C431C]' : 'text-[#685d61] hover:text-[#1d1a1c]'
                         }`}
                       >
                         {isPicked ? t.fleetSection.picked : t.fleetSection.compare}
@@ -1419,7 +1419,7 @@ export default function App({
                       >
                         {coupon.tag}
                       </span>
-                      <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#f39419]">
+                      <span className={`text-[11px] font-bold tracking-[0.12em] uppercase ${coupon.dark ? 'text-[#f8b255]' : 'text-[#8C431C]'}`}>
                         {lang === 'en' ? 'VERIFIED' : 'AKTIF'}
                       </span>
                     </div>
@@ -1452,7 +1452,7 @@ export default function App({
                   {/* Bottom Half: Copyable Code + Claim CTA */}
                   <div className="p-6 sm:p-7 pt-5 flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[11px] uppercase tracking-[0.14em] font-semibold ${coupon.dark ? 'text-white/60' : 'text-[#8a7f83]'}`}>
+                      <span className={`text-[11px] uppercase tracking-[0.14em] font-semibold ${coupon.dark ? 'text-white/60' : 'text-[#685d61]'}`}>
                         {lang === 'en' ? 'Promo Code' : 'Kode Kupon'}
                       </span>
                       <button
@@ -1483,7 +1483,7 @@ export default function App({
                         }}
                         className={`min-h-[44px] px-3 rounded-full text-[12px] font-bold inline-flex items-center justify-center transition cursor-pointer ${
                           coupon.dark
-                            ? 'bg-[#f39419] text-white hover:bg-white hover:text-[#1d1a1c]'
+                            ? 'bg-[#f39419] text-[#1d1a1c] hover:bg-white hover:text-[#1d1a1c]'
                             : 'bg-[#1d1a1c] text-white hover:bg-[#25a25a]'
                         }`}
                       >
@@ -1721,7 +1721,7 @@ export default function App({
                   <div className="pt-3.5 border-t border-black/[0.07] flex items-baseline justify-between">
                     <div>
                       <span className="text-[15.5px] font-semibold text-[#1d1a1c]">{r.price}</span>
-                      <span className="text-[11.5px] text-[#8a7f83] ml-1">{r.unit}</span>
+                      <span className="text-[11.5px] text-[#685d61] ml-1">{r.unit}</span>
                     </div>
                     <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                   </div>
@@ -1766,7 +1766,7 @@ export default function App({
                 </div>
                 <div className="pt-3.5 border-t border-black/[0.07]">
                   <div className="text-[14px] font-semibold text-[#1d1a1c]">{rev.author}</div>
-                  <div className="text-[12px] text-[#8a7f83] mt-0.5">{rev.trip}</div>
+                  <div className="text-[12px] text-[#685d61] mt-0.5">{rev.trip}</div>
                 </div>
               </motion.article>
             ))}
@@ -1826,9 +1826,9 @@ export default function App({
                       <div className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8C431C] mb-1.5">
                         <span>{post.category}</span>
                         <span className="text-black/25">&middot;</span>
-                        <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+                        <span className="text-[#685d61] font-medium normal-case tracking-normal">{post.readTime}</span>
                         <span className="text-black/25">&middot;</span>
-                        <span suppressHydrationWarning className="text-[#8a7f83] font-medium normal-case tracking-normal">
+                        <span suppressHydrationWarning className="text-[#685d61] font-medium normal-case tracking-normal">
                           {formatBlogTimeAgo(post.date, post.createdAt, lang)}
                         </span>
                       </div>
@@ -1895,7 +1895,7 @@ export default function App({
                 <details key={item.q} open={'open' in item ? item.open : false} className="group bg-[#fffcf9] open:bg-white border border-[#1d1a1c]/[0.08] rounded-[16px] shadow-[0_6px_20px_rgba(120,70,60,0.04)]">
                   <summary className="px-5 py-4 text-[14.5px] sm:text-[15px] font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
                     <span>{item.q}</span>
-                    <span className="text-[20px] font-normal text-[#8a7f83] group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-[20px] font-normal text-[#685d61] group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <p className="px-5 pb-4 text-[13.5px] sm:text-[14px] leading-relaxed text-[#5c5156]">{item.a}</p>
                 </details>

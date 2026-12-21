@@ -601,7 +601,7 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
                     <div className="flex items-center gap-3.5 min-w-0">
                       <img src={u.img} alt={u.name} className="w-16 h-12 rounded-lg object-cover shrink-0 bg-black/5" />
                       <div className="min-w-0">
-                        <div className="text-[11px] uppercase tracking-wider text-[#8a7f83]">{u.group} · {u.seatsId}</div>
+                        <div className="text-[11px] uppercase tracking-wider text-[#685d61]">{u.group} · {u.seatsId}</div>
                         <div className="font-semibold text-sm truncate">{u.name}</div>
                         <div className="text-xs font-bold text-[#8C431C]">{u.price}/hari</div>
                       </div>
@@ -788,7 +788,7 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
 
               <div className="divide-y divide-black/8 max-h-[540px] overflow-y-auto">
                 {customBlogs[blogLang].length === 0 ? (
-                  <div className="p-6 text-center text-xs text-[#8a7f83]">
+                  <div className="p-6 text-center text-xs text-[#685d61]">
                     Belum ada artikel custom di bahasa {blogLang.toUpperCase()}. Tulis artikel baru di form sebelah kanan.
                   </div>
                 ) : (

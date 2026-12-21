@@ -85,7 +85,7 @@ export function RoutesPageContent({
                 <div className="pt-3.5 border-t border-black/[0.07] flex items-baseline justify-between">
                   <div>
                     <span className="text-[16px] font-semibold text-[#1d1a1c]">{r.price}</span>
-                    <span className="text-[11.5px] text-[#8a7f83] ml-1">{r.unit}</span>
+                    <span className="text-[11.5px] text-[#685d61] ml-1">{r.unit}</span>
                   </div>
                   <span className="text-[12px] font-semibold text-[#1d1a1c] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                 </div>
@@ -237,9 +237,9 @@ export function BlogHubPageContent({
                     <div className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8C431C] mb-1.5">
                       <span>{post.category}</span>
                       <span className="text-black/25">&middot;</span>
-                      <span className="text-[#8a7f83] font-medium normal-case tracking-normal">{post.readTime}</span>
+                      <span className="text-[#685d61] font-medium normal-case tracking-normal">{post.readTime}</span>
                       <span className="text-black/25">&middot;</span>
-                      <span suppressHydrationWarning className="text-[#8a7f83] font-medium normal-case tracking-normal">
+                      <span suppressHydrationWarning className="text-[#685d61] font-medium normal-case tracking-normal">
                         {formatBlogTimeAgo(post.date, post.createdAt, lang)}
                       </span>
                     </div>
@@ -477,7 +477,7 @@ export function FaqPageContent({ lang, waNumber }: { lang: Lang; waNumber: strin
               <details key={item.q} open className="group bg-[#fffcf9] border border-[#1d1a1c]/[0.08] rounded-[16px] shadow-[0_6px_20px_rgba(120,70,60,0.04)]">
                 <summary className="px-5 py-4 text-[15px] font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
                   <span>{item.q}</span>
-                  <span className="text-[20px] font-normal text-[#8a7f83] group-open:rotate-45 transition-transform">+</span>
+                  <span className="text-[20px] font-normal text-[#685d61] group-open:rotate-45 transition-transform">+</span>
                 </summary>
                 <p className="px-5 pb-4 text-[14px] leading-relaxed text-[#5c5156]">{item.a}</p>
               </details>
