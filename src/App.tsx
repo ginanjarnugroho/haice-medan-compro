@@ -33,7 +33,7 @@ const SLIDE_IMAGES = [
 
 const THUMB_IMAGES = [
   { slideIdx: 2, img: '/assets/card-luxury-sedan.webp', label: 'Mobil Premium' },
-  { slideIdx: 1, img: '/assets/card-bigbus.webp', label: 'Mini & Bus Gedek' },
+  { slideIdx: 1, img: '/assets/card-bigbus.webp', label: 'Mini & Bus Besar' },
   { slideIdx: 0, img: '/assets/card-hiace-lux.webp', label: 'Semua Tipe Hiace' },
 ];
 
@@ -1136,7 +1136,7 @@ export default function App({
 
           <LayoutGroup id="fleet-tabs">
           <div className="flex gap-2.5 overflow-x-auto pb-2 mb-6 -mx-1 px-1">
-            {(['all', 'Hiace', 'Mini Bus', 'Bus Gedek', 'Mobil Premium'] as const).map((g) => (
+            {(['all', 'Hiace', 'Mini Bus', 'Bus Besar', 'Mobil Premium'] as const).map((g) => (
               <button
                 key={g}
                 type="button"
@@ -1159,7 +1159,7 @@ export default function App({
                     ? t.fleetSection.all
                     : g === 'Hiace'
                       ? t.fleetSection.hiace
-                      : g === 'Bus Gedek' && lang === 'en'
+                      : g === 'Bus Besar' && lang === 'en'
                         ? 'Big Bus SHD'
                         : g === 'Mobil Premium' && lang === 'en'
                           ? 'Luxury Cars'

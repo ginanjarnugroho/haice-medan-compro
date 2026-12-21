@@ -917,11 +917,11 @@ export const BLOG_POSTS_ID: BlogPost[] = [
   },
   {
     slug: 'tips-sewa-bus-pariwisata-big-bus-shd-medan',
-    title: 'Tips Sewa Bus Pariwisata & Big Bus SHD (Bus Gedek) Medan untuk Rombongan',
-    metaTitle: 'Panduan Sewa Bus Pariwisata & Bus Gedek (SHD) Medan',
+    title: 'Tips Sewa Bus Pariwisata & Big Bus SHD (Bus Besar) Medan untuk Rombongan',
+    metaTitle: 'Panduan Sewa Bus Pariwisata & Bus Besar (SHD) Medan',
     metaDesc:
       'Checklist penting sebelum booking Medium Bus 31 seat atau Big Bus SHD 45 seat di Medan untuk gathering kantor dan study tour.',
-    keyword: 'sewa bus pariwisata medan bus gedek',
+    keyword: 'sewa bus pariwisata medan bus besar',
     category: 'Korporat & Event',
     readTime: '6 mnt baca',
     date: '2026-12-05',
@@ -940,7 +940,7 @@ export const BLOG_POSTS_ID: BlogPost[] = [
     sections: [
       {
         heading: 'Medium Bus 31 Seat vs Big Bus SHD 45 Seat: Pilih Sesuai Rute',
-        body: 'Pemilihan bus bukan hanya soal jumlah kursi, tetapi juga lebar jalan menuju lokasi acara. Medium Bus 31 seat lebih lincah bermanuver ke jalan villa Berastagi dan Taman Simalem, sedangkan Big Bus SHD (Bus Gedek) 45 seat sangat nyaman untuk rombongan besar di jalur utama Medan–Parapat atau lintas Sumatera.',
+        body: 'Pemilihan bus bukan hanya soal jumlah kursi, tetapi juga lebar jalan menuju lokasi acara. Medium Bus 31 seat lebih lincah bermanuver ke jalan villa Berastagi dan Taman Simalem, sedangkan Big Bus SHD (Bus Besar) 45 seat sangat nyaman untuk rombongan besar di jalur utama Medan–Parapat atau lintas Sumatera.',
       },
       {
         heading: 'Standar Keselamatan Tanjakan & Kru Sopir Ganda',

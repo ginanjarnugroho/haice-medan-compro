@@ -4,7 +4,7 @@ import fleetCatalog from './fleet-catalog.json';
 export interface FleetCatalogRecord {
   id: number;
   slug: string;
-  group: 'Hiace' | 'Mini Bus' | 'Bus Gedek' | 'Mobil Premium';
+  group: 'Hiace' | 'Mini Bus' | 'Bus Besar' | 'Mobil Premium';
   category: string;
   name: string;
   seatsEn: string;
@@ -24,7 +24,7 @@ export interface FleetCatalogRecord {
 export interface FleetItem {
   id: number;
   slug: string;
-  group: 'Hiace' | 'Mini Bus' | 'Bus Gedek' | 'Mobil Premium';
+  group: 'Hiace' | 'Mini Bus' | 'Bus Besar' | 'Mobil Premium';
   category: string;
   name: string;
   seats: string;

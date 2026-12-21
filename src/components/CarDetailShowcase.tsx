@@ -47,7 +47,7 @@ function buildCarGallery(unit: FleetItem, lang: Lang): GalleryView[] {
   const altExterior =
     unit.group === 'Hiace'
       ? '/assets/hero-hiace.webp'
-      : unit.group === 'Bus Gedek'
+      : unit.group === 'Bus Besar'
         ? '/assets/hero-bus.webp'
         : unit.img;
 

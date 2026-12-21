@@ -97,21 +97,21 @@
   {
     "id": 5,
     "slug": "big-bus-shd-luxury",
-    "group": "Bus Gedek",
-    "category": "Bus Gedek",
+    "group": "Bus Besar",
+    "category": "Bus Besar",
     "name": "Big Bus SHD Luxury",
     "seatsEn": "45 Seats",
     "seatsId": "45 Kursi",
     "maxPax": 45,
     "areaEn": "Big Bus 45 Seats · Sumatra",
-    "areaId": "Bus Gedek 45 Seat · Sumatera",
+    "areaId": "Bus Besar 45 Seat · Sumatera",
     "price": "Rp 3.800.000",
     "priceNum": 3800000,
     "cabinEn": "Super High Deck + Air Susp",
     "cabinId": "Super High Deck + Air Susp",
     "img": "/assets/card-bigbus.webp",
     "descEn": "45-seat Super High Deck (SHD) luxury coach with panoramic glass, optional restroom, dual LED TVs, and extra-large luggage.",
-    "descId": "Bus Gedek Super High Deck (SHD) berkapasitas 45 kursi dengan kaca panorama luas, toilet kabin opsional, dispenser, TV LED ganda, dan bagasi ekstra besar."
+    "descId": "Bus Besar Super High Deck (SHD) berkapasitas 45 kursi dengan kaca panorama luas, toilet kabin opsional, dispenser, TV LED ganda, dan bagasi ekstra besar."
   },
   {
     "id": 6,

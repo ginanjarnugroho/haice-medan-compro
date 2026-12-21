@@ -22,7 +22,7 @@ export const COPY = {
     ],
     captions: [
       { title: 'Semua Tipe Hiace', desc: 'Hiace Commuter, Premio hingga Hiace Luxury VIP dengan captain seat dan sopir profesional' },
-      { title: 'Mini & Bus Gedek', desc: 'Isuzu Elf Long, Medium Bus, hingga Big Bus SHD 45 seat untuk perjalanan rombongan' },
+      { title: 'Mini & Bus Besar', desc: 'Isuzu Elf Long, Medium Bus, hingga Big Bus SHD 45 seat untuk perjalanan rombongan' },
       { title: 'Mobil Premium', desc: 'Toyota Alphard, Vellfire, dan Mercedes-Benz untuk tamu VVIP, bisnis, dan wedding car' },
     ],
     search: {
@@ -92,14 +92,14 @@ export const COPY = {
     faqSection: {
       heading: 'FAQ Sewa Hiace & Bus Pariwisata Medan',
       items: [
-        { q: 'Apakah harga sewa Hiace, Mini Bus, dan Bus sudah termasuk sopir?', a: 'Ya, seluruh armada Hiace, Mini Bus, Big Bus SHD (Bus Gedek), dan Mobil Premium sudah termasuk jasa sopir berpengalaman yang menguasai rute Medan, Kualanamu, Berastagi, hingga Danau Toba.', open: true },
+        { q: 'Apakah harga sewa Hiace, Mini Bus, dan Bus sudah termasuk sopir?', a: 'Ya, seluruh armada Hiace, Mini Bus, Big Bus SHD (Bus Besar), dan Mobil Premium sudah termasuk jasa sopir berpengalaman yang menguasai rute Medan, Kualanamu, Berastagi, hingga Danau Toba.', open: true },
         { q: 'Bagaimana sistem pembayaran dan DP booking armada?', a: 'Cukup DP 30% untuk mengunci jadwal unit pilihan Anda, dan pelunasan dilakukan pada hari keberangkatan sebelum perjalanan dimulai.' },
         { q: 'Apakah bisa sewa paket All-In termasuk BBM dan tol?', a: 'Tersedia pilihan paket Unit + Sopir maupun All-In (termasuk BBM dan tol) sesuai rute perjalanan Anda.' },
         { q: 'Berapa batas waktu pemakaian harian dan aturan overtime?', a: 'Durasi pemakaian standar dalam kota adalah 12 jam per hari. Kelebihan waktu dikenakan biaya overtime sebesar 10% per jam dari tarif sewa harian.' },
       ],
     },
     footer: {
-      desc: 'Spesialis sewa semua tipe Toyota Hiace, Mini Bus Elf, Bus Gedek SHD, dan Mobil Premium VIP di Medan & Sumatera Utara.',
+      desc: 'Spesialis sewa semua tipe Toyota Hiace, Mini Bus Elf, Bus Besar SHD, dan Mobil Premium VIP di Medan & Sumatera Utara.',
       col1: 'Armada',
       col2: 'Layanan',
       col3: 'Perusahaan',

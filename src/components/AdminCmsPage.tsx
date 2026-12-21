@@ -668,7 +668,7 @@ export default function AdminCmsPage({ onBackHome }: { onBackHome: () => void })
                   >
                     <option value="Hiace">Hiace</option>
                     <option value="Mini Bus">Mini Bus</option>
-                    <option value="Bus Gedek">Bus Gedek</option>
+                    <option value="Bus Besar">Bus Besar</option>
                     <option value="Mobil Premium">Mobil Premium</option>
                   </select>
                 </div>
