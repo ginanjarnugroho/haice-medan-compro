@@ -1,9 +1,10 @@
 name: Daily Auto-Generate SEO Blog & Deploy
 
 on:
-  schedule:
-    # Runs every day at 07:17 WIB (00:17 UTC) — off-peak minute to avoid GitHub 00:00 UTC queue drops
-    - cron: '17 0 * * *'
+  # Paused temporarily during 4-6 week SEO stabilization to avoid keyword cannibalization
+  # schedule:
+  #   # Runs every day at 07:17 WIB (00:17 UTC) — off-peak minute to avoid GitHub 00:00 UTC queue drops
+  #   - cron: '17 0 * * *'
   workflow_dispatch:
     inputs:
       topic:
