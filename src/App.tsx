@@ -159,6 +159,14 @@ export default function App({
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://hiacemedan.com${path}`);
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === 'function') {
+      gtag('event', 'page_view', {
+        page_title: title,
+        page_location: `https://hiacemedan.com${path}`,
+        page_path: path,
+      });
+    }
   };
 
   const navigateTo = (page: ActivePage) => {
@@ -309,6 +317,24 @@ export default function App({
   const slideRefs = useRef<(HTMLElement | null)[]>([]);
   const isWipingRef = useRef(false);
   const currentSlideRef = useRef(0);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href*="wa.me"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', {
+          event_category: 'whatsapp',
+          event_label: anchor.href,
+          page_path: window.location.pathname,
+        });
+      }
+    };
+    document.addEventListener('click', onDocClick);
+    return () => document.removeEventListener('click', onDocClick);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
