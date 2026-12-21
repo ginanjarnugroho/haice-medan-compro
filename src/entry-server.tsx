@@ -643,7 +643,6 @@ export function render({
             bestRating: '5',
             worstRating: '1',
           },
-          speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hm-slide-title'] },
         },
         {
           '@type': 'FAQPage',
