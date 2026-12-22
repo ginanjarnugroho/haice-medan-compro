@@ -53,6 +53,34 @@ if (!nextItem) {
   process.exit(0);
 }
 
+// Anti-cannibalization & homepage-link guard before publishing
+const FORBIDDEN_MONEY_KEYWORDS = [
+  'sewa hiace medan',
+  'hiace rental medan',
+  'rental mobil medan',
+  'medan car rental',
+  'kualanamu airport transfer',
+  'sewa bus pariwisata medan',
+];
+for (const [lang, post] of [
+  ['en', nextItem.en],
+  ['id', nextItem.id],
+]) {
+  const titleText = `${post.title || ''} || ${post.metaTitle || ''}`.toLowerCase();
+  for (const kw of FORBIDDEN_MONEY_KEYWORDS) {
+    if (titleText.includes(kw)) {
+      console.error(`BLOCKED: Scheduled ${lang} blog "${post.slug}" contains money keyword "${kw}" in title/metaTitle.`);
+      process.exit(1);
+    }
+  }
+  const homePath = lang === 'en' ? '/' : '/id';
+  const body = (post.sections || []).map((s) => s.body || '').join(' ');
+  if (!body.includes(`href="${homePath}"`) && !body.includes(`href='${homePath}'`)) {
+    console.error(`BLOCKED: Scheduled ${lang} blog "${post.slug}" is missing a homepage link to ${homePath}.`);
+    process.exit(1);
+  }
+}
+
 const nowIso = new Date().toISOString();
 const enPost = {
   ...nextItem.en,

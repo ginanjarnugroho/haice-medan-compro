@@ -108,9 +108,61 @@ for (const [relPath, expected] of Object.entries(LOCKED_PAGES)) {
   }
 }
 
+// Anti-cannibalization guard for all blog titles & metaTitles (existing + scheduled)
+const FORBIDDEN_BLOG_MONEY_KEYWORDS = [
+  'sewa hiace medan',
+  'hiace rental medan',
+  'rental mobil medan',
+  'medan car rental',
+  'kualanamu airport transfer',
+  'sewa bus pariwisata medan',
+];
+
+function checkBlogTitleCannibalization(sourceLabel, slug, title, metaTitle) {
+  const haystack = `${title || ''} || ${metaTitle || ''}`.toLowerCase();
+  for (const kw of FORBIDDEN_BLOG_MONEY_KEYWORDS) {
+    if (haystack.includes(kw)) {
+      errors.push(
+        `BLOG CANNIBALIZATION in ${sourceLabel} (${slug}): Title/metaTitle contains locked money keyword "${kw}"`,
+      );
+    }
+  }
+}
+
+const genBlogsPath = path.resolve(__dirname, '../src/data/generated-blogs.json');
+if (fs.existsSync(genBlogsPath)) {
+  const gen = JSON.parse(fs.readFileSync(genBlogsPath, 'utf-8'));
+  for (const lang of ['en', 'id']) {
+    for (const post of gen[lang] || []) {
+      checkBlogTitleCannibalization(`generated-blogs.json[${lang}]`, post.slug, post.title, post.metaTitle);
+    }
+  }
+}
+
+const schedBlogsPath = path.resolve(__dirname, '../src/data/scheduled-blogs.json');
+if (fs.existsSync(schedBlogsPath)) {
+  const sched = JSON.parse(fs.readFileSync(schedBlogsPath, 'utf-8'));
+  for (const item of sched) {
+    for (const lang of ['en', 'id']) {
+      if (item[lang]) {
+        checkBlogTitleCannibalization(`scheduled-blogs.json[${lang}]`, item[lang].slug, item[lang].title, item[lang].metaTitle);
+      }
+    }
+  }
+}
+
+const staticBlogsPath = path.resolve(__dirname, '../src/data/blogs.ts');
+if (fs.existsSync(staticBlogsPath)) {
+  const ts = fs.readFileSync(staticBlogsPath, 'utf-8');
+  const matches = [...ts.matchAll(/slug:\s*'([^']+)'[\s\S]*?title:\s*'([^']+)'[\s\S]*?metaTitle:\s*'([^']+)'/g)];
+  for (const m of matches) {
+    checkBlogTitleCannibalization('blogs.ts', m[1], m[2], m[3]);
+  }
+}
+
 if (errors.length > 0) {
   console.error('SEO LOCK VIOLATION DETECTED:\n' + errors.join('\n'));
   process.exit(1);
 }
 
-console.log(`SEO lock verified: ${Object.keys(LOCKED_PAGES).length} core & pillar URLs match locked Title + H1.`);
+console.log(`SEO lock verified: ${Object.keys(LOCKED_PAGES).length} core & pillar URLs match locked Title + H1, and 0 blog cannibalization issues.`);
