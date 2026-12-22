@@ -1,16 +1,16 @@
-name: Daily Auto-Generate SEO Blog & Deploy
+name: Daily Scheduled SEO Blog & Deploy
 
 on:
-  # Paused temporarily during 4-6 week SEO stabilization to avoid keyword cannibalization
-  # schedule:
-  #   # Runs every day at 07:17 WIB (00:17 UTC) — off-peak minute to avoid GitHub 00:00 UTC queue drops
-  #   - cron: '17 0 * * *'
+  schedule:
+    # Runs every day at 07:17 WIB (00:17 UTC) — off-peak minute to avoid GitHub 00:00 UTC queue drops
+    - cron: '17 0 * * *'
   workflow_dispatch:
     inputs:
-      topic:
-        description: 'Topik blog custom (opsional, kosongkan untuk auto-riset tren)'
+      force_next:
+        description: 'Paksa publish 1 artikel terjadwal berikutnya sekarang (abaikan tanggal)'
         required: false
-        type: string
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,29 +34,29 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate today's trend-aware bilingual SEO blog
+      - name: Publish next scheduled bilingual SEO blog
+        id: publish
         env:
-          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
-          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
-          AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CUSTOM_TOPIC: ${{ github.event.inputs.topic }}
-        run: node scripts/generate-daily-blog.mjs
+          FORCE_NEXT: ${{ github.event.inputs.force_next }}
+        run: node scripts/publish-scheduled-blog.mjs
 
       - name: Build SSR & Pre-rendered Static Site
+        if: steps.publish.outputs.published == 'true'
         run: npm run build:static
 
       - name: Commit & push new blog post
+        if: steps.publish.outputs.published == 'true'
         run: |
           git config user.name "Hiace Medan Editorial Bot"
           git config user.email "editorial-bot@hiacemedan.com"
-          git add src/data/generated-blogs.json public/sitemap.xml public/llms.txt public/assets/
-          git diff --staged --quiet || git commit -m "chore(blog): auto-publish daily bilingual SEO article"
+          git add src/data/generated-blogs.json public/sitemap.xml public/llms.txt
+          git diff --staged --quiet || git commit -m "chore(blog): publish scheduled bilingual article (${{ steps.publish.outputs.id_slug }})"
           git pull --rebase origin main
           git push origin main
 
       - name: Deploy updated site to cPanel via FTP
         id: ftp_deploy
+        if: steps.publish.outputs.published == 'true'
         continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -72,7 +72,7 @@ jobs:
             **/cgi-bin/**
 
       - name: Retry FTP deploy on transient control socket timeout
-        if: steps.ftp_deploy.outcome == 'failure'
+        if: steps.publish.outputs.published == 'true' && steps.ftp_deploy.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -87,4 +87,5 @@ jobs:
             **/cgi-bin/**
 
       - name: Notify IndexNow (Bing, ChatGPT Search, Yandex)
+        if: steps.publish.outputs.published == 'true'
         run: node scripts/submit-indexnow.mjs
