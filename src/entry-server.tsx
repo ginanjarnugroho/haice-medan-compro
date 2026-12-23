@@ -591,6 +591,7 @@ export function render({
             'https://www.youtube.com/@RentalHiaceMedann',
             'https://www.tiktok.com/@rentalhiacemedann',
             'https://wa.me/6282277508804',
+            'https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg',
           ],
         },
         {
@@ -635,6 +636,7 @@ export function render({
             'https://www.youtube.com/@RentalHiaceMedann',
             'https://www.tiktok.com/@rentalhiacemedann',
             'https://wa.me/6282277508804',
+            'https://www.google.com/maps/place/Indonesia+Tour+Connect+%7C+Rent+Hiace+Medan/@3.6174897,98.7553434,21z/data=!4m6!3m5!1s0x303137713e4a4a2f:0xedd2924a438eb322!8m2!3d3.6168322!4d98.7543979!16s%2Fg%2F11_13d4hqg',
           ],
           aggregateRating: {
             '@type': 'AggregateRating',
