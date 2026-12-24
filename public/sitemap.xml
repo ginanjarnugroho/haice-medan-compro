@@ -777,4 +777,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Scheduled Daily Blog (2026-12-24) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/historical-landmarks-in-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/historical-landmarks-in-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/tempat-bersejarah-di-medan" />
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/tempat-bersejarah-di-medan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/historical-landmarks-in-medan" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/tempat-bersejarah-di-medan" />
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
