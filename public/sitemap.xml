@@ -795,4 +795,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Scheduled Daily Blog (2026-12-25) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/top-5-attractions-in-berastagi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/top-5-attractions-in-berastagi" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/5-tempat-wisata-di-berastagi" />
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/5-tempat-wisata-di-berastagi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/top-5-attractions-in-berastagi" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/5-tempat-wisata-di-berastagi" />
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
