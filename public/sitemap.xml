@@ -831,4 +831,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Scheduled Daily Blog (2026-12-27) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/bukit-sibea-bea-samosir-travel-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/bukit-sibea-bea-samosir-travel-guide" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-wisata-bukit-sibea-bea-samosir" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/panduan-wisata-bukit-sibea-bea-samosir</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/bukit-sibea-bea-samosir-travel-guide" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-wisata-bukit-sibea-bea-samosir" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
