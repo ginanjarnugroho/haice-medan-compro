@@ -300,7 +300,7 @@ export function render({
       lang === 'en'
         ? `${unit.name} Rental Medan (${unit.seats})`
         : `Sewa ${unit.name} Medan (${unit.seats})`;
-    const unitTitle = baseUnitTitle.length <= 52 ? `${baseUnitTitle} | Hiace` : baseUnitTitle;
+    const unitTitle = baseUnitTitle;
     const unitDesc =
       lang === 'en'
         ? `Book ${unit.name} (${unit.seats}) in Medan & Lake Toba from ${unit.price}/day with driver. ${unit.cabin}.`

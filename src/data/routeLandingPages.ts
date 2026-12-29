@@ -61,7 +61,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       highlightsHeading: 'Why Book Medan Car Rental with Hiace Medan',
       faqHeading: 'Medan Car Rental FAQ',
       highlights: [
-        'Easy way to rent cars Medan with driver—tailored for travelers from Malaysia, Singapore, Europe, and Indonesian families.',
+        'Easy way to rent cars Medan with driver—ideal for travelers seeking Medan car hire or Medan rent car from Malaysia, Singapore, Europe, and Indonesia.',
         'All-Inclusive Fuel & Toll packages available with Muslim-friendly halal dining & prayer-stop flexibility on request.',
         '24/7 Kualanamu (KNO) airport meet-and-greet with transparent flat pricing and corporate invoices.',
         'Flexible 12-hour Medan city charter, multi-day Lake Toba tours, or monthly corporate car rental.',
@@ -308,7 +308,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
         heading: 'Area Layanan Rental Mobil di Medan & Sekitarnya',
         sub: 'Layanan sewa mobil Medan dengan penjemputan tepat waktu di seluruh titik strategis Kota Medan, kawasan industri, hingga rute wisata luar kota.',
         areas: [
-          { title: 'Pusat Kota Medan & Hotel Bisnis', desc: 'Meliputi Medan Polonia, Kesawan, Marelan, Johor, serta hotel JW Marriott, Adimulia, Santika Premiere, dan Grand Mercure.' },
+          { title: 'Pusat Kota Medan & Hotel Bisnis', desc: 'Meliputi Medan Polonia, Medan Johor, Medan Sunggal, Medan Marelan, Medan Helvetia, Kesawan, serta hotel JW Marriott, Adimulia, Santika Premiere, dan Grand Mercure.' },
           { title: 'Bandara Kualanamu (KNO) & Deli Serdang', desc: 'Penjemputan 24 jam di gerbang kedatangan dengan pantauan jadwal pesawat real-time tanpa biaya tunggu delay.' },
           { title: 'Binjai, Belawan & Kawasan Industri KIM', desc: 'Layanan sewa mobil korporat dengan faktur/invoice resmi untuk kebutuhan operasional perusahaan dan instansi.' },
           { title: 'Berastagi, Siantar & Danau Toba', desc: 'Sopir lokal berpengalaman jalur pegunungan untuk wisata keluarga, Taman Simalem, Parapat, hingga Pulau Samosir.' },
@@ -351,7 +351,7 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       highlightsHeading: 'Keunggulan Jemput Bandara KNO di Hiace Medan',
       faqHeading: 'FAQ Antar-Jemput Bandara Kualanamu',
       highlights: [
-        'Sopir menjemput langsung di pintu kedatangan Kualanamu dengan papan nama.',
+        'Layanan antar jemput Kualanamu & rental mobil Kualanamu 24 jam dengan sopir menjemput langsung di pintu kedatangan membawa papan nama.',
         'Pantau nomor penerbangan real-time — gratis biaya tunggu jika pesawat delay.',
         'Akses tol langsung ke hotel pusat Kota Medan atau lanjut ke Berastagi & Danau Toba.',
       ],
@@ -448,8 +448,8 @@ const DATA: Record<Lang, Record<RouteSlug, RouteLandingData>> = {
       ],
       faqs: [
         {
-          q: 'Apakah wisata ke Berastagi cukup 1 hari pulang-pergi dari Medan?',
-          a: 'Sangat cukup. Berangkat pukul 08.00 pagi, Anda bisa mengunjungi Gundaling, Pagoda Lumbini, Pasar Buah, hingga Sipiso-piso dan kembali malam hari.',
+          q: 'Apakah tersedia paket rental mobil Berastagi untuk 1 hari pulang-pergi dari Medan?',
+          a: 'Sangat cukup. Untuk paket rental mobil Berastagi berangkat pukul 08.00 pagi, Anda bisa mengunjungi Gundaling, Pagoda Lumbini, Pasar Buah, hingga Sipiso-piso dan kembali malam hari.',
         },
         {
           q: 'Unit apa yang paling nyaman untuk liburan keluarga ke Berastagi?',
