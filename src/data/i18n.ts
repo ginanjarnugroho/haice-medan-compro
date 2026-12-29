@@ -96,6 +96,7 @@ export const COPY = {
         { q: 'Bagaimana sistem pembayaran dan DP booking armada?', a: 'Cukup DP 30% untuk mengunci jadwal unit pilihan Anda, dan pelunasan dilakukan pada hari keberangkatan sebelum perjalanan dimulai.' },
         { q: 'Apakah bisa sewa paket All-In termasuk BBM dan tol?', a: 'Tersedia pilihan paket Unit + Sopir maupun All-In (termasuk BBM dan tol) sesuai rute perjalanan Anda.' },
         { q: 'Berapa batas waktu pemakaian harian dan aturan overtime?', a: 'Durasi pemakaian standar dalam kota adalah 12 jam per hari. Kelebihan waktu dikenakan biaya overtime sebesar 10% per jam dari tarif sewa harian.' },
+        { q: 'Apa saja faktor yang memengaruhi tarif rental Hiace Medan (weekday, weekend, dan multi-hari)?', a: 'Tarif rental Hiace Medan ditentukan oleh tipe unit (Hiace Commuter, Premio Standard, atau Premio Luxury 9 Captain Seat), tujuan rute (dalam kota Medan, Berastagi, atau Danau Toba & Samosir), serta jadwal pemakaian. Untuk sewa lebih dari 1 hari (multi-hari) pada hari kerja (weekday) tersedia penyesuaian harga khusus dibanding akhir pekan atau musim liburan (high season).' },
       ],
     },
     footer: {
