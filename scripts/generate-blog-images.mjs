@@ -104,7 +104,7 @@ async function main() {
       const tmpPng = `${outPath}.tmp.png`;
       fs.writeFileSync(tmpPng, buf);
       try {
-        execFileSync('ffmpeg', ['-y', '-i', tmpPng, '-c:v', 'libwebp', '-quality', '82', outPath], {
+        execFileSync('cwebp', ['-q', '82', tmpPng, '-o', outPath], {
           stdio: 'pipe',
         });
       } finally {

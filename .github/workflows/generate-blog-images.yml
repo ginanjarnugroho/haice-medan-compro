@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Install WebP encoder (cwebp)
+        run: sudo apt-get update && sudo apt-get install -y webp
+
       - name: Generate 5 WebP blog images via Azure OpenAI gpt-image-2
         env:
           AZURE_OPENAI_API_KEY_IMAGE: ${{ secrets.AZURE_OPENAI_API_KEY_IMAGE }}
