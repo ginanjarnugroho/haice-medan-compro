@@ -1,0 +1,35 @@
+name: Generate Blog Images (Azure OpenAI)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate 5 WebP blog images via Azure OpenAI gpt-image-2
+        env:
+          AZURE_OPENAI_API_KEY_IMAGE: ${{ secrets.AZURE_OPENAI_API_KEY_IMAGE }}
+          AZURE_OPENAI_ENDPOINT: https://mka-mlj3rv8h-swedencentral.cognitiveservices.azure.com
+          AZURE_OPENAI_IMAGE_DEPLOYMENT: gpt-image-2
+        run: node scripts/generate-blog-images.mjs
+
+      - name: Commit & push generated blog images
+        run: |
+          git config user.name "Hiace Medan Editorial Bot"
+          git config user.email "editorial-bot@hiacemedan.com"
+          git add public/assets/blog-*.webp src/data/scheduled-blogs.json
+          git diff --staged --quiet || git commit -m "chore(blog): generate WebP images for Jan 5-9 scheduled posts"
+          git pull --rebase origin main
+          git push origin main

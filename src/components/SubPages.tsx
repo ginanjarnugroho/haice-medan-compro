@@ -150,6 +150,140 @@ export function RoutesPageContent({
             </table>
           </div>
         </div>
+
+        {/* Rent-Only Tour Positioning & Sample Itineraries (Cluster 5 Hub) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 rounded-3xl border border-black/10 bg-[#fffcf9] p-6 sm:p-8 shadow-xs space-y-4">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
+              {isEn ? 'Rent Only · Transparent Charter' : 'Konsep Rent Only · Bebas Atur Sendiri'}
+            </span>
+            <h2 className="font-serif-display text-2xl text-[#1d1a1c] leading-snug">
+              {isEn
+                ? 'Why Book Transport-Only Instead of Rigid Medan Tour Packages?'
+                : 'Kenapa Pilih Rent Only daripada Paket Wisata Medan Kaku?'}
+            </h2>
+            <p className="text-sm text-[#5c5156] leading-relaxed">
+              {isEn
+                ? 'We specialize strictly in private vehicles, experienced drivers, and optional fuel & highway tolls (Rent Only)—never bundling mandatory hotel markups, fixed restaurant menus, or entrance ticket commissions. You design your own Medan tour or Lake Toba trip while we handle safe, punctual highway logistics.'
+                : 'Hiace Medan fokus 100% pada layanan sewa kendaraan, sopir lokal berpengalaman, serta opsi All-In BBM & tol (Rent Only). Kami tidak menjual paket hotel, tiket masuk, atau katering—sehingga Anda bebas memilih hotel di Medan, vila Berastagi, resort Danau Toba, dan kuliner halal favorit tanpa markup agen.'}
+            </p>
+            <ul className="space-y-2.5 text-sm text-[#1d1a1c] pt-1">
+              <li className="flex items-start gap-2">
+                <span className="font-bold text-[#8C431C]">•</span>
+                <span>
+                  {isEn
+                    ? 'Flexible stops for Medan culinary spots, heritage landmarks, and coffee breaks.'
+                    : 'Bebas berhenti di spot kuliner khas Medan, tempat makan keluarga, dan pusat oleh-oleh.'}
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-bold text-[#8C431C]">•</span>
+                <span>
+                  {isEn
+                    ? 'Direct hotel-to-hotel pickup across Medan CBD, Berastagi, Parapat, and Samosir Island.'
+                    : 'Antar-jemput langsung dari Bandara KNO, hotel di Medan, penginapan Berastagi, hingga Pulau Samosir.'}
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-bold text-[#8C431C]">•</span>
+                <span>
+                  {isEn
+                    ? 'Upfront Unit + Driver or All-In Fuel & Tolls pricing with zero hidden shopping detours.'
+                    : 'Tarif jelas Unit + Sopir atau All-In BBM & Tol tanpa kewajiban mampir toko oleh-oleh tertentu.'}
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7 rounded-3xl border border-black/10 bg-[#fffcf9] p-6 sm:p-8 shadow-xs space-y-5">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C431C]">
+                {isEn ? 'Popular Self-Planned Itineraries' : 'Inspirasi Itinerary Trip Medan & Toba'}
+              </span>
+              <h2 className="font-serif-display text-2xl text-[#1d1a1c] mt-1">
+                {isEn
+                  ? 'Sample Medan Tour & Lake Toba Trip Routes (Vehicle + Driver)'
+                  : 'Contoh Rute Paket Tour Medan & Paket Toba 3H2M / 4H3M (Khusus Transport)'}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {(isEn
+                ? [
+                    {
+                      tag: '1 Day · Medan Tour',
+                      title: 'Medan Heritage & Culinary Loop',
+                      desc: 'KNO Pickup → Maimun Palace → Grand Mosque → Tjong A Fie Mansion → Durian & Halal Kuliner.',
+                      slug: 'medan-car-rental' as const,
+                    },
+                    {
+                      tag: '2D1N · Highland Trip',
+                      title: 'Berastagi & Sibolangit Escape',
+                      desc: 'Medan → Lumbini Park → Gundaling Hill → Berastagi Fruit Market → Pariban Hot Springs.',
+                      slug: 'medan-to-berastagi-hiace' as const,
+                    },
+                    {
+                      tag: '3D2N · Lake Toba Express',
+                      title: 'Parapat & Tomok Samosir Route',
+                      desc: 'KNO → Sinaksak Toll → Parapat Ferry → Tomok & Ambarita → Simarjarunjung → Medan.',
+                      slug: 'medan-to-lake-toba-hiace' as const,
+                    },
+                    {
+                      tag: '4D3N · Complete Toba Trip',
+                      title: 'Medan – Berastagi – Samosir – KNO',
+                      desc: 'Medan → Berastagi → Sipiso-piso → Tele Tower & Bukit Sibea-bea → Samosir → Kualanamu.',
+                      slug: 'medan-to-lake-toba-hiace' as const,
+                    },
+                  ]
+                : [
+                    {
+                      tag: '1 Hari · Medan Tour',
+                      title: 'Rute Kota & Kuliner Khas Medan',
+                      desc: 'Jemput KNO → Istana Maimun → Masjid Raya → Tjong A Fie → Kuliner Malam & Oleh-oleh.',
+                      slug: 'medan-car-rental' as const,
+                    },
+                    {
+                      tag: '2H1M · Trip Berastagi',
+                      title: 'Wisata Sejuk Karo & Pemandian Pariban',
+                      desc: 'Medan → Taman Alam Lumbini → Bukit Gundaling → Pasar Buah Berastagi → Area Pariban.',
+                      slug: 'medan-to-berastagi-hiace' as const,
+                    },
+                    {
+                      tag: '3H2M · Paket Toba Populer',
+                      title: 'Rute Tol Sinaksak – Parapat – Samosir',
+                      desc: 'KNO → Tol Tebing Tinggi–Sinaksak → Parapat → Tomok & Ambarita → Simarjarunjung → Medan.',
+                      slug: 'medan-to-lake-toba-hiace' as const,
+                    },
+                    {
+                      tag: '4H3M · Trip ke Medan Lengkap',
+                      title: 'Medan – Berastagi – Danau Toba – KNO',
+                      desc: 'Medan → Berastagi → Air Terjun Sipiso-piso → Bukit Sibea-bea → Pulau Samosir → Kualanamu.',
+                      slug: 'medan-to-lake-toba-hiace' as const,
+                    },
+                  ]
+              ).map((it) => (
+                <a
+                  key={it.title}
+                  href={isEn ? `/${it.slug}` : `/id/${it.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(it.slug);
+                  }}
+                  className="rounded-2xl border border-black/10 bg-[#faf7f4] p-4 hover:border-[#8C431C]/40 transition-colors flex flex-col justify-between gap-2"
+                >
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8C431C]">{it.tag}</span>
+                    <h3 className="font-semibold text-[15px] text-[#1d1a1c] mt-1">{it.title}</h3>
+                    <p className="text-xs text-[#5c5156] mt-1.5 leading-relaxed">{it.desc}</p>
+                  </div>
+                  <span className="text-[11.5px] font-semibold text-[#8C431C] pt-1">
+                    {isEn ? 'Check fleet & route rates →' : 'Cek tarif & armada rute ini →'}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );
