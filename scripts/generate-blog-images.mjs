@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -66,7 +67,7 @@ async function generateImage(prompt) {
       n: 1,
       size: '1536x1024',
       quality: 'medium',
-      output_format: 'webp',
+      output_format: 'png',
     }),
   });
 
@@ -100,8 +101,17 @@ async function main() {
     if (!fs.existsSync(outPath)) {
       console.log(`Generating ${target.filename} for ${target.publishDate}...`);
       const buf = await generateImage(target.prompt);
-      fs.writeFileSync(outPath, buf);
-      console.log(`Saved ${outPath} (${buf.length} bytes)`);
+      const tmpPng = `${outPath}.tmp.png`;
+      fs.writeFileSync(tmpPng, buf);
+      try {
+        execFileSync('ffmpeg', ['-y', '-i', tmpPng, '-c:v', 'libwebp', '-quality', '82', outPath], {
+          stdio: 'pipe',
+        });
+      } finally {
+        if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
+      }
+      const webpSize = fs.statSync(outPath).size;
+      console.log(`Saved ${outPath} (${webpSize} bytes)`);
     } else {
       console.log(`Skipping ${target.filename} (already exists).`);
     }
