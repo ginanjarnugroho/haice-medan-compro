@@ -903,4 +903,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Scheduled Daily Blog (2026-12-31) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/samosir-island-travel-guide-things-to-do</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/samosir-island-travel-guide-things-to-do" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-wisata-pulau-samosir-danau-toba" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/panduan-wisata-pulau-samosir-danau-toba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/samosir-island-travel-guide-things-to-do" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-wisata-pulau-samosir-danau-toba" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
