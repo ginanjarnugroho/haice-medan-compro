@@ -939,4 +939,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Scheduled Daily Blog (2027-01-02) -->
+  <url>
+    <loc>https://hiacemedan.com/blog/two-color-waterfall-sibolangit-air-terjun-dua-warna</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/two-color-waterfall-sibolangit-air-terjun-dua-warna" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-wisata-air-terjun-dua-warna-sibolangit" />
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hiacemedan.com/id/blog/panduan-wisata-air-terjun-dua-warna-sibolangit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiacemedan.com/blog/two-color-waterfall-sibolangit-air-terjun-dua-warna" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://hiacemedan.com/id/blog/panduan-wisata-air-terjun-dua-warna-sibolangit" />
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
